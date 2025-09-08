@@ -1,10 +1,30 @@
-[gd_scene load_steps=5 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=13 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/new_tile_set.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
 [ext_resource type="Texture2D" uid="uid://bpmodmfpnuejo" path="res://icon.svg" id="2_todra"]
+[ext_resource type="Script" uid="uid://3kgcmfdjgooo" path="res://scripts/containers/playercontainer.gd" id="4_5tfjd"]
+[ext_resource type="Script" uid="uid://ls6nlmksngj2" path="res://scripts/containers/items/item_resource.gd" id="5_qqfqi"]
+[ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/containeritem.gd" id="6_mhxj8"]
+[ext_resource type="Script" uid="uid://w67luw61tun1" path="res://scripts/interacting/item_interactable.gd" id="7_hxpbh"]
+[ext_resource type="Texture2D" uid="uid://db6bmtp0m8ei" path="res://assets/tiles/grass_tiles.png" id="7_mhxj8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5tfjd"]
+
+[sub_resource type="Resource" id="Resource_hxpbh"]
+script = ExtResource("5_qqfqi")
+item_name = "test"
+can_stack = false
+description = ""
+metadata/_custom_type_script = "uid://ls6nlmksngj2"
+
+[sub_resource type="Resource" id="Resource_diu3e"]
+script = ExtResource("6_mhxj8")
+item = SubResource("Resource_hxpbh")
+amount = 0
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxpbh"]
 
 [node name="tilemap_test" type="Node2D"]
 
@@ -17,6 +37,7 @@ script = ExtResource("2_5tfjd")
 movement_speed = 150.0
 
 [node name="camera" type="Camera2D" parent="player"]
+position = Vector2(0, 1)
 zoom = Vector2(3.5, 3.5)
 
 [node name="sprite" type="Sprite2D" parent="player"]
@@ -25,3 +46,23 @@ texture = ExtResource("2_todra")
 
 [node name="collider" type="CollisionShape2D" parent="player"]
 shape = SubResource("CircleShape2D_5tfjd")
+
+[node name="player_container" type="Node" parent="player"]
+script = ExtResource("4_5tfjd")
+test_item = SubResource("Resource_diu3e")
+metadata/_custom_type_script = "uid://3kgcmfdjgooo"
+
+[node name="interactable" type="Area2D" parent="."]
+position = Vector2(72, 0)
+script = ExtResource("7_hxpbh")
+
+[node name="sprite" type="Sprite2D" parent="interactable"]
+position = Vector2(-9.53674e-07, 0)
+scale = Vector2(0.291667, 1)
+texture = ExtResource("7_mhxj8")
+
+[node name="collider" type="CollisionShape2D" parent="interactable"]
+shape = SubResource("RectangleShape2D_hxpbh")
+
+[connection signal="mouse_entered" from="interactable" to="interactable" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="interactable" to="interactable" method="_on_mouse_exited"]
