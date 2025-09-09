@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dveio40f4v4of"]
+[gd_scene load_steps=5 format=3 uid="uid://dveio40f4v4of"]
 
 [ext_resource type="Script" uid="uid://bgvwib1e20rd6" path="res://scripts/containers/container_slot.gd" id="1_c3lde"]
 [ext_resource type="Texture2D" uid="uid://cc44sm57d5aj3" path="res://assets/ui/container/backpack_background.png" id="2_0q2xk"]
+[ext_resource type="FontFile" uid="uid://phur6jy3hc6o" path="res://assets/font/GothicByte.ttf" id="3_q8ykd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o753k"]
 bg_color = Color(0.411765, 0.196078, 0.00784314, 0.196078)
@@ -11,14 +12,15 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 corner_detail = 1
 
-[node name="container_slot" type="Button" node_paths=PackedStringArray("slot_icon")]
+[node name="container_slot" type="Button" node_paths=PackedStringArray("slot_icon", "slot_amount")]
 custom_minimum_size = Vector2(24, 24)
 theme_override_styles/focus = SubResource("StyleBoxFlat_o753k")
 flat = true
 script = ExtResource("1_c3lde")
-slot_icon = NodePath("item_icon")
+slot_icon = NodePath("container_icon")
+slot_amount = NodePath("container_amount")
 
-[node name="item_icon" type="TextureRect" parent="."]
+[node name="container_icon" type="TextureRect" parent="."]
 layout_mode = 0
 offset_right = 24.0
 offset_bottom = 24.0
@@ -26,11 +28,11 @@ scale = Vector2(0.999326, 1)
 mouse_filter = 2
 texture = ExtResource("2_0q2xk")
 
-[node name="Label" type="Label" parent="."]
+[node name="container_amount" type="Label" parent="."]
 layout_mode = 0
 offset_left = 9.0
-offset_top = 9.0
+offset_top = 12.0
 offset_right = 25.0
-offset_bottom = 29.0
-theme_override_font_sizes/font_size = 12
-text = "99"
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource("3_q8ykd")
+horizontal_alignment = 2
