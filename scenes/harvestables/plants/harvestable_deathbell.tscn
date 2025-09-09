@@ -1,0 +1,36 @@
+[gd_scene load_steps=9 format=3 uid="uid://d07arn1ts6tm8"]
+
+[ext_resource type="Script" uid="uid://dcbmhhqcflckj" path="res://scripts/interacting/harvestable_interactable.gd" id="1_ctkba"]
+[ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="2_b8ol0"]
+[ext_resource type="Resource" uid="uid://y32apmm3t2dk" path="res://resources/items/ingredients/ingredient_deathbell.tres" id="3_qhhry"]
+[ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/container_item.gd" id="4_1bigm"]
+[ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="5_l1vly"]
+[ext_resource type="Texture2D" uid="uid://27j0asvfs1d" path="res://assets/items/ingredients/deathbell_picked.png" id="6_4ri4q"]
+
+[sub_resource type="Resource" id="Resource_4cco4"]
+script = ExtResource("4_1bigm")
+item = ExtResource("3_qhhry")
+amount = 1
+effects = Array[ExtResource("2_b8ol0")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxpbh"]
+size = Vector2(16, 16)
+
+[node name="harvestable_deathbell" type="Area2D" node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_ctkba")
+item = SubResource("Resource_4cco4")
+normal_sprite = ExtResource("5_l1vly")
+harvested_sprite = ExtResource("6_4ri4q")
+sprite = NodePath("sprite")
+harvest_length = 5.0
+
+[node name="sprite" type="Sprite2D" parent="."]
+position = Vector2(-9.53674e-07, 0)
+texture = ExtResource("5_l1vly")
+
+[node name="collider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hxpbh")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

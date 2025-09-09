@@ -14,7 +14,7 @@ func add_item(item_to_add: ContainerItem) -> bool:
 	
 	# if the inventory has the item add it to the amount
 	for item in items_in_container:
-		if item.item == item_to_add.item:
+		if item.item.item_name == item_to_add.item.item_name:
 
 			# if the items have conflicting effects add it to a new slot
 			if not compare_effects(item, item_to_add):
@@ -56,5 +56,5 @@ func compare_effects(item_a: ContainerItem, item_b: ContainerItem) -> bool:
 	
 	if effects_equal != item_a.effects.size() or effects_equal != item_b.effects.size():
 		return false
-
+		print("fasle")
 	return true

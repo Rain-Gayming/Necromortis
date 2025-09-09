@@ -2,6 +2,7 @@ extends Interactable
 
 @export var is_harvested: bool
 @export var item: ContainerItem
+var amount 
 
 @export_group("Sprites")
 @export var normal_sprite: Texture2D
@@ -15,10 +16,10 @@ extends Interactable
 func _ready() -> void:
 	if item.amount == 0:
 		item.amount = 1
+	amount = item.amount
 
 func _process(delta):
 	super(delta)
-
 	# if harvested lower the timer, if the timers zero respawn the item
 	if is_harvested:
 		harvest_timer -= delta
@@ -32,7 +33,13 @@ func interact():
 		return
 
 	super()
-	SignalManager.emit_player_add_item(item)
+	
+	var new_item = ContainerItem.new()
+	new_item.amount = amount 
+	new_item.item = item.item
+
+
+	SignalManager.emit_player_add_item(new_item)
 	sprite.texture = harvested_sprite
 	is_harvested = true
 	harvest_timer = harvest_length

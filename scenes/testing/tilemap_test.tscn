@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=44 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
@@ -13,10 +13,9 @@
 [ext_resource type="Script" uid="uid://krmwt15gdy5t" path="res://scripts/containers/container_ui.gd" id="8_q8sev"]
 [ext_resource type="PackedScene" uid="uid://dveio40f4v4of" path="res://scenes/ui/container/item_slot.tscn" id="9_174aa"]
 [ext_resource type="Texture2D" uid="uid://c8r86b6dye5fp" path="res://assets/ui/container/backpack.png" id="10_617kr"]
-[ext_resource type="Script" uid="uid://dcbmhhqcflckj" path="res://scripts/interacting/harvestable_interactable.gd" id="14_7mr11"]
+[ext_resource type="PackedScene" uid="uid://d07arn1ts6tm8" path="res://scenes/harvestables/plants/harvestable_deathbell.tscn" id="14_apkqo"]
+[ext_resource type="Script" uid="uid://b78jajtc87ruh" path="res://scripts/containers/items/ingredient_item.gd" id="15_7mr11"]
 [ext_resource type="Resource" uid="uid://y32apmm3t2dk" path="res://resources/items/ingredients/ingredient_deathbell.tres" id="15_bh36p"]
-[ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="15_wbfuf"]
-[ext_resource type="Texture2D" uid="uid://27j0asvfs1d" path="res://assets/items/ingredients/deathbell_picked.png" id="16_bh36p"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5tfjd"]
 
@@ -61,10 +60,131 @@ metadata/_custom_type_script = "uid://bdq3fylws5303"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hxpbh"]
 size = Vector2(16, 16)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wbfuf"]
+load_path = "res://.godot/imported/deathbell.png-8d224fe6219b5cdafe07a25f8dfda5ed.ctex"
+
+[sub_resource type="Resource" id="Resource_bh36p"]
+script = ExtResource("15_7mr11")
+effects = Array[ExtResource("5_diu3e")]([])
+item_name = "Deathbell"
+can_stack = true
+item_icon = SubResource("CompressedTexture2D_wbfuf")
+description = "A poisionous plant often found near swamps and graveyards"
+metadata/_custom_type_script = "uid://b78jajtc87ruh"
+
 [sub_resource type="Resource" id="Resource_4cco4"]
+script = ExtResource("6_mhxj8")
+item = SubResource("Resource_bh36p")
+amount = 1
+effects = Array[ExtResource("5_diu3e")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="Resource" id="Resource_4utbp"]
 script = ExtResource("6_mhxj8")
 item = ExtResource("15_bh36p")
 amount = 1
+effects = Array[ExtResource("5_diu3e")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1lj5t"]
+load_path = "res://.godot/imported/deathbell.png-8d224fe6219b5cdafe07a25f8dfda5ed.ctex"
+
+[sub_resource type="Resource" id="Resource_3hj8r"]
+script = ExtResource("15_7mr11")
+effects = Array[ExtResource("5_diu3e")]([])
+item_name = "Deathbell"
+can_stack = true
+item_icon = SubResource("CompressedTexture2D_1lj5t")
+description = "A poisionous plant often found near swamps and graveyards"
+metadata/_custom_type_script = "uid://b78jajtc87ruh"
+
+[sub_resource type="Resource" id="Resource_el4dt"]
+script = ExtResource("6_mhxj8")
+item = SubResource("Resource_3hj8r")
+amount = 1
+effects = Array[ExtResource("5_diu3e")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_c2ioa"]
+load_path = "res://.godot/imported/deathbell.png-8d224fe6219b5cdafe07a25f8dfda5ed.ctex"
+
+[sub_resource type="Resource" id="Resource_aovkq"]
+script = ExtResource("15_7mr11")
+effects = Array[ExtResource("5_diu3e")]([])
+item_name = "Deathbell"
+can_stack = true
+item_icon = SubResource("CompressedTexture2D_c2ioa")
+description = "A poisionous plant often found near swamps and graveyards"
+metadata/_custom_type_script = "uid://b78jajtc87ruh"
+
+[sub_resource type="Resource" id="Resource_3livq"]
+script = ExtResource("6_mhxj8")
+item = SubResource("Resource_aovkq")
+amount = 1
+effects = Array[ExtResource("5_diu3e")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4t2d1"]
+load_path = "res://.godot/imported/deathbell.png-8d224fe6219b5cdafe07a25f8dfda5ed.ctex"
+
+[sub_resource type="Resource" id="Resource_n4al1"]
+script = ExtResource("15_7mr11")
+effects = Array[ExtResource("5_diu3e")]([])
+item_name = "Deathbell"
+can_stack = true
+item_icon = SubResource("CompressedTexture2D_4t2d1")
+description = "A poisionous plant often found near swamps and graveyards"
+metadata/_custom_type_script = "uid://b78jajtc87ruh"
+
+[sub_resource type="Resource" id="Resource_lia6u"]
+script = ExtResource("6_mhxj8")
+item = SubResource("Resource_n4al1")
+amount = 1
+effects = Array[ExtResource("5_diu3e")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mfp0e"]
+load_path = "res://.godot/imported/deathbell.png-8d224fe6219b5cdafe07a25f8dfda5ed.ctex"
+
+[sub_resource type="Resource" id="Resource_mctla"]
+script = ExtResource("15_7mr11")
+effects = Array[ExtResource("5_diu3e")]([])
+item_name = "Deathbell"
+can_stack = true
+item_icon = SubResource("CompressedTexture2D_mfp0e")
+description = "A poisionous plant often found near swamps and graveyards"
+metadata/_custom_type_script = "uid://b78jajtc87ruh"
+
+[sub_resource type="Resource" id="Resource_h8qok"]
+script = ExtResource("6_mhxj8")
+item = SubResource("Resource_mctla")
+amount = 1
+effects = Array[ExtResource("5_diu3e")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_muumb"]
+load_path = "res://.godot/imported/deathbell.png-8d224fe6219b5cdafe07a25f8dfda5ed.ctex"
+
+[sub_resource type="Resource" id="Resource_fkna2"]
+script = ExtResource("15_7mr11")
+effects = Array[ExtResource("5_diu3e")]([])
+item_name = "Deathbell"
+can_stack = true
+item_icon = SubResource("CompressedTexture2D_muumb")
+description = "A poisionous plant often found near swamps and graveyards"
+metadata/_custom_type_script = "uid://b78jajtc87ruh"
+
+[sub_resource type="Resource" id="Resource_a7cd0"]
+script = ExtResource("6_mhxj8")
+item = SubResource("Resource_fkna2")
+amount = 1
+effects = Array[ExtResource("5_diu3e")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="Resource" id="Resource_2rslu"]
+script = ExtResource("6_mhxj8")
+item = ExtResource("15_bh36p")
+amount = 0
 effects = Array[ExtResource("5_diu3e")]([])
 metadata/_custom_type_script = "uid://bdq3fylws5303"
 
@@ -230,23 +350,37 @@ texture = ExtResource("7_mhxj8")
 [node name="collider" type="CollisionShape2D" parent="interactable"]
 shape = SubResource("RectangleShape2D_hxpbh")
 
-[node name="interactable2" type="Area2D" parent="." node_paths=PackedStringArray("sprite")]
+[node name="harvestable_deathbell" parent="." instance=ExtResource("14_apkqo")]
 position = Vector2(-72, 24)
-script = ExtResource("14_7mr11")
 item = SubResource("Resource_4cco4")
-normal_sprite = ExtResource("15_wbfuf")
-harvested_sprite = ExtResource("16_bh36p")
-sprite = NodePath("sprite")
-harvest_length = 5.0
 
-[node name="sprite" type="Sprite2D" parent="interactable2"]
-position = Vector2(-9.53674e-07, 0)
-texture = ExtResource("15_wbfuf")
+[node name="harvestable_deathbell2" parent="." instance=ExtResource("14_apkqo")]
+position = Vector2(-88, 24)
+item = SubResource("Resource_4utbp")
 
-[node name="collider" type="CollisionShape2D" parent="interactable2"]
-shape = SubResource("RectangleShape2D_hxpbh")
+[node name="harvestable_deathbell3" parent="." instance=ExtResource("14_apkqo")]
+position = Vector2(-104, 24)
+item = SubResource("Resource_el4dt")
+
+[node name="harvestable_deathbell4" parent="." instance=ExtResource("14_apkqo")]
+position = Vector2(-120, 24)
+item = SubResource("Resource_3livq")
+
+[node name="harvestable_deathbell5" parent="." instance=ExtResource("14_apkqo")]
+position = Vector2(-136, 24)
+item = SubResource("Resource_lia6u")
+
+[node name="harvestable_deathbell6" parent="." instance=ExtResource("14_apkqo")]
+position = Vector2(-152, 24)
+item = SubResource("Resource_h8qok")
+
+[node name="harvestable_deathbell7" parent="." instance=ExtResource("14_apkqo")]
+position = Vector2(-168, 24)
+item = SubResource("Resource_a7cd0")
+
+[node name="harvestable_deathbell8" parent="." instance=ExtResource("14_apkqo")]
+position = Vector2(-184, 24)
+item = SubResource("Resource_2rslu")
 
 [connection signal="mouse_entered" from="interactable" to="interactable" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="interactable" to="interactable" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="interactable2" to="interactable2" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="interactable2" to="interactable2" method="_on_mouse_exited"]
