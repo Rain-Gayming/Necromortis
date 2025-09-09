@@ -40,6 +40,11 @@ func add_new_item(item_to_add: ContainerItem):
 
 func add_existing_item(to_add_to:ContainerItem, item_to_add: ContainerItem):
 	to_add_to.amount += item_to_add.amount
+	
+	for slot in container_ui.item_slots:
+		if slot.item_in_slot == to_add_to:
+			slot.update_ui()
+
 
 func compare_effects(item_a: ContainerItem, item_b: ContainerItem) -> bool:
 	var effects_equal = 0

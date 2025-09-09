@@ -1,0 +1,28 @@
+[gd_resource type="TileSet" load_steps=7 format=3 uid="uid://b65u2fgy44vra"]
+
+[ext_resource type="Texture2D" uid="uid://cqrpfyshsreh5" path="res://assets/tiles/road_tile.png" id="1_vrjem"]
+[ext_resource type="Texture2D" uid="uid://db6bmtp0m8ei" path="res://assets/tiles/grass_tiles.png" id="2_q50sx"]
+[ext_resource type="Texture2D" uid="uid://hi8ttfvnab6q" path="res://assets/tiles/foliage_overlays.png" id="3_lsxri"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xxvok"]
+texture = ExtResource("1_vrjem")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_puis3"]
+texture = ExtResource("2_q50sx")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/probability = 15.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m0r7e"]
+texture = ExtResource("3_lsxri")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/probability = 15.0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_xxvok")
+sources/1 = SubResource("TileSetAtlasSource_puis3")
+sources/2 = SubResource("TileSetAtlasSource_m0r7e")
