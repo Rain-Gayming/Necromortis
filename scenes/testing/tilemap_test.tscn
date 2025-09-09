@@ -1,13 +1,18 @@
-[gd_scene load_steps=13 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=22 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/new_tile_set.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
 [ext_resource type="Texture2D" uid="uid://bpmodmfpnuejo" path="res://icon.svg" id="2_todra"]
-[ext_resource type="Script" uid="uid://3kgcmfdjgooo" path="res://scripts/containers/playercontainer.gd" id="4_5tfjd"]
+[ext_resource type="Script" uid="uid://3kgcmfdjgooo" path="res://scripts/containers/player_container.gd" id="4_5tfjd"]
+[ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="5_diu3e"]
 [ext_resource type="Script" uid="uid://ls6nlmksngj2" path="res://scripts/containers/items/item_resource.gd" id="5_qqfqi"]
-[ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/containeritem.gd" id="6_mhxj8"]
+[ext_resource type="Texture2D" uid="uid://cc44sm57d5aj3" path="res://assets/ui/container/backpack_background.png" id="6_biqms"]
+[ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/container_item.gd" id="6_mhxj8"]
 [ext_resource type="Script" uid="uid://w67luw61tun1" path="res://scripts/interacting/item_interactable.gd" id="7_hxpbh"]
 [ext_resource type="Texture2D" uid="uid://db6bmtp0m8ei" path="res://assets/tiles/grass_tiles.png" id="7_mhxj8"]
+[ext_resource type="Script" uid="uid://krmwt15gdy5t" path="res://scripts/containers/container_ui.gd" id="8_q8sev"]
+[ext_resource type="PackedScene" uid="uid://dveio40f4v4of" path="res://scenes/ui/container/item_slot.tscn" id="9_174aa"]
+[ext_resource type="Texture2D" uid="uid://c8r86b6dye5fp" path="res://assets/ui/container/backpack.png" id="10_617kr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5tfjd"]
 
@@ -15,6 +20,7 @@
 script = ExtResource("5_qqfqi")
 item_name = "test"
 can_stack = false
+item_icon = ExtResource("6_biqms")
 description = ""
 metadata/_custom_type_script = "uid://ls6nlmksngj2"
 
@@ -22,9 +28,40 @@ metadata/_custom_type_script = "uid://ls6nlmksngj2"
 script = ExtResource("6_mhxj8")
 item = SubResource("Resource_hxpbh")
 amount = 0
+effects = Array[ExtResource("5_diu3e")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="Resource" id="Resource_q8sev"]
+script = ExtResource("5_diu3e")
+effect_name = "fsa"
+effect_range = 0
+min_magnitude = 0
+max_magnitude = 0
+metadata/_custom_type_script = "uid://bi2i6xaeb4y1w"
+
+[sub_resource type="Resource" id="Resource_617kr"]
+script = ExtResource("5_qqfqi")
+item_name = "tets"
+can_stack = true
+item_icon = ExtResource("6_biqms")
+description = ""
+metadata/_custom_type_script = "uid://ls6nlmksngj2"
+
+[sub_resource type="Resource" id="Resource_174aa"]
+script = ExtResource("6_mhxj8")
+item = SubResource("Resource_617kr")
+amount = 0
+effects = Array[ExtResource("5_diu3e")]([SubResource("Resource_q8sev")])
 metadata/_custom_type_script = "uid://bdq3fylws5303"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hxpbh"]
+
+[sub_resource type="Resource" id="Resource_biqms"]
+script = ExtResource("6_mhxj8")
+item = SubResource("Resource_617kr")
+amount = 0
+effects = Array[ExtResource("5_diu3e")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
 
 [node name="tilemap_test" type="Node2D"]
 
@@ -47,14 +84,132 @@ texture = ExtResource("2_todra")
 [node name="collider" type="CollisionShape2D" parent="player"]
 shape = SubResource("CircleShape2D_5tfjd")
 
-[node name="player_container" type="Node" parent="player"]
+[node name="player_container" type="Node" parent="player" node_paths=PackedStringArray("container_ui")]
 script = ExtResource("4_5tfjd")
 test_item = SubResource("Resource_diu3e")
+container_ui = NodePath("../ui_inventory")
 metadata/_custom_type_script = "uid://3kgcmfdjgooo"
+
+[node name="ui_inventory" type="Control" parent="player"]
+z_index = 4096
+layout_mode = 3
+anchors_preset = 0
+offset_left = 9.0
+offset_top = -106.0
+offset_right = 255.0
+offset_bottom = -10.0
+script = ExtResource("8_q8sev")
+
+[node name="background" type="TextureRect" parent="player/ui_inventory"]
+layout_mode = 0
+offset_right = 246.0
+offset_bottom = 96.0
+texture = ExtResource("10_617kr")
+
+[node name="BoxContainer" type="GridContainer" parent="player/ui_inventory"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 21.0
+offset_right = 243.0
+offset_bottom = 93.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="item_slot" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot2" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot3" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot4" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot5" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot6" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot7" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot8" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot9" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot10" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot11" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot12" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot13" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot14" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot15" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot16" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot17" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot18" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot19" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot20" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot21" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot22" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot23" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot24" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot25" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot26" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot27" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot28" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot29" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
+
+[node name="item_slot30" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+layout_mode = 2
 
 [node name="interactable" type="Area2D" parent="."]
 position = Vector2(72, 0)
 script = ExtResource("7_hxpbh")
+item = SubResource("Resource_174aa")
 
 [node name="sprite" type="Sprite2D" parent="interactable"]
 position = Vector2(-9.53674e-07, 0)
@@ -64,5 +219,20 @@ texture = ExtResource("7_mhxj8")
 [node name="collider" type="CollisionShape2D" parent="interactable"]
 shape = SubResource("RectangleShape2D_hxpbh")
 
+[node name="interactable2" type="Area2D" parent="."]
+position = Vector2(104, 0)
+script = ExtResource("7_hxpbh")
+item = SubResource("Resource_biqms")
+
+[node name="sprite" type="Sprite2D" parent="interactable2"]
+position = Vector2(-9.53674e-07, 0)
+scale = Vector2(0.291667, 1)
+texture = ExtResource("7_mhxj8")
+
+[node name="collider" type="CollisionShape2D" parent="interactable2"]
+shape = SubResource("RectangleShape2D_hxpbh")
+
 [connection signal="mouse_entered" from="interactable" to="interactable" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="interactable" to="interactable" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="interactable2" to="interactable2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="interactable2" to="interactable2" method="_on_mouse_exited"]
