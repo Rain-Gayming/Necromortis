@@ -3,13 +3,20 @@ extends CharacterBody2D
 @export var movement_speed: float
 @export var sprite: AnimatedSprite2D
 
+var has_flipped: bool
+
 func _process(delta: float) -> void:
 	var direction = Input.get_vector("movement_left", "movement_right", "movement_up", "movement_down")
 	
 	if direction.x < 0:
-		sprite.flip_h = true
-	else:
-		sprite.flip_h = false
+		has_flipped = true
+	elif direction.x > 0:
+		has_flipped = false
+	sprite.flip_h = has_flipped
 	
+	if direction.x != 0.0:
+		sprite.play("walking_horizontal")
+	else:
+		sprite.play("idle")	
 	velocity = direction * movement_speed  
 	move_and_slide()

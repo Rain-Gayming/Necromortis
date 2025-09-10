@@ -211,6 +211,9 @@ zoom = Vector2(3.5, 3.5)
 
 [node name="sprite" type="AnimatedSprite2D" parent="player"]
 sprite_frames = ExtResource("3_7mr11")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.306535
 
 [node name="collider" type="CollisionShape2D" parent="player"]
 shape = SubResource("CircleShape2D_5tfjd")
