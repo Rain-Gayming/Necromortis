@@ -35,5 +35,6 @@ offset_left = 9.0
 offset_top = 12.0
 offset_right = 25.0
 offset_bottom = 28.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_q8ykd")
 horizontal_alignment = 2
