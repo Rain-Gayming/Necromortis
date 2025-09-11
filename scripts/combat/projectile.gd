@@ -1,5 +1,5 @@
 class_name Projectile
-extends Node2D
+extends CharacterBody2D 
 
 @export_group("Stats")
 @export var direction: Vector2
@@ -13,5 +13,10 @@ func _ready():
 	look_at(direction)
 
 func _process(delta: float) -> void:
+	velocity = direction * speed	
+	
 	if is_homing:
+		direction = position.direction_to(target.position) 
 		look_at(target.position)
+
+	move_and_slide()

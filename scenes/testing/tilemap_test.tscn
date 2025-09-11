@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=27 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
@@ -63,6 +63,9 @@ size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7mr11"]
 size = Vector2(16, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbfuf"]
+size = Vector2(8, 10)
 
 [node name="tilemap_test" type="Node2D"]
 
@@ -244,7 +247,7 @@ texture = ExtResource("7_mhxj8")
 shape = SubResource("RectangleShape2D_hxpbh")
 
 [node name="enemy" type="CharacterBody2D" parent="."]
-position = Vector2(44, 12)
+position = Vector2(109, 84)
 
 [node name="sprite" type="AnimatedSprite2D" parent="enemy"]
 sprite_frames = ExtResource("3_7mr11")
@@ -259,15 +262,19 @@ debug_color = Color(1, 0.41733, 0.421734, 0.42)
 script = ExtResource("17_wbfuf")
 max_health = 30.0
 
-[node name="projectile" type="Node2D" parent="." node_paths=PackedStringArray("target")]
-position = Vector2(16, 0)
+[node name="projectile" type="CharacterBody2D" parent="." node_paths=PackedStringArray("target")]
+position = Vector2(-64, 0)
 script = ExtResource("17_bh36p")
+speed = 5.0
 is_homing = true
 target = NodePath("../enemy")
 
 [node name="Sprite2D" type="Sprite2D" parent="projectile"]
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("16_wbfuf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="projectile"]
+shape = SubResource("RectangleShape2D_wbfuf")
 
 [connection signal="mouse_entered" from="interactable" to="interactable" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="interactable" to="interactable" method="_on_mouse_exited"]
