@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=28 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
@@ -9,15 +9,14 @@
 [ext_resource type="Texture2D" uid="uid://cc44sm57d5aj3" path="res://assets/ui/container/backpack_background.png" id="6_biqms"]
 [ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/container_item.gd" id="6_mhxj8"]
 [ext_resource type="Script" uid="uid://w67luw61tun1" path="res://scripts/interacting/item_interactable.gd" id="7_hxpbh"]
-[ext_resource type="Texture2D" uid="uid://db6bmtp0m8ei" path="res://assets/tiles/grass_tiles.png" id="7_mhxj8"]
 [ext_resource type="Script" uid="uid://krmwt15gdy5t" path="res://scripts/containers/container_ui.gd" id="8_q8sev"]
 [ext_resource type="PackedScene" uid="uid://dveio40f4v4of" path="res://scenes/ui/container/item_slot.tscn" id="9_174aa"]
 [ext_resource type="Texture2D" uid="uid://c8r86b6dye5fp" path="res://assets/ui/container/backpack.png" id="10_617kr"]
+[ext_resource type="PackedScene" uid="uid://b5bg8hat6epw8" path="res://scenes/projectile.tscn" id="10_bh36p"]
 [ext_resource type="Script" uid="uid://ct52ugkqxqyot" path="res://scripts/player/player_combat_manager.gd" id="12_bh36p"]
 [ext_resource type="Script" uid="uid://buh5c1qxjbyb" path="res://scripts/managers/cursor_manager.gd" id="13_4cco4"]
 [ext_resource type="Texture2D" uid="uid://cjgtebkmujat4" path="res://assets/ui/crosshair.png" id="14_4utbp"]
-[ext_resource type="Texture2D" uid="uid://bpmodmfpnuejo" path="res://icon.svg" id="16_wbfuf"]
-[ext_resource type="Script" uid="uid://ck1ir4bfqlr7d" path="res://scripts/combat/projectile.gd" id="17_bh36p"]
+[ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="16_4cco4"]
 [ext_resource type="Script" uid="uid://bn2yuabj5i3k2" path="res://scripts/entities/entity_manager.gd" id="17_wbfuf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5tfjd"]
@@ -69,9 +68,6 @@ size = Vector2(16, 21)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hxpbh"]
 size = Vector2(18, 24)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbfuf"]
-size = Vector2(8, 10)
-
 [node name="tilemap_test" type="Node2D"]
 
 [node name="terrain" type="Node2D" parent="."]
@@ -108,9 +104,20 @@ test_item = SubResource("Resource_diu3e")
 container_ui = NodePath("../ui_inventory")
 metadata/_custom_type_script = "uid://3kgcmfdjgooo"
 
-[node name="player_combat_manager" type="Node" parent="player"]
+[node name="player_combat_manager" type="Node2D" parent="player" node_paths=PackedStringArray("projectile_spawn_point", "player_weapon_holder")]
 script = ExtResource("12_bh36p")
-metadata/_custom_type_script = "uid://ct52ugkqxqyot"
+current_projectile = ExtResource("10_bh36p")
+projectile_spawn_point = NodePath("player_weapon_holder/projectile_spawn_point")
+player_weapon_holder = NodePath("player_weapon_holder")
+
+[node name="player_weapon_holder" type="Node2D" parent="player/player_combat_manager"]
+
+[node name="projectile_spawn_point" type="Node2D" parent="player/player_combat_manager/player_weapon_holder"]
+position = Vector2(16, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="player/player_combat_manager/player_weapon_holder/projectile_spawn_point"]
+scale = Vector2(0.525, 0.525)
+texture = ExtResource("16_4cco4")
 
 [node name="ui_inventory" type="Control" parent="player"]
 z_index = 4096
@@ -240,6 +247,7 @@ grow_vertical = 2
 
 [node name="cursor" type="Node2D" parent="player" node_paths=PackedStringArray("cursor_sprite")]
 z_index = 4096
+position = Vector2(3, 0)
 script = ExtResource("13_4cco4")
 cursor_sprite = NodePath("image")
 cursor_sprite_normal = ExtResource("14_4utbp")
@@ -250,9 +258,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -8.0
+offset_left = 64.0
 offset_top = -8.0
-offset_right = 8.0
+offset_right = 80.0
 offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -269,13 +277,18 @@ shape = SubResource("RectangleShape2D_4cco4")
 
 [node name="sprite" type="Sprite2D" parent="interactable"]
 position = Vector2(-9.53674e-07, 0)
-scale = Vector2(0.291667, 1)
-texture = ExtResource("7_mhxj8")
+texture = ExtResource("16_4cco4")
+
+[node name="hovered_sprite" type="Sprite2D" parent="interactable"]
+visible = false
+position = Vector2(-9.53674e-07, 0)
+texture = ExtResource("14_4utbp")
 
 [node name="enemy" type="CharacterBody2D" parent="."]
 position = Vector2(109, 84)
 
 [node name="sprite" type="AnimatedSprite2D" parent="enemy"]
+modulate = Color(1, 0, 0, 1)
 sprite_frames = ExtResource("3_7mr11")
 animation = &"accelerate"
 
@@ -295,20 +308,6 @@ item = SubResource("Resource_apkqo")
 [node name="collider" type="CollisionShape2D" parent="enemy/interactable_area"]
 shape = SubResource("RectangleShape2D_hxpbh")
 one_way_collision_margin = 0.0
-
-[node name="projectile" type="CharacterBody2D" parent="." node_paths=PackedStringArray("target")]
-position = Vector2(-64, 0)
-script = ExtResource("17_bh36p")
-speed = 5.0
-is_homing = true
-target = NodePath("../enemy")
-
-[node name="Sprite2D" type="Sprite2D" parent="projectile"]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("16_wbfuf")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="projectile"]
-shape = SubResource("RectangleShape2D_wbfuf")
 
 [connection signal="mouse_entered" from="interactable" to="interactable" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="interactable" to="interactable" method="_on_mouse_exited"]

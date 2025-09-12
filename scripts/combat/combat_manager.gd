@@ -1,4 +1,4 @@
 class_name CombatManager
-extends Node
+extends Node2D
 
 func attack() -> void: pass

@@ -14,7 +14,6 @@ func _ready():
 
 func _process(delta: float) -> void:
 	velocity = direction * speed	
-	
 	if is_homing:
 		direction = position.direction_to(target.position) 
 		look_at(target.position)
