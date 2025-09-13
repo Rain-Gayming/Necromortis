@@ -19,3 +19,10 @@ func _process(delta: float) -> void:
 		look_at(target.position)
 
 	move_and_slide()
+
+
+func _on_area_area_entered(area:Area2D) -> void:
+	if area is HitBox:
+		area.take_damage(5.0)
+
+	queue_free()

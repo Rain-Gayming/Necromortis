@@ -1,5 +1,8 @@
 class_name EntityManager
-extends Node
+extends Node2D
+
+@export_group("UI")
+@export var damage_ui: PackedScene
 
 @export_group("Stats")
 @export_group("Stats/Health")
@@ -12,6 +15,12 @@ func _ready() -> void:
 
 func take_damage(damage: float) -> void:
 	current_health -= damage
+
+	var floating_damage = damage_ui.instantiate()
+	floating_damage.global_position = global_position
+	floating_damage.damage = -damage	
+	get_tree().current_scene.add_child(floating_damage)
+
 	if current_health <= 0:
 		die()
 

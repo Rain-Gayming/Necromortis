@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cr2ugpe2dvvah"]
+
+[ext_resource type="Script" uid="uid://qmbh3joyws7d" path="res://scripts/combat/floating_damage.gd" id="1_k5lqd"]
+
+[node name="floating_damage" type="Label"]
+offset_left = -14.0
+offset_top = -7.0
+offset_right = 13.0
+offset_bottom = 9.0
+text = "-800"
+script = ExtResource("1_k5lqd")
