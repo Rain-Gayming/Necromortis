@@ -37,7 +37,7 @@ func get_closest_target() -> Node2D:
 			closest_entity = entity
 			continue
 
-		if entity.position < closest_entity.position:
+		if entity.position.distance_to(get_global_mouse_position()) < closest_entity.position.distance_to(get_global_mouse_position()) :
 			closest_entity = entity
 
 	return closest_entity

@@ -312,5 +312,83 @@ entity_manager = NodePath("../entity_manager")
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_bh36p")
 
+[node name="enemy2" type="CharacterBody2D" parent="." groups=["entity"]]
+position = Vector2(153, 54)
+
+[node name="sprite" type="AnimatedSprite2D" parent="enemy2"]
+modulate = Color(1, 0, 0, 1)
+sprite_frames = ExtResource("3_7mr11")
+animation = &"accelerate"
+
+[node name="collider" type="CollisionShape2D" parent="enemy2"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_7mr11")
+debug_color = Color(1, 0.41733, 0.421734, 0.42)
+
+[node name="entity_manager" type="Node2D" parent="enemy2"]
+script = ExtResource("17_wbfuf")
+damage_ui = ExtResource("19_4utbp")
+max_health = 30.0
+
+[node name="hitbox" type="Area2D" parent="enemy2" node_paths=PackedStringArray("entity_manager")]
+script = ExtResource("19_4cco4")
+entity_manager = NodePath("../entity_manager")
+
+[node name="collider" type="CollisionShape2D" parent="enemy2/hitbox"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_bh36p")
+
+[node name="enemy3" type="CharacterBody2D" parent="." groups=["entity"]]
+position = Vector2(55, 87)
+
+[node name="sprite" type="AnimatedSprite2D" parent="enemy3"]
+modulate = Color(1, 0, 0, 1)
+sprite_frames = ExtResource("3_7mr11")
+animation = &"accelerate"
+
+[node name="collider" type="CollisionShape2D" parent="enemy3"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_7mr11")
+debug_color = Color(1, 0.41733, 0.421734, 0.42)
+
+[node name="entity_manager" type="Node2D" parent="enemy3"]
+script = ExtResource("17_wbfuf")
+damage_ui = ExtResource("19_4utbp")
+max_health = 30.0
+
+[node name="hitbox" type="Area2D" parent="enemy3" node_paths=PackedStringArray("entity_manager")]
+script = ExtResource("19_4cco4")
+entity_manager = NodePath("../entity_manager")
+
+[node name="collider" type="CollisionShape2D" parent="enemy3/hitbox"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_bh36p")
+
+[node name="enemy4" type="CharacterBody2D" parent="." groups=["entity"]]
+position = Vector2(83, 39)
+
+[node name="sprite" type="AnimatedSprite2D" parent="enemy4"]
+modulate = Color(1, 0, 0, 1)
+sprite_frames = ExtResource("3_7mr11")
+animation = &"accelerate"
+
+[node name="collider" type="CollisionShape2D" parent="enemy4"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_7mr11")
+debug_color = Color(1, 0.41733, 0.421734, 0.42)
+
+[node name="entity_manager" type="Node2D" parent="enemy4"]
+script = ExtResource("17_wbfuf")
+damage_ui = ExtResource("19_4utbp")
+max_health = 30.0
+
+[node name="hitbox" type="Area2D" parent="enemy4" node_paths=PackedStringArray("entity_manager")]
+script = ExtResource("19_4cco4")
+entity_manager = NodePath("../entity_manager")
+
+[node name="collider" type="CollisionShape2D" parent="enemy4/hitbox"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_bh36p")
+
 [connection signal="mouse_entered" from="interactable" to="interactable" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="interactable" to="interactable" method="_on_mouse_exited"]
