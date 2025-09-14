@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SignalManager="*res://scripts/managers/signalmanager.gd"
+EnumManager="*res://scripts/managers/enum_manager.gd"
 
 [debug]
 
