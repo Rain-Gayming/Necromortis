@@ -17,6 +17,11 @@ extends Node2D
 func _ready() -> void:
 	current_health = max_health
 
+func damage_main_stat(main_stat: EnumManager.MainStat, damage: int):
+	match main_stat:
+		EnumManager.MainStat.Health:
+			take_damage(damage)
+
 func take_damage(damage: float) -> void:
 	current_health -= damage
 
