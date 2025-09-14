@@ -23,3 +23,5 @@ func attack() -> void:
 	
 	# renders the projectile
 	get_tree().current_scene.add_child(spawned_projectile)
+
+

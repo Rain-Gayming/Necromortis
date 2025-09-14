@@ -9,19 +9,27 @@ extends CharacterBody2D
 
 @export_group("Homing")
 @export var target: Node2D
+@export var had_target: bool
 
 func _ready():
 	look_at(direction)
 	if stats.is_homing:
 		target = get_closest_target()
-
+		if target != null:
+			had_target = true
 func _process(_delta: float) -> void:
 	velocity = direction * stats.speed 
+	
+
 	if stats.is_homing and target != null:
 		direction = position.direction_to(target.position) 
 		look_at(target.position)
-	elif target == null:
-		look_at(direction)
+	if had_target and target == null:
+		if get_closest_target() == null:
+			had_target = false
+		else:
+			target = get_closest_target()
+		
 
 	move_and_slide()
 

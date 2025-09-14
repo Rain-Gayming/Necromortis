@@ -1,5 +1,5 @@
 class_name  Entity
-extends Node
+extends CharacterBody2D
 
 @export var entity_manager: EntityManager
 
