@@ -393,6 +393,7 @@ mouse_filter = 2
 texture = ExtResource("14_4utbp")
 
 [node name="quick_bar" type="Control" parent="player"]
+z_index = 4096
 layout_mode = 3
 anchors_preset = 0
 offset_left = -110.0

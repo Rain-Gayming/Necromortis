@@ -12,18 +12,21 @@ extends CharacterBody2D
 @export var had_target: bool
 
 func _ready():
-	look_at(direction)
+	look_at(to_global(direction))
 	if stats.is_homing:
 		target = get_closest_target()
 		if target != null:
 			had_target = true
+
 func _process(_delta: float) -> void:
 	velocity = direction * stats.speed 
 	
-
+	# move towards a target if it has one
 	if stats.is_homing and target != null:
 		direction = position.direction_to(target.position) 
-		look_at(target.position)
+		look_at(to_global(direction))
+
+	# if the projectiles lost its target (eg it died) look for a new one, if it cant find one move in the direction
 	if had_target and target == null:
 		if get_closest_target() == null:
 			had_target = false
