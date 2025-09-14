@@ -54,3 +54,7 @@ func get_closest_target() -> Node2D:
 			closest_entity = entity
 
 	return closest_entity
+
+func _on_area_body_entered(body:Node2D) -> void:
+	if body is TileMapLayer:	
+		queue_free()

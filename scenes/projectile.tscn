@@ -22,3 +22,5 @@ texture = ExtResource("2_softn")
 shape = SubResource("RectangleShape2D_wbfuf")
 
 [connection signal="area_entered" from="area" to="." method="_on_area_area_entered"]
+[connection signal="body_entered" from="area" to="." method="_on_area_body_entered"]
+[connection signal="body_shape_entered" from="area" to="." method="_on_area_body_shape_entered"]
