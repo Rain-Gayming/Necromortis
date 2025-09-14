@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=50 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
@@ -19,7 +19,9 @@
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="16_4cco4"]
 [ext_resource type="Script" uid="uid://bn2yuabj5i3k2" path="res://scripts/entities/entity_manager.gd" id="17_wbfuf"]
 [ext_resource type="Texture2D" uid="uid://bnvtrpm4vg8xe" path="res://assets/enemies/skeleton/skeleton_dead.png" id="18_3hj8r"]
+[ext_resource type="Texture2D" uid="uid://qkox2saroho8" path="res://assets/ui/container/item_slot.png" id="18_aovkq"]
 [ext_resource type="Script" uid="uid://dt1ogtaf3kamq" path="res://scripts/entities/moving_enemy.gd" id="18_c2ioa"]
+[ext_resource type="PackedScene" uid="uid://g03akx055lls" path="res://scenes/ui/quickbar/quickslot_button.tscn" id="19_3livq"]
 [ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="19_4cco4"]
 [ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="19_4utbp"]
 [ext_resource type="Texture2D" uid="uid://bw2p5frc23n7d" path="res://assets/enemies/skeleton/skeleton_idle.png" id="19_el4dt"]
@@ -47,6 +49,9 @@ item = SubResource("Resource_hxpbh")
 amount = 0
 effects = Array[ExtResource("5_diu3e")]([])
 metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_c2ioa"]
+diffuse_texture = ExtResource("6_biqms")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c2ioa"]
 atlas = ExtResource("19_el4dt")
@@ -235,11 +240,11 @@ player_weapon_holder = NodePath("player_weapon_holder")
 position = Vector2(16, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="player/player_combat_manager/player_weapon_holder/projectile_spawn_point"]
+visible = false
 scale = Vector2(0.525, 0.525)
 texture = ExtResource("16_4cco4")
 
 [node name="ui_inventory" type="Control" parent="player"]
-visible = false
 z_index = 4096
 layout_mode = 3
 anchors_preset = 0
@@ -386,6 +391,135 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("14_4utbp")
+
+[node name="quick_bar" type="Control" parent="player"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -110.0
+offset_top = 104.0
+offset_right = 110.0
+offset_bottom = 132.0
+
+[node name="quick_bar_background" type="NinePatchRect" parent="player/quick_bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_biqms")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="background_holder" type="GridContainer" parent="player/quick_bar/quick_bar_background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 0
+columns = 9
+
+[node name="TextureRect" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("18_aovkq")
+
+[node name="TextureRect2" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("18_aovkq")
+
+[node name="TextureRect3" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("18_aovkq")
+
+[node name="TextureRect4" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("18_aovkq")
+
+[node name="TextureRect5" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("18_aovkq")
+
+[node name="TextureRect6" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("18_aovkq")
+
+[node name="TextureRect7" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("18_aovkq")
+
+[node name="TextureRect8" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("18_aovkq")
+
+[node name="TextureRect9" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("18_aovkq")
+
+[node name="quick_slot_holder" type="GridContainer" parent="player/quick_bar/quick_bar_background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 0
+columns = 9
+
+[node name="quickslot_button" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+layout_mode = 2
+
+[node name="quickslot_button2" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+layout_mode = 2
+
+[node name="quickslot_button3" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+layout_mode = 2
+
+[node name="quickslot_button4" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+layout_mode = 2
+
+[node name="quickslot_button5" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+layout_mode = 2
+
+[node name="quickslot_button6" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+layout_mode = 2
+
+[node name="quickslot_button7" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+layout_mode = 2
+
+[node name="quickslot_button8" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+layout_mode = 2
+
+[node name="quickslot_button9" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="player/quick_bar"]
+visible = false
+layout_mode = 0
+offset_right = 414.0
+offset_bottom = 40.0
+texture = SubResource("CanvasTexture_c2ioa")
+expand_mode = 2
 
 [node name="enemy" type="CharacterBody2D" parent="." node_paths=PackedStringArray("target", "agent", "entity_manager") groups=["entity"]]
 position = Vector2(101, 86)

@@ -1,19 +1,13 @@
 [gd_scene load_steps=4 format=3 uid="uid://dveio40f4v4of"]
 
 [ext_resource type="Script" uid="uid://bgvwib1e20rd6" path="res://scripts/containers/container_slot.gd" id="1_c3lde"]
+[ext_resource type="StyleBox" uid="uid://pa6e82rvf8h2" path="res://resources/styles/button_style.tres" id="1_q8ykd"]
 [ext_resource type="FontFile" uid="uid://phur6jy3hc6o" path="res://assets/font/GothicByte.ttf" id="3_q8ykd"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o753k"]
-bg_color = Color(0, 0, 0, 0.196078)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
 
 [node name="container_slot" type="Button" node_paths=PackedStringArray("slot_icon", "slot_amount")]
 z_index = 1
 custom_minimum_size = Vector2(24, 24)
-theme_override_styles/focus = SubResource("StyleBoxFlat_o753k")
+theme_override_styles/focus = ExtResource("1_q8ykd")
 flat = true
 script = ExtResource("1_c3lde")
 slot_icon = NodePath("container_icon")
