@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=41 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="16_4cco4"]
 [ext_resource type="Script" uid="uid://bn2yuabj5i3k2" path="res://scripts/entities/entity_manager.gd" id="17_wbfuf"]
 [ext_resource type="Texture2D" uid="uid://bnvtrpm4vg8xe" path="res://assets/enemies/skeleton/skeleton_dead.png" id="18_3hj8r"]
+[ext_resource type="Script" uid="uid://b32kupgetjqd0" path="res://scripts/entities/entity.gd" id="18_el4dt"]
 [ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="19_4cco4"]
 [ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="19_4utbp"]
 [ext_resource type="Texture2D" uid="uid://bw2p5frc23n7d" path="res://assets/enemies/skeleton/skeleton_idle.png" id="19_el4dt"]
@@ -353,22 +354,26 @@ visible = false
 position = Vector2(-9.53674e-07, 0)
 texture = ExtResource("14_4utbp")
 
-[node name="enemy" type="CharacterBody2D" parent="." groups=["entity"]]
+[node name="enemy" type="CharacterBody2D" parent="." node_paths=PackedStringArray("entity_manager") groups=["entity"]]
 position = Vector2(109, 84)
+script = ExtResource("18_el4dt")
+entity_manager = NodePath("entity_manager")
 
 [node name="sprite" type="AnimatedSprite2D" parent="enemy"]
 sprite_frames = SubResource("SpriteFrames_mctla")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.159868
+frame_progress = 0.666271
 
 [node name="collider" type="CollisionShape2D" parent="enemy"]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_7mr11")
 debug_color = Color(1, 0.41733, 0.421734, 0.42)
 
-[node name="entity_manager" type="Node2D" parent="enemy"]
+[node name="entity_manager" type="Node2D" parent="enemy" node_paths=PackedStringArray("hit_collider", "sprite")]
 script = ExtResource("17_wbfuf")
+hit_collider = NodePath("../hitbox")
+sprite = NodePath("../sprite")
 damage_ui = ExtResource("19_4utbp")
 max_health = 30.0
 

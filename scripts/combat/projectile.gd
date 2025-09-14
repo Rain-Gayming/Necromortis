@@ -17,9 +17,11 @@ func _ready():
 
 func _process(_delta: float) -> void:
 	velocity = direction * stats.speed 
-	if stats.is_homing:
+	if stats.is_homing and target != null:
 		direction = position.direction_to(target.position) 
 		look_at(target.position)
+	elif target == null:
+		look_at(direction)
 
 	move_and_slide()
 
@@ -33,6 +35,9 @@ func _on_area_area_entered(area:Area2D) -> void:
 func get_closest_target() -> Node2D:
 	var closest_entity: Node2D
 	for entity in get_tree().get_nodes_in_group("entity"):
+		if entity.entity_manager.is_dead:
+			continue
+
 		if closest_entity == null:
 			closest_entity = entity
 			continue

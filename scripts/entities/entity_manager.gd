@@ -1,11 +1,15 @@
 class_name EntityManager
 extends Node2D
 
+@export var hit_collider: Area2D 
+@export var sprite: AnimatedSprite2D
+
 @export_group("UI")
 @export var damage_ui: PackedScene
 
 @export_group("Stats")
 @export_group("Stats/Health")
+@export var is_dead: bool
 @export var max_health: float
 @export var current_health: float
 @export var health_regeneration: float
@@ -25,4 +29,6 @@ func take_damage(damage: float) -> void:
 		die()
 
 func die():
-	print("i am dead")
+	sprite.play("dead")
+	is_dead = true
+	hit_collider.process_mode = Node.PROCESS_MODE_DISABLED
