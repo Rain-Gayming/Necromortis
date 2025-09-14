@@ -26,6 +26,10 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="viewport"
 
+[global_group]
+
+entity="for all entities"
+
 [gui]
 
 theme/custom_font="uid://phur6jy3hc6o"

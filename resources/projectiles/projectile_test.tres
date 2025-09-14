@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ProjectileResource" load_steps=2 format=3 uid="uid://4lnqaf4o6w16"]
+
+[ext_resource type="Script" uid="uid://c37fweg8raabq" path="res://scripts/combat/projectile_stats.gd" id="1_beb23"]
+
+[resource]
+script = ExtResource("1_beb23")
+min_damage = 1
+max_damage = 15
+speed = 150.0
+area_range = 2.0
+last_time = 0.0
+is_homing = true
+metadata/_custom_type_script = "uid://c37fweg8raabq"

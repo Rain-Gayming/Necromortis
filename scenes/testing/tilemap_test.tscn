@@ -286,7 +286,7 @@ visible = false
 position = Vector2(-9.53674e-07, 0)
 texture = ExtResource("14_4utbp")
 
-[node name="enemy" type="CharacterBody2D" parent="."]
+[node name="enemy" type="CharacterBody2D" parent="." groups=["entity"]]
 position = Vector2(109, 84)
 
 [node name="sprite" type="AnimatedSprite2D" parent="enemy"]
