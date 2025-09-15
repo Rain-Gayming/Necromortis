@@ -13,7 +13,7 @@ func _ready() -> void:
 	make_path()
 
 func _physics_process(delta: float) -> void:
-	if not entity_manager.is_dead:
+	if not entity_manager.is_dead: 
 
 		var dir = to_local(agent.get_next_path_position()).normalized()
 
@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			sprite.play("idle")
 	
-	move_and_slide()
+		move_and_slide()
 
 func make_path() -> void:
 	if not entity_manager.is_dead:
