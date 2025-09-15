@@ -12,8 +12,8 @@ extends Node2D
 
 @export_group("Stats")
 @export_group("Stats/Health")
-@export var is_dead: bool
-@export var is_dying: bool
+@export var is_dead: bool # actual is dead flag
+@export var is_dying: bool # animation trigger
 @export var max_health: float
 @export var current_health: float
 @export var health_regeneration: float
