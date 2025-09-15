@@ -1,5 +1,5 @@
 class_name ContainerItem
-extends Resource
+extends QuickSlotable 
 
 @export var item: Item
 @export var amount: int

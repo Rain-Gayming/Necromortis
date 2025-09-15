@@ -1,5 +1,5 @@
 class_name Item
-extends Resource
+extends Resource 
 
 @export_category("Item Info")
 @export var item_name: String

@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=55 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
@@ -11,9 +11,11 @@
 [ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/container_item.gd" id="6_mhxj8"]
 [ext_resource type="Script" uid="uid://krmwt15gdy5t" path="res://scripts/containers/container_ui.gd" id="8_q8sev"]
 [ext_resource type="PackedScene" uid="uid://dveio40f4v4of" path="res://scenes/ui/container/item_slot.tscn" id="9_174aa"]
+[ext_resource type="Script" uid="uid://buiqkes0lksb" path="res://scripts/player/player_manager.gd" id="10_3livq"]
 [ext_resource type="Texture2D" uid="uid://c8r86b6dye5fp" path="res://assets/ui/container/backpack.png" id="10_617kr"]
 [ext_resource type="PackedScene" uid="uid://b5bg8hat6epw8" path="res://scenes/projectile.tscn" id="10_bh36p"]
 [ext_resource type="Script" uid="uid://ct52ugkqxqyot" path="res://scripts/player/player_combat_manager.gd" id="12_bh36p"]
+[ext_resource type="PackedScene" uid="uid://cgwe0dub2v5qv" path="res://scenes/spell_projectile.tscn" id="12_mfp0e"]
 [ext_resource type="Script" uid="uid://buh5c1qxjbyb" path="res://scripts/managers/cursor_manager.gd" id="13_4cco4"]
 [ext_resource type="Texture2D" uid="uid://cjgtebkmujat4" path="res://assets/ui/crosshair.png" id="14_4utbp"]
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="16_4cco4"]
@@ -25,7 +27,9 @@
 [ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="19_4cco4"]
 [ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="19_4utbp"]
 [ext_resource type="Texture2D" uid="uid://bw2p5frc23n7d" path="res://assets/enemies/skeleton/skeleton_idle.png" id="19_el4dt"]
+[ext_resource type="Script" uid="uid://dq3o100xgwqqb" path="res://scripts/magic/container_spell.gd" id="20_n4al1"]
 [ext_resource type="Texture2D" uid="uid://cjukr05nq62om" path="res://assets/enemies/skeleton/skeleton_walking.png" id="21_c2ioa"]
+[ext_resource type="Resource" uid="uid://cydm84e87go2n" path="res://resources/spells/spell_fireball.tres" id="21_lia6u"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_c2ioa"]
 vertices = PackedVector2Array(10.1328, -11, 970.969, -731, 963.031, 547.102, 9.99219, -8.07812, -69.8672, 85, -57.9531, 78.1562, -58.0938, 88.1094, -70.0078, 87.9219, -69.9531, 69, -69.8672, 69, -57.9922, 59, -70, 43, -149.867, 85, -137.953, 78.1562, -138.094, 88.1094, -150.008, 87.9219, -149.953, 69, -149.867, 69, -137.992, 59, -150, 43, -69.8672, -11, -57.9531, -17.8281, -58.0938, -7.89062, -70.0078, -8.07812, -69.9531, -27, -69.8672, -27, -57.9922, -37, -70, -53, -149.867, -11, -137.953, -17.8281, -138.094, -7.89062, -150.008, -8.07812, -149.953, -27, -149.867, -27, -137.992, -37, -150, -53, -218.094, 88.1094, -213, 88.0234, -213, 101, -133, 88.0234, -133, 101, -155, 101, -53, 88.0234, -53, 101, -75, 101, -218.094, -7.89062, -213, -7.96875, -213, 5, -155, 5, -133, -7.96875, -133, 5, -137.992, 43, -75, 5, -53, -7.96875, -53, 5, -57.9922, 43, 10.0469, -27, 10.1328, -27, 10, -53, -955.031, -731, 1.21094, -53, -11, -60.3828, 10.1328, 85, 10.0469, 69, 10.1328, 69, -57.9922, -53, -57.9609, -37, -137.992, -53, -137.961, -37, -217.992, -53, -217.961, -37, -217.992, -37, -57.9609, 59, -137.961, 59, -217.992, 43, -217.961, 59, -217.992, 59, -150, -11, -70, -11, 10, -11, -150, 85, -70, 85, 9.99219, 87.9219, 10, 85, -155, 87.9766, -75, 87.9766, 5, 101, 5, 87.9766, -962.961, 586.891, -155, -8.00781, -75, -8.00781, 5, 5, 5, -8.00781, 10, 43, -217.953, 78.1562, -37, -60.7188, -37, -59.0391, -49.1719, -53, -117, -60.7188, -117, -59.0391, -129.172, -53, -197, -60.7188, -197, -59.0391, -209.172, -53, -37, 35.2812, -37, 36.9531, -49.1719, 43, -117, 35.2812, -117, 36.9531, -129.172, 43, -197, 35.2812, -197, 36.9531, -209.172, 43, 1.21094, 43, -11, 36.7422, -11, 35.6172, -22.1484, 30.9922, -25.7812, 31.0312, -78.7891, 43, -91, 36.7422, -91, 35.6172, -102.148, 30.9922, -105.781, 31.0312, -158.789, 43, -171, 36.7422, -171, 35.6172, -182.148, 30.9922, -185.781, 31.0312, -217.953, -17.8281, -11, -59.25, -22.1484, -65.0078, -25.7812, -64.9688, -78.7891, -53, -91, -60.3828, -91, -59.25, -102.148, -65.0078, -105.781, -64.9688, -158.789, -53, -171, -60.3828, -171, -59.25, -182.148, -65.0078, -185.781, -64.9688)
@@ -49,6 +53,11 @@ item = SubResource("Resource_hxpbh")
 amount = 0
 effects = Array[ExtResource("5_diu3e")]([])
 metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="Resource" id="Resource_mfp0e"]
+script = ExtResource("20_n4al1")
+spell = ExtResource("21_lia6u")
+metadata/_custom_type_script = "uid://dq3o100xgwqqb"
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_c2ioa"]
 diffuse_texture = ExtResource("6_biqms")
@@ -228,9 +237,15 @@ test_item = SubResource("Resource_diu3e")
 container_ui = NodePath("../ui_inventory")
 metadata/_custom_type_script = "uid://3kgcmfdjgooo"
 
+[node name="player_manager" type="Node" parent="player" node_paths=PackedStringArray("player_combat_manager")]
+script = ExtResource("10_3livq")
+player_combat_manager = NodePath("../player_combat_manager")
+metadata/_custom_type_script = "uid://buiqkes0lksb"
+
 [node name="player_combat_manager" type="Node2D" parent="player" node_paths=PackedStringArray("projectile_spawn_point", "player_weapon_holder")]
 script = ExtResource("12_bh36p")
-current_projectile = ExtResource("10_bh36p")
+spell_projectile_scene = ExtResource("12_mfp0e")
+projectile_scene = ExtResource("10_bh36p")
 projectile_spawn_point = NodePath("player_weapon_holder/projectile_spawn_point")
 player_weapon_holder = NodePath("player_weapon_holder")
 
@@ -371,6 +386,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="cursor" type="Node2D" parent="player" node_paths=PackedStringArray("cursor_sprite")]
+top_level = true
 z_index = 4096
 position = Vector2(3, 0)
 script = ExtResource("13_4cco4")
@@ -487,32 +503,42 @@ grow_vertical = 2
 theme_override_constants/h_separation = 0
 columns = 9
 
-[node name="quickslot_button" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+[node name="quickslot_button" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
+player_manager = NodePath("../../../../player_manager")
+slottable = SubResource("Resource_mfp0e")
 
-[node name="quickslot_button2" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+[node name="quickslot_button2" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
+player_manager = NodePath("../../../../player_manager")
 
-[node name="quickslot_button3" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+[node name="quickslot_button3" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
+player_manager = NodePath("../../../../player_manager")
 
-[node name="quickslot_button4" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+[node name="quickslot_button4" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
+player_manager = NodePath("../../../../player_manager")
 
-[node name="quickslot_button5" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+[node name="quickslot_button5" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
+player_manager = NodePath("../../../../player_manager")
 
-[node name="quickslot_button6" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+[node name="quickslot_button6" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
+player_manager = NodePath("../../../../player_manager")
 
-[node name="quickslot_button7" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+[node name="quickslot_button7" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
+player_manager = NodePath("../../../../player_manager")
 
-[node name="quickslot_button8" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+[node name="quickslot_button8" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
+player_manager = NodePath("../../../../player_manager")
 
-[node name="quickslot_button9" parent="player/quick_bar/quick_bar_background/quick_slot_holder" instance=ExtResource("19_3livq")]
+[node name="quickslot_button9" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
+player_manager = NodePath("../../../../player_manager")
 
 [node name="TextureRect" type="TextureRect" parent="player/quick_bar"]
 visible = false

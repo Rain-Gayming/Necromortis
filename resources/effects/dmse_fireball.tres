@@ -9,6 +9,6 @@ effect_name = "Damage Health"
 effect_range = 0
 effect_duration = 1
 min_magnitude = 5
-max_magnitude = 15
+max_magnitude = 500
 activation = 1
 metadata/_custom_type_script = "uid://djxm2bkvxdti0"

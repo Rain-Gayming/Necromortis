@@ -1,11 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://g03akx055lls"]
+[gd_scene load_steps=3 format=3 uid="uid://g03akx055lls"]
 
 [ext_resource type="StyleBox" uid="uid://pa6e82rvf8h2" path="res://resources/styles/button_style.tres" id="1_sdtrk"]
+[ext_resource type="Script" uid="uid://buw26ksadnseg" path="res://scripts/quickbar/quickbar_slot.gd" id="2_sdtrk"]
 
 [node name="quickslot_button" type="Button"]
 custom_minimum_size = Vector2(24, 24)
 theme_override_styles/focus = ExtResource("1_sdtrk")
 flat = true
+script = ExtResource("2_sdtrk")
 
 [node name="quickslot_icon" type="TextureRect" parent="."]
 layout_mode = 1
@@ -14,3 +16,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[connection signal="pressed" from="." to="." method="clicked"]

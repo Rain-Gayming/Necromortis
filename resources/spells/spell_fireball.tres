@@ -10,5 +10,7 @@ script = ExtResource("2_l6ica")
 spell_name = "Fireball"
 spell_icon = ExtResource("3_l6ica")
 spell_cost = 0.0
+is_homing = false
+speed = 15.0
 effects = Array[ExtResource("1_eopij")]([ExtResource("2_hhj50")])
 metadata/_custom_type_script = "uid://dwosnjommup00"
