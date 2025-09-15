@@ -302,6 +302,7 @@ agent = NodePath("agent2D")
 entity_manager = NodePath("entity_manager")
 
 [node name="sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_mctla")
 animation = &"revive"
 autoplay = "idle"
@@ -311,8 +312,9 @@ position = Vector2(0, -0.5)
 shape = SubResource("CircleShape2D_c2ioa")
 debug_color = Color(1, 0.41733, 0.421734, 0.42)
 
-[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("hit_collider", "sprite", "combat_manager")]
+[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("collider", "hit_collider", "sprite", "combat_manager")]
 script = ExtResource("6_vyoit")
+collider = NodePath("../collider")
 hit_collider = NodePath("../hitbox")
 sprite = NodePath("../sprite")
 damage_ui = ExtResource("7_cdqyv")

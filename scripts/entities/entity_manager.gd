@@ -1,6 +1,7 @@
 class_name EntityManager
 extends Node2D
 
+@export var collider: CollisionShape2D 
 @export var hit_collider: Area2D 
 @export var sprite: AnimatedSprite2D
 
@@ -20,6 +21,9 @@ extends Node2D
 
 func _ready() -> void:
 	current_health = max_health
+
+func _process(_delta: float) -> void:
+	collider.disabled = is_dead
 
 func damage_main_stat(main_stat: EnumManager.MainStat, damage: int):
 	match main_stat:
