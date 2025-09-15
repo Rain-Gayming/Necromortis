@@ -3,11 +3,12 @@
 [ext_resource type="StyleBox" uid="uid://pa6e82rvf8h2" path="res://resources/styles/button_style.tres" id="1_sdtrk"]
 [ext_resource type="Script" uid="uid://buw26ksadnseg" path="res://scripts/quickbar/quickbar_slot.gd" id="2_sdtrk"]
 
-[node name="quickslot_button" type="Button"]
+[node name="quickslot_button" type="Button" node_paths=PackedStringArray("slot_icon")]
 custom_minimum_size = Vector2(24, 24)
 theme_override_styles/focus = ExtResource("1_sdtrk")
 flat = true
 script = ExtResource("2_sdtrk")
+slot_icon = NodePath("quickslot_icon")
 
 [node name="quickslot_icon" type="TextureRect" parent="."]
 layout_mode = 1

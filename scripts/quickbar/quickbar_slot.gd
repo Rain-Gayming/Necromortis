@@ -3,6 +3,13 @@ extends Node
 
 @export var player_manager: PlayerManager
 @export var slottable: QuickSlotable
+@export var slot_icon: TextureRect
+
+func _ready() -> void:
+	slot_icon.hide()
+	if slottable is ContainerSpell:
+		slot_icon.show()
+		slot_icon.texture = slottable.spell.spell_icon
 
 func clicked():
 	slottable.quickslot_used(player_manager)	

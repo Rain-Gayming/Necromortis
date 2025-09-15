@@ -1,6 +1,7 @@
 class_name Projectile
 extends CharacterBody2D 
 
+@export var sprite: Sprite2D
 @export_group("Stats")
 @export var stats: ProjectileResource
 

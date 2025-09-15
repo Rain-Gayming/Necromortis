@@ -1,11 +1,15 @@
 class_name SpellProjectile
 extends Projectile
 
+
 @export_group("Stats")
 @export var spell: Spell
 
 func _ready():
 	look_at(to_global(direction))
+	
+	sprite.texture = spell.spell_icon
+
 	if spell.is_homing:
 		target = get_closest_target()
 		if target != null:
@@ -34,9 +38,20 @@ func _process(_delta: float) -> void:
 
 func _on_area_area_entered(area:Area2D) -> void:
 	if area is HitBox:
-		for effect in spell.effects:
+		if not area.entity_manager.is_dead:
 
-			var damage = randi_range(effect.min_magnitude, effect.max_magnitude)	
-			area.take_damage(damage)
-		
-		queue_free()	
+			for effect in spell.effects:
+
+				var damage = randi_range(effect.min_magnitude, effect.max_magnitude)	
+				area.take_damage(damage)
+				
+			queue_free()
+		else:
+			for effect in spell.effects:
+				if effect is ReviveEffect:
+					
+					# revives the entity and turns them to the player if needed
+					area.entity_manager.revive()
+					area.entity_manager.combat_manager.is_hostile = !effect.turns_target
+
+					queue_free()

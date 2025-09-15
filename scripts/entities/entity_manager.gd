@@ -7,6 +7,9 @@ extends Node2D
 @export_group("UI")
 @export var damage_ui: PackedScene
 
+@export_group("Combat")
+@export var combat_manager: EntityCombatManager
+
 @export_group("Stats")
 @export_group("Stats/Health")
 @export var is_dead: bool
@@ -36,4 +39,7 @@ func take_damage(damage: float) -> void:
 func die():
 	sprite.play("dead")
 	is_dead = true
-	hit_collider.process_mode = Node.PROCESS_MODE_DISABLED
+
+func revive():
+	sprite.play("idle")
+	is_dead = false

@@ -6,9 +6,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wbfuf"]
 size = Vector2(16, 18)
 
-[node name="projectile" type="CharacterBody2D"]
+[node name="projectile" type="CharacterBody2D" node_paths=PackedStringArray("sprite")]
 z_index = 5
 script = ExtResource("1_v3qra")
+sprite = NodePath("sprite")
 
 [node name="sprite" type="Sprite2D" parent="."]
 texture = ExtResource("3_qao35")

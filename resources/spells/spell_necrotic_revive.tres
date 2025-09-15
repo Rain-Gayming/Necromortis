@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=6 format=3 uid="uid://cjs1lga6kyoah"]
+
+[ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="1_wou5c"]
+[ext_resource type="Resource" uid="uid://dia43efs5qkba" path="res://resources/effects/sce_necromancy_heal.tres" id="2_ajac1"]
+[ext_resource type="Script" uid="uid://dwosnjommup00" path="res://scripts/magic/spell.gd" id="2_f61iw"]
+[ext_resource type="Resource" uid="uid://bi2s6b3t1ys80" path="res://resources/effects/re_necrotic_revive.tres" id="3_tqybr"]
+[ext_resource type="Texture2D" uid="uid://h56lb5xirkm" path="res://assets/projectiles/necromancy.png" id="4_tqybr"]
+
+[resource]
+script = ExtResource("2_f61iw")
+spell_name = "Necrotic Revive"
+spell_icon = ExtResource("4_tqybr")
+spell_cost = 0.0
+is_homing = false
+speed = 150.0
+effects = Array[ExtResource("1_wou5c")]([ExtResource("2_ajac1"), ExtResource("3_tqybr")])
+metadata/_custom_type_script = "uid://dwosnjommup00"

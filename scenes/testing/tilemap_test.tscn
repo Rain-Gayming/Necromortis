@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=58 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
@@ -30,6 +30,8 @@
 [ext_resource type="Script" uid="uid://dq3o100xgwqqb" path="res://scripts/magic/container_spell.gd" id="20_n4al1"]
 [ext_resource type="Texture2D" uid="uid://cjukr05nq62om" path="res://assets/enemies/skeleton/skeleton_walking.png" id="21_c2ioa"]
 [ext_resource type="Resource" uid="uid://cydm84e87go2n" path="res://resources/spells/spell_fireball.tres" id="21_lia6u"]
+[ext_resource type="Resource" uid="uid://cjs1lga6kyoah" path="res://resources/spells/spell_necrotic_revive.tres" id="24_mctla"]
+[ext_resource type="Script" uid="uid://ya7o8ebyabl8" path="res://scripts/combat/entity_combat_manager.gd" id="31_h8qok"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_c2ioa"]
 vertices = PackedVector2Array(10.1328, -11, 970.969, -731, 963.031, 547.102, 9.99219, -8.07812, -69.8672, 85, -57.9531, 78.1562, -58.0938, 88.1094, -70.0078, 87.9219, -69.9531, 69, -69.8672, 69, -57.9922, 59, -70, 43, -149.867, 85, -137.953, 78.1562, -138.094, 88.1094, -150.008, 87.9219, -149.953, 69, -149.867, 69, -137.992, 59, -150, 43, -69.8672, -11, -57.9531, -17.8281, -58.0938, -7.89062, -70.0078, -8.07812, -69.9531, -27, -69.8672, -27, -57.9922, -37, -70, -53, -149.867, -11, -137.953, -17.8281, -138.094, -7.89062, -150.008, -8.07812, -149.953, -27, -149.867, -27, -137.992, -37, -150, -53, -218.094, 88.1094, -213, 88.0234, -213, 101, -133, 88.0234, -133, 101, -155, 101, -53, 88.0234, -53, 101, -75, 101, -218.094, -7.89062, -213, -7.96875, -213, 5, -155, 5, -133, -7.96875, -133, 5, -137.992, 43, -75, 5, -53, -7.96875, -53, 5, -57.9922, 43, 10.0469, -27, 10.1328, -27, 10, -53, -955.031, -731, 1.21094, -53, -11, -60.3828, 10.1328, 85, 10.0469, 69, 10.1328, 69, -57.9922, -53, -57.9609, -37, -137.992, -53, -137.961, -37, -217.992, -53, -217.961, -37, -217.992, -37, -57.9609, 59, -137.961, 59, -217.992, 43, -217.961, 59, -217.992, 59, -150, -11, -70, -11, 10, -11, -150, 85, -70, 85, 9.99219, 87.9219, 10, 85, -155, 87.9766, -75, 87.9766, 5, 101, 5, 87.9766, -962.961, 586.891, -155, -8.00781, -75, -8.00781, 5, 5, 5, -8.00781, 10, 43, -217.953, 78.1562, -37, -60.7188, -37, -59.0391, -49.1719, -53, -117, -60.7188, -117, -59.0391, -129.172, -53, -197, -60.7188, -197, -59.0391, -209.172, -53, -37, 35.2812, -37, 36.9531, -49.1719, 43, -117, 35.2812, -117, 36.9531, -129.172, 43, -197, 35.2812, -197, 36.9531, -209.172, 43, 1.21094, 43, -11, 36.7422, -11, 35.6172, -22.1484, 30.9922, -25.7812, 31.0312, -78.7891, 43, -91, 36.7422, -91, 35.6172, -102.148, 30.9922, -105.781, 31.0312, -158.789, 43, -171, 36.7422, -171, 35.6172, -182.148, 30.9922, -185.781, 31.0312, -217.953, -17.8281, -11, -59.25, -22.1484, -65.0078, -25.7812, -64.9688, -78.7891, -53, -91, -60.3828, -91, -59.25, -102.148, -65.0078, -105.781, -64.9688, -158.789, -53, -171, -60.3828, -171, -59.25, -182.148, -65.0078, -185.781, -64.9688)
@@ -57,6 +59,11 @@ metadata/_custom_type_script = "uid://bdq3fylws5303"
 [sub_resource type="Resource" id="Resource_mfp0e"]
 script = ExtResource("20_n4al1")
 spell = ExtResource("21_lia6u")
+metadata/_custom_type_script = "uid://dq3o100xgwqqb"
+
+[sub_resource type="Resource" id="Resource_h8qok"]
+script = ExtResource("20_n4al1")
+spell = ExtResource("24_mctla")
 metadata/_custom_type_script = "uid://dq3o100xgwqqb"
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_c2ioa"]
@@ -511,6 +518,7 @@ slottable = SubResource("Resource_mfp0e")
 [node name="quickslot_button2" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
 player_manager = NodePath("../../../../player_manager")
+slottable = SubResource("Resource_h8qok")
 
 [node name="quickslot_button3" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
@@ -567,12 +575,18 @@ position = Vector2(0, -0.5)
 shape = SubResource("CircleShape2D_c2ioa")
 debug_color = Color(1, 0.41733, 0.421734, 0.42)
 
-[node name="entity_manager" type="Node2D" parent="enemy" node_paths=PackedStringArray("hit_collider", "sprite")]
+[node name="entity_manager" type="Node2D" parent="enemy" node_paths=PackedStringArray("hit_collider", "sprite", "combat_manager")]
 script = ExtResource("17_wbfuf")
 hit_collider = NodePath("../hitbox")
 sprite = NodePath("../sprite")
 damage_ui = ExtResource("19_4utbp")
+combat_manager = NodePath("entity_combat_manager")
 max_health = 30.0
+
+[node name="entity_combat_manager" type="Node2D" parent="enemy/entity_manager"]
+script = ExtResource("31_h8qok")
+is_hostile = true
+metadata/_custom_type_script = "uid://ya7o8ebyabl8"
 
 [node name="hitbox" type="Area2D" parent="enemy" node_paths=PackedStringArray("entity_manager")]
 script = ExtResource("19_4cco4")
@@ -584,7 +598,7 @@ shape = SubResource("RectangleShape2D_bh36p")
 
 [node name="agent2D" type="NavigationAgent2D" parent="enemy"]
 path_desired_distance = 3.0
-target_desired_distance = 3.0
+target_desired_distance = 25.0
 navigation_layers = 3
 avoidance_enabled = true
 radius = 5.0
