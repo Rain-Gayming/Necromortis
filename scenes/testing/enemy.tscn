@@ -1,0 +1,278 @@
+[gd_scene load_steps=38 format=3 uid="uid://ib206apdc4v"]
+
+[ext_resource type="Script" uid="uid://dt1ogtaf3kamq" path="res://scripts/entities/moving_enemy.gd" id="1_tqeih"]
+[ext_resource type="Texture2D" uid="uid://bnvtrpm4vg8xe" path="res://assets/enemies/skeleton/skeleton_dead.png" id="2_ge0oe"]
+[ext_resource type="Texture2D" uid="uid://bj6t21irlb7s4" path="res://assets/enemies/skeleton/skeleton_dying.png" id="3_l5tqj"]
+[ext_resource type="Texture2D" uid="uid://bw2p5frc23n7d" path="res://assets/enemies/skeleton/skeleton_idle.png" id="4_qphr2"]
+[ext_resource type="Texture2D" uid="uid://cjukr05nq62om" path="res://assets/enemies/skeleton/skeleton_walking.png" id="5_4n334"]
+[ext_resource type="Script" uid="uid://bn2yuabj5i3k2" path="res://scripts/entities/entity_manager.gd" id="6_vyoit"]
+[ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="7_cdqyv"]
+[ext_resource type="Script" uid="uid://ya7o8ebyabl8" path="res://scripts/combat/entity_combat_manager.gd" id="8_gem8c"]
+[ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="9_m4vik"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yflba"]
+atlas = ExtResource("3_l5tqj")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnbby"]
+atlas = ExtResource("3_l5tqj")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hvv5"]
+atlas = ExtResource("3_l5tqj")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtvqr"]
+atlas = ExtResource("3_l5tqj")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqh4c"]
+atlas = ExtResource("3_l5tqj")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gvig"]
+atlas = ExtResource("3_l5tqj")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1xq3"]
+atlas = ExtResource("3_l5tqj")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjw3g"]
+atlas = ExtResource("3_l5tqj")
+region = Rect2(168, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jly6d"]
+atlas = ExtResource("3_l5tqj")
+region = Rect2(192, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ha4l"]
+atlas = ExtResource("3_l5tqj")
+region = Rect2(216, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2ioa"]
+atlas = ExtResource("4_qphr2")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aovkq"]
+atlas = ExtResource("4_qphr2")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3livq"]
+atlas = ExtResource("4_qphr2")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4t2d1"]
+atlas = ExtResource("4_qphr2")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4al1"]
+atlas = ExtResource("4_qphr2")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lia6u"]
+atlas = ExtResource("4_qphr2")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfp0e"]
+atlas = ExtResource("4_qphr2")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mctla"]
+atlas = ExtResource("5_4n334")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8qok"]
+atlas = ExtResource("5_4n334")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_muumb"]
+atlas = ExtResource("5_4n334")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkna2"]
+atlas = ExtResource("5_4n334")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7cd0"]
+atlas = ExtResource("5_4n334")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jthxk"]
+atlas = ExtResource("5_4n334")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21441"]
+atlas = ExtResource("5_4n334")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rslu"]
+atlas = ExtResource("5_4n334")
+region = Rect2(168, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mctla"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ge0oe")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yflba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rnbby")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hvv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtvqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqh4c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gvig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1xq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjw3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jly6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ha4l")
+}],
+"loop": false,
+"name": &"dying",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2ioa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aovkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3livq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4t2d1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4al1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lia6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfp0e")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mctla")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8qok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_muumb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkna2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7cd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jthxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21441")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rslu")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c2ioa"]
+radius = 6.18466
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bh36p"]
+size = Vector2(18, 23)
+
+[node name="enemy" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "agent", "entity_manager") groups=["entity"]]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_tqeih")
+speed = 50.0
+sprite = NodePath("sprite")
+agent = NodePath("agent2D")
+entity_manager = NodePath("entity_manager")
+
+[node name="sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_mctla")
+animation = &"dying"
+autoplay = "idle"
+frame = 5
+frame_progress = 0.73843
+
+[node name="collider" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("CircleShape2D_c2ioa")
+debug_color = Color(1, 0.41733, 0.421734, 0.42)
+
+[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("hit_collider", "sprite", "combat_manager")]
+script = ExtResource("6_vyoit")
+hit_collider = NodePath("../hitbox")
+sprite = NodePath("../sprite")
+damage_ui = ExtResource("7_cdqyv")
+combat_manager = NodePath("entity_combat_manager")
+max_health = 30.0
+
+[node name="entity_combat_manager" type="Node2D" parent="entity_manager"]
+script = ExtResource("8_gem8c")
+is_hostile = true
+metadata/_custom_type_script = "uid://ya7o8ebyabl8"
+
+[node name="hitbox" type="Area2D" parent="." node_paths=PackedStringArray("entity_manager")]
+script = ExtResource("9_m4vik")
+entity_manager = NodePath("../entity_manager")
+
+[node name="collider" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_bh36p")
+
+[node name="agent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 3.0
+target_desired_distance = 25.0
+navigation_layers = 3
+avoidance_enabled = true
+avoidance_layers = 2
+avoidance_mask = 2
+debug_enabled = true
+debug_use_custom = true
+debug_path_custom_color = Color(1, 0, 0, 1)
+
+[node name="agent_timer" type="Timer" parent="."]
+wait_time = 0.25
+autostart = true
+
+[connection signal="animation_finished" from="sprite" to="entity_manager" method="_on_sprite_animation_finished"]
+[connection signal="timeout" from="agent_timer" to="." method="_on_agent_timer_timeout"]

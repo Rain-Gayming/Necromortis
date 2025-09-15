@@ -20,6 +20,7 @@ extends Node2D
 func _ready() -> void:
 	current_health = max_health
 
+
 func damage_main_stat(main_stat: EnumManager.MainStat, damage: int):
 	match main_stat:
 		EnumManager.MainStat.Health:
@@ -37,9 +38,14 @@ func take_damage(damage: float) -> void:
 		die()
 
 func die():
-	sprite.play("dead")
 	is_dead = true
+	sprite.play("dying")
 
 func revive():
 	sprite.play("idle")
 	is_dead = false
+
+
+func _on_sprite_animation_finished() -> void:
+	if is_dead:
+		sprite.play("dead")

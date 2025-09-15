@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=33 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
@@ -19,19 +19,12 @@
 [ext_resource type="Script" uid="uid://buh5c1qxjbyb" path="res://scripts/managers/cursor_manager.gd" id="13_4cco4"]
 [ext_resource type="Texture2D" uid="uid://cjgtebkmujat4" path="res://assets/ui/crosshair.png" id="14_4utbp"]
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="16_4cco4"]
-[ext_resource type="Script" uid="uid://bn2yuabj5i3k2" path="res://scripts/entities/entity_manager.gd" id="17_wbfuf"]
-[ext_resource type="Texture2D" uid="uid://bnvtrpm4vg8xe" path="res://assets/enemies/skeleton/skeleton_dead.png" id="18_3hj8r"]
 [ext_resource type="Texture2D" uid="uid://qkox2saroho8" path="res://assets/ui/container/item_slot.png" id="18_aovkq"]
-[ext_resource type="Script" uid="uid://dt1ogtaf3kamq" path="res://scripts/entities/moving_enemy.gd" id="18_c2ioa"]
 [ext_resource type="PackedScene" uid="uid://g03akx055lls" path="res://scenes/ui/quickbar/quickslot_button.tscn" id="19_3livq"]
-[ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="19_4cco4"]
-[ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="19_4utbp"]
-[ext_resource type="Texture2D" uid="uid://bw2p5frc23n7d" path="res://assets/enemies/skeleton/skeleton_idle.png" id="19_el4dt"]
 [ext_resource type="Script" uid="uid://dq3o100xgwqqb" path="res://scripts/magic/container_spell.gd" id="20_n4al1"]
-[ext_resource type="Texture2D" uid="uid://cjukr05nq62om" path="res://assets/enemies/skeleton/skeleton_walking.png" id="21_c2ioa"]
 [ext_resource type="Resource" uid="uid://cydm84e87go2n" path="res://resources/spells/spell_fireball.tres" id="21_lia6u"]
 [ext_resource type="Resource" uid="uid://cjs1lga6kyoah" path="res://resources/spells/spell_necrotic_revive.tres" id="24_mctla"]
-[ext_resource type="Script" uid="uid://ya7o8ebyabl8" path="res://scripts/combat/entity_combat_manager.gd" id="31_h8qok"]
+[ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/testing/enemy.tscn" id="25_aovkq"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_c2ioa"]
 vertices = PackedVector2Array(10.1328, -11, 970.969, -731, 963.031, 547.102, 9.99219, -8.07812, -69.8672, 85, -57.9531, 78.1562, -58.0938, 88.1094, -70.0078, 87.9219, -69.9531, 69, -69.8672, 69, -57.9922, 59, -70, 43, -149.867, 85, -137.953, 78.1562, -138.094, 88.1094, -150.008, 87.9219, -149.953, 69, -149.867, 69, -137.992, 59, -150, 43, -69.8672, -11, -57.9531, -17.8281, -58.0938, -7.89062, -70.0078, -8.07812, -69.9531, -27, -69.8672, -27, -57.9922, -37, -70, -53, -149.867, -11, -137.953, -17.8281, -138.094, -7.89062, -150.008, -8.07812, -149.953, -27, -149.867, -27, -137.992, -37, -150, -53, -218.094, 88.1094, -213, 88.0234, -213, 101, -133, 88.0234, -133, 101, -155, 101, -53, 88.0234, -53, 101, -75, 101, -218.094, -7.89062, -213, -7.96875, -213, 5, -155, 5, -133, -7.96875, -133, 5, -137.992, 43, -75, 5, -53, -7.96875, -53, 5, -57.9922, 43, 10.0469, -27, 10.1328, -27, 10, -53, -955.031, -731, 1.21094, -53, -11, -60.3828, 10.1328, 85, 10.0469, 69, 10.1328, 69, -57.9922, -53, -57.9609, -37, -137.992, -53, -137.961, -37, -217.992, -53, -217.961, -37, -217.992, -37, -57.9609, 59, -137.961, 59, -217.992, 43, -217.961, 59, -217.992, 59, -150, -11, -70, -11, 10, -11, -150, 85, -70, 85, 9.99219, 87.9219, 10, 85, -155, 87.9766, -75, 87.9766, 5, 101, 5, 87.9766, -962.961, 586.891, -155, -8.00781, -75, -8.00781, 5, 5, 5, -8.00781, 10, 43, -217.953, 78.1562, -37, -60.7188, -37, -59.0391, -49.1719, -53, -117, -60.7188, -117, -59.0391, -129.172, -53, -197, -60.7188, -197, -59.0391, -209.172, -53, -37, 35.2812, -37, 36.9531, -49.1719, 43, -117, 35.2812, -117, 36.9531, -129.172, 43, -197, 35.2812, -197, 36.9531, -209.172, 43, 1.21094, 43, -11, 36.7422, -11, 35.6172, -22.1484, 30.9922, -25.7812, 31.0312, -78.7891, 43, -91, 36.7422, -91, 35.6172, -102.148, 30.9922, -105.781, 31.0312, -158.789, 43, -171, 36.7422, -171, 35.6172, -182.148, 30.9922, -185.781, 31.0312, -217.953, -17.8281, -11, -59.25, -22.1484, -65.0078, -25.7812, -64.9688, -78.7891, -53, -91, -60.3828, -91, -59.25, -102.148, -65.0078, -105.781, -64.9688, -158.789, -53, -171, -60.3828, -171, -59.25, -182.148, -65.0078, -185.781, -64.9688)
@@ -68,138 +61,6 @@ metadata/_custom_type_script = "uid://dq3o100xgwqqb"
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_c2ioa"]
 diffuse_texture = ExtResource("6_biqms")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_c2ioa"]
-atlas = ExtResource("19_el4dt")
-region = Rect2(0, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_aovkq"]
-atlas = ExtResource("19_el4dt")
-region = Rect2(24, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3livq"]
-atlas = ExtResource("19_el4dt")
-region = Rect2(48, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4t2d1"]
-atlas = ExtResource("19_el4dt")
-region = Rect2(72, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n4al1"]
-atlas = ExtResource("19_el4dt")
-region = Rect2(96, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lia6u"]
-atlas = ExtResource("19_el4dt")
-region = Rect2(120, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mfp0e"]
-atlas = ExtResource("19_el4dt")
-region = Rect2(144, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mctla"]
-atlas = ExtResource("21_c2ioa")
-region = Rect2(0, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h8qok"]
-atlas = ExtResource("21_c2ioa")
-region = Rect2(24, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_muumb"]
-atlas = ExtResource("21_c2ioa")
-region = Rect2(48, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fkna2"]
-atlas = ExtResource("21_c2ioa")
-region = Rect2(72, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a7cd0"]
-atlas = ExtResource("21_c2ioa")
-region = Rect2(96, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jthxk"]
-atlas = ExtResource("21_c2ioa")
-region = Rect2(120, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_21441"]
-atlas = ExtResource("21_c2ioa")
-region = Rect2(144, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2rslu"]
-atlas = ExtResource("21_c2ioa")
-region = Rect2(168, 0, 24, 24)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_mctla"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("18_3hj8r")
-}],
-"loop": true,
-"name": &"dead",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c2ioa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_aovkq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3livq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4t2d1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n4al1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lia6u")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mfp0e")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mctla")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h8qok")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_muumb")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fkna2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7cd0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jthxk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_21441")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2rslu")
-}],
-"loop": true,
-"name": &"walking",
-"speed": 10.0
-}]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_c2ioa"]
-radius = 6.18466
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bh36p"]
-size = Vector2(18, 23)
 
 [node name="tilemap_test" type="Node2D"]
 
@@ -556,60 +417,30 @@ offset_bottom = 40.0
 texture = SubResource("CanvasTexture_c2ioa")
 expand_mode = 2
 
-[node name="enemy" type="CharacterBody2D" parent="." node_paths=PackedStringArray("target", "agent", "entity_manager") groups=["entity"]]
+[node name="enemy" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
 position = Vector2(101, 86)
-script = ExtResource("18_c2ioa")
-speed = 50.0
 target = NodePath("../player")
-agent = NodePath("agent2D")
-entity_manager = NodePath("entity_manager")
 
-[node name="sprite" type="AnimatedSprite2D" parent="enemy"]
-sprite_frames = SubResource("SpriteFrames_mctla")
-animation = &"walking"
-autoplay = "idle"
-frame_progress = 0.037915
+[node name="enemy2" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
+position = Vector2(129, 106)
+target = NodePath("../player")
 
-[node name="collider" type="CollisionShape2D" parent="enemy"]
-position = Vector2(0, -0.5)
-shape = SubResource("CircleShape2D_c2ioa")
-debug_color = Color(1, 0.41733, 0.421734, 0.42)
+[node name="enemy3" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
+position = Vector2(89, 151)
+target = NodePath("../player")
 
-[node name="entity_manager" type="Node2D" parent="enemy" node_paths=PackedStringArray("hit_collider", "sprite", "combat_manager")]
-script = ExtResource("17_wbfuf")
-hit_collider = NodePath("../hitbox")
-sprite = NodePath("../sprite")
-damage_ui = ExtResource("19_4utbp")
-combat_manager = NodePath("entity_combat_manager")
-max_health = 30.0
+[node name="enemy4" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
+position = Vector2(124, 167)
+target = NodePath("../player")
 
-[node name="entity_combat_manager" type="Node2D" parent="enemy/entity_manager"]
-script = ExtResource("31_h8qok")
-is_hostile = true
-metadata/_custom_type_script = "uid://ya7o8ebyabl8"
+[node name="enemy5" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
+position = Vector2(142, 128)
+target = NodePath("../player")
 
-[node name="hitbox" type="Area2D" parent="enemy" node_paths=PackedStringArray("entity_manager")]
-script = ExtResource("19_4cco4")
-entity_manager = NodePath("../entity_manager")
+[node name="enemy6" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
+position = Vector2(158, 169)
+target = NodePath("../player")
 
-[node name="collider" type="CollisionShape2D" parent="enemy/hitbox"]
-position = Vector2(0, 0.5)
-shape = SubResource("RectangleShape2D_bh36p")
-
-[node name="agent2D" type="NavigationAgent2D" parent="enemy"]
-path_desired_distance = 3.0
-target_desired_distance = 50.0
-navigation_layers = 3
-avoidance_enabled = true
-radius = 5.0
-avoidance_layers = 2
-avoidance_mask = 2
-debug_enabled = true
-debug_use_custom = true
-debug_path_custom_color = Color(1, 0, 0, 1)
-
-[node name="agent_timer" type="Timer" parent="enemy"]
-wait_time = 0.1
-autostart = true
-
-[connection signal="timeout" from="enemy/agent_timer" to="enemy" method="_on_agent_timer_timeout"]
+[node name="enemy7" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
+position = Vector2(171, 143)
+target = NodePath("../player")
