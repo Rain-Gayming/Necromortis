@@ -12,4 +12,7 @@ func _ready() -> void:
 		slot_icon.texture = slottable.spell.spell_icon
 
 func clicked():
+	if not slottable:
+		return
+
 	slottable.quickslot_used(player_manager)	

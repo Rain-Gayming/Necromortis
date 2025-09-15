@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=34 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="16_4cco4"]
 [ext_resource type="Texture2D" uid="uid://qkox2saroho8" path="res://assets/ui/container/item_slot.png" id="18_aovkq"]
 [ext_resource type="PackedScene" uid="uid://g03akx055lls" path="res://scenes/ui/quickbar/quickslot_button.tscn" id="19_3livq"]
+[ext_resource type="Script" uid="uid://dhs0it5g3qd45" path="res://scripts/quickbar/quick_bar.gd" id="20_3livq"]
 [ext_resource type="Script" uid="uid://dq3o100xgwqqb" path="res://scripts/magic/container_spell.gd" id="20_n4al1"]
 [ext_resource type="Resource" uid="uid://cydm84e87go2n" path="res://resources/spells/spell_fireball.tres" id="21_lia6u"]
 [ext_resource type="Resource" uid="uid://cjs1lga6kyoah" path="res://resources/spells/spell_necrotic_revive.tres" id="24_mctla"]
@@ -276,14 +277,16 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("14_4utbp")
 
-[node name="quick_bar" type="Control" parent="player"]
+[node name="quick_bar" type="Control" parent="player" node_paths=PackedStringArray("quick_slots")]
 z_index = 4096
 layout_mode = 3
 anchors_preset = 0
-offset_left = -110.0
-offset_top = 104.0
-offset_right = 110.0
-offset_bottom = 132.0
+offset_left = -65.0
+offset_top = 118.0
+offset_right = 59.0
+offset_bottom = 146.0
+script = ExtResource("20_3livq")
+quick_slots = [NodePath("quick_bar_background/quick_slot_holder/quickslot_button"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button2"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button3"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button4"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button5")]
 
 [node name="quick_bar_background" type="NinePatchRect" parent="player/quick_bar"]
 layout_mode = 1
@@ -337,26 +340,6 @@ custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("18_aovkq")
 
-[node name="TextureRect6" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-texture = ExtResource("18_aovkq")
-
-[node name="TextureRect7" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-texture = ExtResource("18_aovkq")
-
-[node name="TextureRect8" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-texture = ExtResource("18_aovkq")
-
-[node name="TextureRect9" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-texture = ExtResource("18_aovkq")
-
 [node name="quick_slot_holder" type="GridContainer" parent="player/quick_bar/quick_bar_background"]
 layout_mode = 1
 anchors_preset = 15
@@ -390,22 +373,6 @@ layout_mode = 2
 player_manager = NodePath("../../../../player_manager")
 
 [node name="quickslot_button5" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
-layout_mode = 2
-player_manager = NodePath("../../../../player_manager")
-
-[node name="quickslot_button6" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
-layout_mode = 2
-player_manager = NodePath("../../../../player_manager")
-
-[node name="quickslot_button7" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
-layout_mode = 2
-player_manager = NodePath("../../../../player_manager")
-
-[node name="quickslot_button8" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
-layout_mode = 2
-player_manager = NodePath("../../../../player_manager")
-
-[node name="quickslot_button9" parent="player/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
 player_manager = NodePath("../../../../player_manager")
 
