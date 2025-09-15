@@ -598,7 +598,7 @@ shape = SubResource("RectangleShape2D_bh36p")
 
 [node name="agent2D" type="NavigationAgent2D" parent="enemy"]
 path_desired_distance = 3.0
-target_desired_distance = 25.0
+target_desired_distance = 50.0
 navigation_layers = 3
 avoidance_enabled = true
 radius = 5.0
