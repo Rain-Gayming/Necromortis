@@ -5,6 +5,7 @@ extends Label
 var max_y: float
 
 func _ready() -> void:
+	print("spawned")
 	text = var_to_str(damage)
 	
 	# gets a random x position and offsets the position by that

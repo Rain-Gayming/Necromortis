@@ -42,8 +42,8 @@ func _on_area_area_entered(area:Area2D) -> void:
 
 			for effect in spell.effects:
 
-				var damage = randi_range(effect.min_magnitude, effect.max_magnitude)	
-				area.take_damage(damage)
+				var change = randi_range(effect.min_magnitude, effect.max_magnitude)	
+				area.change_health(change)
 				
 			queue_free()
 		else:

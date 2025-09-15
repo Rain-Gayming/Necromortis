@@ -24,14 +24,14 @@ func _ready() -> void:
 func damage_main_stat(main_stat: EnumManager.MainStat, damage: int):
 	match main_stat:
 		EnumManager.MainStat.Health:
-			take_damage(damage)
+			change_health(damage)
 
-func take_damage(damage: float) -> void:
-	current_health -= damage
+func change_health(change: float) -> void:
+	current_health += change 
 
 	var floating_damage = damage_ui.instantiate()
 	floating_damage.global_position = global_position
-	floating_damage.damage = -damage	
+	floating_damage.damage = change 
 	get_tree().current_scene.add_child(floating_damage)
 
 	if current_health <= 0:
