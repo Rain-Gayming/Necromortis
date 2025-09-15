@@ -37,6 +37,9 @@ func change_health(change: float) -> void:
 	floating_damage.global_position = global_position
 	floating_damage.damage = change 
 	get_tree().current_scene.add_child(floating_damage)
+	
+	if current_health >= max_health:
+		current_health = max_health
 
 	if current_health <= 0:
 		die()

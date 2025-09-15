@@ -4,6 +4,7 @@ extends Node
 @export var player_manager: PlayerManager
 @export var slottable: QuickSlotable
 @export var slot_icon: TextureRect
+
 func _ready() -> void:
 	slot_icon.hide()
 	if slottable is ContainerSpell:

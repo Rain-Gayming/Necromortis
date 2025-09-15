@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=35 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="2_5tfjd"]
@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://g03akx055lls" path="res://scenes/ui/quickbar/quickslot_button.tscn" id="19_3livq"]
 [ext_resource type="Script" uid="uid://dhs0it5g3qd45" path="res://scripts/quickbar/quick_bar.gd" id="20_3livq"]
 [ext_resource type="Script" uid="uid://dq3o100xgwqqb" path="res://scripts/magic/container_spell.gd" id="20_n4al1"]
+[ext_resource type="Texture2D" uid="uid://buj8x5ib3gi8n" path="res://assets/ui/container/item_slot_selected.png" id="21_4t2d1"]
 [ext_resource type="Resource" uid="uid://cydm84e87go2n" path="res://resources/spells/spell_fireball.tres" id="21_lia6u"]
 [ext_resource type="Resource" uid="uid://cjs1lga6kyoah" path="res://resources/spells/spell_necrotic_revive.tres" id="24_mctla"]
 [ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/testing/enemy.tscn" id="25_aovkq"]
@@ -128,7 +129,7 @@ visible = false
 scale = Vector2(0.525, 0.525)
 texture = ExtResource("16_4cco4")
 
-[node name="ui_inventory" type="Control" parent="player"]
+[node name="ui_inventory" type="Control" parent="player" node_paths=PackedStringArray("background_slots")]
 z_index = 4096
 layout_mode = 3
 anchors_preset = 0
@@ -137,6 +138,9 @@ offset_top = -112.0
 offset_right = 262.0
 offset_bottom = -16.0
 script = ExtResource("8_q8sev")
+background_slots = [NodePath("background_slots/background_slot"), NodePath("background_slots/background_slot2"), NodePath("background_slots/background_slot3"), NodePath("background_slots/background_slot4"), NodePath("background_slots/background_slot5"), NodePath("background_slots/background_slot6"), NodePath("background_slots/background_slot7"), NodePath("background_slots/background_slot8"), NodePath("background_slots/background_slot9"), NodePath("background_slots/background_slot10"), NodePath("background_slots/background_slot11"), NodePath("background_slots/background_slot12"), NodePath("background_slots/background_slot13"), NodePath("background_slots/background_slot14"), NodePath("background_slots/background_slot15"), NodePath("background_slots/background_slot16"), NodePath("background_slots/background_slot17"), NodePath("background_slots/background_slot18"), NodePath("background_slots/background_slot19"), NodePath("background_slots/background_slot20"), NodePath("background_slots/background_slot21"), NodePath("background_slots/background_slot22"), NodePath("background_slots/background_slot23"), NodePath("background_slots/background_slot24"), NodePath("background_slots/background_slot25"), NodePath("background_slots/background_slot26"), NodePath("background_slots/background_slot27"), NodePath("background_slots/background_slot28"), NodePath("background_slots/background_slot29"), NodePath("background_slots/background_slot30")]
+selected_slot_texture = ExtResource("21_4t2d1")
+slot_texture = ExtResource("18_aovkq")
 
 [node name="background" type="TextureRect" parent="player/ui_inventory"]
 layout_mode = 0
@@ -144,7 +148,7 @@ offset_right = 246.0
 offset_bottom = 96.0
 texture = ExtResource("10_617kr")
 
-[node name="BoxContainer" type="GridContainer" parent="player/ui_inventory"]
+[node name="background_slots" type="GridContainer" parent="player/ui_inventory"]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 21.0
@@ -154,95 +158,285 @@ theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 10
 
-[node name="item_slot" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot2" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot2" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot3" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot3" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot4" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot4" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot5" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot5" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot6" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot6" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot7" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot7" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot8" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot8" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot9" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot9" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot10" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot10" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot11" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot11" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot12" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot12" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot13" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot13" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot14" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot14" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot15" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot15" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot16" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot16" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot17" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot17" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot18" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot18" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot19" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot19" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot20" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot20" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot21" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot21" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot22" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot22" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot23" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot23" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot24" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot24" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot25" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot25" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot26" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot26" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot27" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot27" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot28" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot28" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot29" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot29" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
 
-[node name="item_slot30" parent="player/ui_inventory/BoxContainer" instance=ExtResource("9_174aa")]
+[node name="background_slot30" type="TextureRect" parent="player/ui_inventory/background_slots"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+texture = ExtResource("18_aovkq")
+
+[node name="slots" type="GridContainer" parent="player/ui_inventory"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 21.0
+offset_right = 243.0
+offset_bottom = 93.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="item_slot" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot2" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot3" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot4" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot5" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot6" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot7" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot8" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot9" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot10" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot11" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot12" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot13" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot14" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot15" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot16" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot17" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot18" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot19" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot20" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot21" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot22" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot23" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot24" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot25" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot26" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot27" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot28" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot29" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
+
+[node name="item_slot30" parent="player/ui_inventory/slots" node_paths=PackedStringArray("container_ui") instance=ExtResource("9_174aa")]
+layout_mode = 2
+container_ui = NodePath("../..")
 
 [node name="user_interface" type="Control" parent="player"]
 layout_mode = 3
@@ -277,7 +471,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("14_4utbp")
 
-[node name="quick_bar" type="Control" parent="player" node_paths=PackedStringArray("quick_slots")]
+[node name="quick_bar" type="Control" parent="player" node_paths=PackedStringArray("quick_slots", "background_slots")]
 z_index = 4096
 layout_mode = 3
 anchors_preset = 0
@@ -287,6 +481,9 @@ offset_right = 59.0
 offset_bottom = 146.0
 script = ExtResource("20_3livq")
 quick_slots = [NodePath("quick_bar_background/quick_slot_holder/quickslot_button"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button2"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button3"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button4"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button5")]
+background_slots = [NodePath("quick_bar_background/background_holder/quick_slot_background"), NodePath("quick_bar_background/background_holder/quick_slot_background2"), NodePath("quick_bar_background/background_holder/quick_slot_background3"), NodePath("quick_bar_background/background_holder/quick_slot_background4"), NodePath("quick_bar_background/background_holder/quick_slot_background5")]
+slot_selected_icon = ExtResource("21_4t2d1")
+slot_default_icon = ExtResource("18_aovkq")
 
 [node name="quick_bar_background" type="NinePatchRect" parent="player/quick_bar"]
 layout_mode = 1
@@ -315,27 +512,27 @@ grow_vertical = 2
 theme_override_constants/h_separation = 0
 columns = 9
 
-[node name="TextureRect" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+[node name="quick_slot_background" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("18_aovkq")
 
-[node name="TextureRect2" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+[node name="quick_slot_background2" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("18_aovkq")
 
-[node name="TextureRect3" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+[node name="quick_slot_background3" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("18_aovkq")
 
-[node name="TextureRect4" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+[node name="quick_slot_background4" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("18_aovkq")
 
-[node name="TextureRect5" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
+[node name="quick_slot_background5" type="TextureRect" parent="player/quick_bar/quick_bar_background/background_holder"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("18_aovkq")
