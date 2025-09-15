@@ -42,3 +42,8 @@ func make_path() -> void:
 	
 func _on_agent_timer_timeout() -> void:
 	make_path()
+
+
+func _on_mouse_entered() -> void:
+	pass # Replace with function body.
+

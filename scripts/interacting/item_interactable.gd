@@ -1,5 +1,6 @@
 extends Interactable
 
+@export var parent: Node2D
 @export var item: ContainerItem
 
 func _ready() -> void:
@@ -8,5 +9,10 @@ func _ready() -> void:
 
 func interact():
 	super()
-	SignalManager.emit_player_add_item(item)
+	
+	SignalManager.emit_player_add_item(item.duplicate())
+
+	if parent:
+		parent.queue_free()
+
 	queue_free()

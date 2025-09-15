@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=3 uid="uid://ib206apdc4v"]
+[gd_scene load_steps=56 format=3 uid="uid://ib206apdc4v"]
 
 [ext_resource type="Script" uid="uid://dt1ogtaf3kamq" path="res://scripts/entities/moving_enemy.gd" id="1_tqeih"]
 [ext_resource type="Texture2D" uid="uid://bnvtrpm4vg8xe" path="res://assets/enemies/skeleton/skeleton_dead.png" id="2_ge0oe"]
@@ -9,6 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="7_cdqyv"]
 [ext_resource type="Script" uid="uid://ya7o8ebyabl8" path="res://scripts/combat/entity_combat_manager.gd" id="8_gem8c"]
 [ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="9_m4vik"]
+[ext_resource type="Script" uid="uid://w67luw61tun1" path="res://scripts/interacting/item_interactable.gd" id="10_dbedi"]
+[ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="11_hkoc3"]
+[ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/container_item.gd" id="12_3psa3"]
+[ext_resource type="Script" uid="uid://ls6nlmksngj2" path="res://scripts/containers/items/item_resource.gd" id="12_w7jaw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yflba"]
 atlas = ExtResource("3_l5tqj")
@@ -290,9 +294,30 @@ animations = [{
 radius = 6.18466
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bh36p"]
-size = Vector2(18, 23)
+size = Vector2(12, 21)
 
-[node name="enemy" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "agent", "entity_manager") groups=["entity"]]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nfbxv"]
+load_path = "res://.godot/imported/i_sprite_bone.png-167f3e9713f06452d5b28b025778519f.ctex"
+
+[sub_resource type="Resource" id="Resource_huslv"]
+script = ExtResource("12_w7jaw")
+item_name = "Bone"
+can_stack = true
+item_icon = SubResource("CompressedTexture2D_nfbxv")
+description = ""
+metadata/_custom_type_script = "uid://ls6nlmksngj2"
+
+[sub_resource type="Resource" id="Resource_wtmrc"]
+script = ExtResource("12_3psa3")
+item = SubResource("Resource_huslv")
+amount = 1
+effects = Array[ExtResource("11_hkoc3")]([])
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3psa3"]
+size = Vector2(12, 21)
+
+[node name="enemy_skeleton" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "agent", "entity_manager") groups=["entity"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_tqeih")
@@ -306,16 +331,19 @@ scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_mctla")
 animation = &"revive"
 autoplay = "idle"
+frame = 9
+frame_progress = 1.0
 
 [node name="collider" type="CollisionShape2D" parent="."]
 position = Vector2(0, -0.5)
 shape = SubResource("CircleShape2D_c2ioa")
 debug_color = Color(1, 0.41733, 0.421734, 0.42)
 
-[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("collider", "hit_collider", "sprite", "combat_manager")]
+[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("collider", "hit_collider", "interactable_loot", "sprite", "combat_manager")]
 script = ExtResource("6_vyoit")
 collider = NodePath("../collider")
 hit_collider = NodePath("../hitbox")
+interactable_loot = NodePath("../interactable")
 sprite = NodePath("../sprite")
 damage_ui = ExtResource("7_cdqyv")
 combat_manager = NodePath("entity_combat_manager")
@@ -331,7 +359,7 @@ script = ExtResource("9_m4vik")
 entity_manager = NodePath("../entity_manager")
 
 [node name="collider" type="CollisionShape2D" parent="hitbox"]
-position = Vector2(0, 0.5)
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_bh36p")
 
 [node name="agent2D" type="NavigationAgent2D" parent="."]
@@ -341,7 +369,6 @@ navigation_layers = 3
 avoidance_enabled = true
 avoidance_layers = 2
 avoidance_mask = 2
-debug_enabled = true
 debug_use_custom = true
 debug_path_custom_color = Color(1, 0, 0, 1)
 
@@ -349,5 +376,19 @@ debug_path_custom_color = Color(1, 0, 0, 1)
 wait_time = 0.25
 autostart = true
 
+[node name="interactable" type="Area2D" parent="." node_paths=PackedStringArray("parent")]
+priority = 1
+script = ExtResource("10_dbedi")
+parent = NodePath("..")
+item = SubResource("Resource_wtmrc")
+metadata/_custom_type_script = "uid://ddt5mvy317tkh"
+
+[node name="collider" type="CollisionShape2D" parent="interactable"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_3psa3")
+debug_color = Color(1, 1, 1, 0.0980392)
+
 [connection signal="animation_finished" from="sprite" to="entity_manager" method="_on_sprite_animation_finished"]
 [connection signal="timeout" from="agent_timer" to="." method="_on_agent_timer_timeout"]
+[connection signal="mouse_entered" from="interactable" to="interactable" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="interactable" to="interactable" method="_on_mouse_exited"]

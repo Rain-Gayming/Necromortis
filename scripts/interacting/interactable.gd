@@ -3,7 +3,7 @@ extends Area2D
 
 @export var is_hovered: bool
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not is_hovered:
 		return
 
@@ -12,16 +12,11 @@ func _process(delta: float) -> void:
 	
 	interact()
 
-
 func _on_mouse_exited() -> void:
 	is_hovered = false
-	SignalManager.emit_interactable_cursor(false)
 
 func _on_mouse_entered() -> void:
 	is_hovered = true
-	SignalManager.emit_interactable_cursor(true)
-
-
 
 func interact():
 	pass

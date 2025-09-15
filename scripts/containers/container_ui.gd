@@ -13,7 +13,6 @@ func _ready() -> void:
 		if child is ContainerSlot:
 			child.slot_id = item_slots.size()	
 			item_slots.append(child)
-			print(child.slot_id)
 
 func update_slot(id: int, item: ContainerItem):
 	item_slots[id].item_in_slot = item

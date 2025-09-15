@@ -3,6 +3,7 @@ extends Node2D
 
 @export var collider: CollisionShape2D 
 @export var hit_collider: Area2D 
+@export var interactable_loot: Area2D 
 @export var sprite: AnimatedSprite2D
 
 @export_group("UI")
@@ -47,10 +48,12 @@ func change_health(change: float) -> void:
 func die():
 	is_dead = true
 	is_dying = true
+	interactable_loot.process_mode = Node.PROCESS_MODE_ALWAYS
 	sprite.play("dying")
 
 func revive():
 	is_dying = false
+	interactable_loot.process_mode = Node.PROCESS_MODE_DISABLED
 	sprite.play("revive")
 
 
