@@ -24,7 +24,8 @@ func _process(delta: float) -> void:
 		position = starting_pos
 
 func render(render_text: String):
-	is_rendering = true
+	position = starting_pos
+	is_rendering = true 
 	render_timer = render_length
 	text = render_text
 
