@@ -154,3 +154,4 @@
 ## Scripting:
 
 - refactored spell_projectile.gd
+- fixed several bugs in spell_projectile.gd
