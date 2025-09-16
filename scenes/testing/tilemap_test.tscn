@@ -27,6 +27,7 @@
 [ext_resource type="Resource" uid="uid://cydm84e87go2n" path="res://resources/spells/spell_fireball.tres" id="21_lia6u"]
 [ext_resource type="Resource" uid="uid://cjs1lga6kyoah" path="res://resources/spells/spell_necrotic_revive.tres" id="24_mctla"]
 [ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/entities/enemies/enemy_skeleton.tscn" id="25_aovkq"]
+[ext_resource type="Script" uid="uid://o14nonqartbw" path="res://scripts/ui/floating_text.gd" id="27_mfp0e"]
 [ext_resource type="Script" uid="uid://w67luw61tun1" path="res://scripts/interacting/item_interactable.gd" id="28_lia6u"]
 [ext_resource type="Resource" uid="uid://bmvmkv157fccg" path="res://resources/item/misc/i_bone.tres" id="29_mfp0e"]
 
@@ -62,9 +63,6 @@ metadata/_custom_type_script = "uid://dq3o100xgwqqb"
 script = ExtResource("20_n4al1")
 spell = ExtResource("24_mctla")
 metadata/_custom_type_script = "uid://dq3o100xgwqqb"
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_c2ioa"]
-diffuse_texture = ExtResource("6_biqms")
 
 [sub_resource type="Resource" id="Resource_mctla"]
 script = ExtResource("6_mhxj8")
@@ -484,7 +482,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("14_4utbp")
 
-[node name="quick_bar" type="Control" parent="player" node_paths=PackedStringArray("quick_slots", "background_slots")]
+[node name="quick_bar" type="Control" parent="player" node_paths=PackedStringArray("quick_slots", "background_slots", "quickslot_label")]
 z_index = 4096
 layout_mode = 3
 anchors_preset = 0
@@ -497,6 +495,7 @@ quick_slots = [NodePath("quick_bar_background/quick_slot_holder/quickslot_button
 background_slots = [NodePath("quick_bar_background/background_holder/quick_slot_background"), NodePath("quick_bar_background/background_holder/quick_slot_background2"), NodePath("quick_bar_background/background_holder/quick_slot_background3"), NodePath("quick_bar_background/background_holder/quick_slot_background4"), NodePath("quick_bar_background/background_holder/quick_slot_background5")]
 slot_selected_icon = ExtResource("21_4t2d1")
 slot_default_icon = ExtResource("18_aovkq")
+quickslot_label = NodePath("quickslot_label")
 
 [node name="quick_bar_background" type="NinePatchRect" parent="player/quick_bar"]
 layout_mode = 1
@@ -586,13 +585,15 @@ player_manager = NodePath("../../../../player_manager")
 layout_mode = 2
 player_manager = NodePath("../../../../player_manager")
 
-[node name="TextureRect" type="TextureRect" parent="player/quick_bar"]
-visible = false
+[node name="quickslot_label" type="Label" parent="player/quick_bar"]
 layout_mode = 0
-offset_right = 414.0
-offset_bottom = 40.0
-texture = SubResource("CanvasTexture_c2ioa")
-expand_mode = 2
+offset_top = -16.0
+offset_right = 124.0
+text = "Fireball"
+horizontal_alignment = 1
+script = ExtResource("27_mfp0e")
+y_offset = -5.0
+render_length = 1.25
 
 [node name="enemy" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
 position = Vector2(101, 86)

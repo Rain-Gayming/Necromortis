@@ -4,6 +4,7 @@ extends Node
 @export var background_slots:  Array[TextureRect]
 @export var slot_selected_icon: Texture2D
 @export var slot_default_icon: Texture2D
+@export var quickslot_label: Label
 
 func _process(_delta):
 	if Input.is_action_just_pressed("quickslot_1"):
@@ -23,6 +24,7 @@ func _process(_delta):
 		set_slot_icon_selected(4)
 
 func set_slot_icon_selected(id: int):
+	quickslot_label.render(quick_slots[id].slottable.spell.spell_name)
 	for slot in  background_slots:
 		slot.texture = slot_default_icon
 	
