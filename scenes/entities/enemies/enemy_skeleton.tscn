@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bj6t21irlb7s4" path="res://assets/enemies/skeleton/skeleton_dying.png" id="3_l5tqj"]
 [ext_resource type="Texture2D" uid="uid://bw2p5frc23n7d" path="res://assets/enemies/skeleton/skeleton_idle.png" id="4_qphr2"]
 [ext_resource type="Texture2D" uid="uid://cjukr05nq62om" path="res://assets/enemies/skeleton/skeleton_walking.png" id="5_4n334"]
-[ext_resource type="Script" uid="uid://bn2yuabj5i3k2" path="res://scripts/entities/entity_manager.gd" id="6_vyoit"]
+[ext_resource type="Script" uid="uid://c6f738crldsni" path="res://scripts/entities/enemy_manager.gd" id="6_3psa3"]
 [ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="7_cdqyv"]
 [ext_resource type="Script" uid="uid://ya7o8ebyabl8" path="res://scripts/combat/entity_combat_manager.gd" id="8_gem8c"]
 [ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="9_m4vik"]
@@ -304,14 +304,12 @@ script = ExtResource("12_w7jaw")
 item_name = "Bone"
 can_stack = true
 item_icon = SubResource("CompressedTexture2D_nfbxv")
-description = ""
 metadata/_custom_type_script = "uid://ls6nlmksngj2"
 
 [sub_resource type="Resource" id="Resource_wtmrc"]
 script = ExtResource("12_3psa3")
 item = SubResource("Resource_huslv")
 amount = 1
-effects = Array[ExtResource("11_hkoc3")]([])
 metadata/_custom_type_script = "uid://bdq3fylws5303"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3psa3"]
@@ -339,11 +337,11 @@ position = Vector2(0, -0.5)
 shape = SubResource("CircleShape2D_c2ioa")
 debug_color = Color(1, 0.41733, 0.421734, 0.42)
 
-[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("collider", "hit_collider", "interactable_loot", "sprite", "combat_manager")]
-script = ExtResource("6_vyoit")
+[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("interactable_loot", "collider", "hit_collider", "sprite", "combat_manager")]
+script = ExtResource("6_3psa3")
+interactable_loot = NodePath("../interactable")
 collider = NodePath("../collider")
 hit_collider = NodePath("../hitbox")
-interactable_loot = NodePath("../interactable")
 sprite = NodePath("../sprite")
 damage_ui = ExtResource("7_cdqyv")
 combat_manager = NodePath("entity_combat_manager")

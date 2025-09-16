@@ -153,6 +153,10 @@
 
 - added area of effect attacks
 
+### Player:
+
+- added player_manager.gd for player information
+
 ## UI:
 
 - added a text when selecting the quickslots
@@ -161,3 +165,4 @@
 
 - refactored spell_projectile.gd
 - fixed several bugs in spell_projectile.gd
+- split entity_manager.gd into entity_manager.gd and enemy_manager.gd seperating enemey functionality from the general class

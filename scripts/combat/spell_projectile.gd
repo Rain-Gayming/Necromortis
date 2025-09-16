@@ -37,11 +37,16 @@ func _process(_delta: float) -> void:
 
 
 func _on_area_area_entered(area:Area2D) -> void:
+	if area.is_in_group("player"):
+		return
+
 	for effect in spell.effects:
 			
 		var entities_in_range: Array[EntityManager]
 
 		if area is HitBox:
+			if area.is_in_group("player"):
+				return
 			entities_in_range.append(area.entity_manager)
 
 
@@ -78,5 +83,4 @@ func _on_area_area_entered(area:Area2D) -> void:
 					entity.revive()
 					entity.combat_manager.is_hostile = !effect.turns_target
 
-	
 	queue_free()

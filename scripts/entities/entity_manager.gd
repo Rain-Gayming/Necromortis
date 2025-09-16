@@ -3,14 +3,11 @@ extends Node2D
 
 @export var collider: CollisionShape2D 
 @export var hit_collider: Area2D 
-@export var interactable_loot: Area2D 
 @export var sprite: AnimatedSprite2D
 
 @export_group("UI")
 @export var damage_ui: PackedScene
 
-@export_group("Combat")
-@export var combat_manager: EntityCombatManager
 
 @export_group("Stats")
 @export_group("Stats/Health")
@@ -20,16 +17,20 @@ extends Node2D
 @export var current_health: float
 @export var health_regeneration: float
 
+@export_group("Stats/Mana")
+@export var max_mana: float
+@export var current_mana: float
+@export var mana_regeneration: float
+
 func _ready() -> void:
 	current_health = max_health
-
-func _process(_delta: float) -> void:
-	collider.disabled = is_dead
 
 func damage_main_stat(main_stat: EnumManager.MainStat, damage: int):
 	match main_stat:
 		EnumManager.MainStat.Health:
 			change_health(damage)
+		EnumManager.MainStat.Mana:
+			change_mana(damage)
 
 func change_health(change: float) -> void:
 	current_health += change 
@@ -45,15 +46,19 @@ func change_health(change: float) -> void:
 	if current_health <= 0:
 		die()
 
+func change_mana(change: float) -> void:
+	current_mana += change 
+	
+	if current_mana >= max_mana:
+		current_mana = max_mana
+
 func die():
 	is_dead = true
 	is_dying = true
-	interactable_loot.process_mode = Node.PROCESS_MODE_ALWAYS
 	sprite.play("dying")
 
 func revive():
 	is_dying = false
-	interactable_loot.process_mode = Node.PROCESS_MODE_DISABLED
 	sprite.play("revive")
 
 
