@@ -1,0 +1,146 @@
+--- 08.09.25 ---
+
+## Gameplay:
+
+### Player:
+
+- added player movement
+
+## UI:
+
+- fixed scaling when changing screen size
+- added an inventory and interaction system
+
+---
+
+09.09.25 ---
+
+## Graphics:
+
+### Player:
+
+- added a simple player sprite
+
+## UI:
+
+- added a custom font
+- added the inventory UI
+
+---
+
+--- 10.09.25 ---
+
+## Graphics:
+
+### Player:
+
+- perminant flipping when changing directions with idle and walking animations
+
+## UI:
+
+- togglable inventory
+
+---
+
+--- 11.09.25 ---
+
+## UI:
+
+- custom cursor system
+
+---
+
+--- 12.09.25 ---
+
+## Gameplay:
+
+### Combat:
+
+- projectiles added
+
+---
+
+--- 13.09.25 ---
+
+## UI:
+
+- added floating text for damaging and healing
+
+---
+
+--- 14.09.25 ---
+
+## Graphics:
+
+### Tile Sets:
+
+- shadow grass tiles
+
+### Entities:
+
+- skeleton asset
+
+## Gameplay:
+
+### Magic & Combat:
+
+- projectlies can home into targets
+- projectiles breaking when they hit a collider
+- projectiles have stats
+- spells and effects
+
+### AI:
+
+- entities can die
+- entties can move
+- ai navigate around coliding tiles
+
+### Misc:
+
+- added entity_manager
+
+## UI:
+
+- quick bar UI
+
+---
+
+--- 15.09.25 ---
+
+## Graphics:
+
+### Entities:
+
+- AI now play dying, moving and reviving animations
+- added dying, moving and reviving animations to the skeleton
+
+## Gameplay:
+
+### Magic & Combat:
+
+- finished spells
+- added healing spells
+
+### AI:
+
+- reviving dead entities
+- AI now stay a distance away from the player
+- entities no longer have colliders when they die
+
+### Misc:
+
+- fixed bugs with interactions
+
+## UI:
+
+- implemented quickslots
+- added keybinds for the quickslots
+- added a selected sprite for itemslots and quickslots
+
+---
+
+--- 16.09.25 ---
+
+## UI:
+
+- Added a text when selecting the quickslots
