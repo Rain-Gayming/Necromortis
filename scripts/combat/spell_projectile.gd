@@ -40,7 +40,10 @@ func _on_area_area_entered(area:Area2D) -> void:
 	for effect in spell.effects:
 			
 		var entities_in_range: Array[EntityManager]
-		
+
+		if area is HitBox:
+			entities_in_range.append(area.entity_manager)
+
 
 		# for each entity in the world
 		for entity in get_tree().get_nodes_in_group("entity"):
