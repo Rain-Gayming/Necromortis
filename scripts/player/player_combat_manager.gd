@@ -26,6 +26,7 @@ func attack() -> void:
 		spawned_projectile = spell_projectile_scene.instantiate()
 		spawned_projectile.spell = current_spell
 		
+		current_spell.calculate_mana_cost()
 		# gets the projectiles direction based off the spawn point and the mouses position
 		spawned_projectile.direction = projectile_spawn_point.global_position.direction_to(get_global_mouse_position()) 
 

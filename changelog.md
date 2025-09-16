@@ -152,6 +152,7 @@
 ### Combat:
 
 - added area of effect attacks
+- added mana cost to spells
 
 ### Player:
 

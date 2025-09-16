@@ -2,12 +2,16 @@ class_name Effect
 extends Resource
 
 @export_group("Effect Information")
+@export var base_effect: BaseEffect 
+
 @export var effect_name: String
-@export var effect_range: int 
-@export var effect_duration: int 
-@export var min_magnitude: int
-@export var max_magnitude: int
+@export_range(1, 50) var effect_range: float 
+@export_range(1, 300) var effect_duration: float 
+@export_range(1, 300) var min_magnitude: float 
+@export_range(1, 300) var max_magnitude: float 
+@export_range(1, 500) var duration: float 
 @export var activation: EnumManager.EffectActivation 
 
 func trigger(entity_manager: EntityManager): 
 	print("I have triggered on " + entity_manager.name)
+

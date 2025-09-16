@@ -2,7 +2,6 @@ class_name EnemyManager
 extends EntityManager 
 
 @export var interactable_loot: Area2D 
-
 func _process(_delta: float) -> void:
 	collider.disabled = is_dead
 

@@ -343,8 +343,8 @@ interactable_loot = NodePath("../interactable")
 collider = NodePath("../collider")
 hit_collider = NodePath("../hitbox")
 sprite = NodePath("../sprite")
-damage_ui = ExtResource("7_cdqyv")
 combat_manager = NodePath("entity_combat_manager")
+damage_ui = ExtResource("7_cdqyv")
 max_health = 30.0
 
 [node name="entity_combat_manager" type="Node2D" parent="entity_manager"]

@@ -4,6 +4,7 @@ extends Node2D
 @export var collider: CollisionShape2D 
 @export var hit_collider: Area2D 
 @export var sprite: AnimatedSprite2D
+@export var combat_manager: CombatManager
 
 @export_group("UI")
 @export var damage_ui: PackedScene

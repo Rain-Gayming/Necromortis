@@ -81,6 +81,7 @@ func _on_area_area_entered(area:Area2D) -> void:
 					
 					# revives the entity and turns them to the player if needed
 					entity.revive()
+
 					entity.combat_manager.is_hostile = !effect.turns_target
 
 	queue_free()

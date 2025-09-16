@@ -1,15 +1,12 @@
-[gd_resource type="Resource" script_class="StatChangeEffect" load_steps=2 format=3 uid="uid://dia43efs5qkba"]
+[gd_resource type="Resource" script_class="StatChangeEffect" load_steps=3 format=3 uid="uid://dia43efs5qkba"]
 
 [ext_resource type="Script" uid="uid://djxm2bkvxdti0" path="res://scripts/effects/stat_change_effect.gd" id="1_i1tqk"]
+[ext_resource type="Resource" uid="uid://bxt156xmwocbn" path="res://resources/base_effects/be_necrotic_heal.tres" id="1_ppv0i"]
 
 [resource]
 script = ExtResource("1_i1tqk")
 effects_main_stat = true
-main_stat = 0
+base_effect = ExtResource("1_ppv0i")
 effect_name = "Necrotic Heal"
-effect_range = 0
-effect_duration = 0
-min_magnitude = 5
-max_magnitude = 25
 activation = 1
 metadata/_custom_type_script = "uid://djxm2bkvxdti0"

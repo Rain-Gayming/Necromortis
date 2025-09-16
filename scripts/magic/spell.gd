@@ -10,3 +10,28 @@ extends Resource
 @export var is_homing: bool
 @export var speed: float
 @export var effects: Array[Effect]
+
+
+func calculate_mana_cost() -> int:
+	var total_cost = 0
+	
+	for effect in effects:
+
+		var base_cost = effect.base_effect.base_cost 
+
+		if base_cost < 1:
+			base_cost = 1
+
+		var cost = (((abs(effect.min_magnitude) + abs(effect.max_magnitude)) * effect.duration * base_cost + (effect.effect_range * base_cost)))
+		
+		if cost < base_cost:
+			cost = base_cost
+
+
+		if effect.activation == EnumManager.EffectActivation.Target:
+			cost = cost * 1.5
+		
+		total_cost = total_cost + floor(cost)
+	
+
+	return total_cost 

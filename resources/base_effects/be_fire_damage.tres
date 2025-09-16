@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BaseEffect" load_steps=2 format=3 uid="uid://b3ofqj4qteu6i"]
+
+[ext_resource type="Script" uid="uid://brnr38ltoypd" path="res://scripts/effects/base_effect.gd" id="1_71yfl"]
+
+[resource]
+script = ExtResource("1_71yfl")
+base_cost = 5.0
+metadata/_custom_type_script = "uid://brnr38ltoypd"

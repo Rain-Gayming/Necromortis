@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="StatChangeEffect" load_steps=2 format=3 uid="uid://bh6qcugpupxrf"]
+[gd_resource type="Resource" script_class="StatChangeEffect" load_steps=3 format=3 uid="uid://bh6qcugpupxrf"]
 
+[ext_resource type="Resource" uid="uid://b3ofqj4qteu6i" path="res://resources/base_effects/be_fire_damage.tres" id="1_2gbtp"]
 [ext_resource type="Script" uid="uid://djxm2bkvxdti0" path="res://scripts/effects/stat_change_effect.gd" id="1_hhhvb"]
 
 [resource]
 script = ExtResource("1_hhhvb")
 effects_main_stat = true
-main_stat = 0
+base_effect = ExtResource("1_2gbtp")
 effect_name = "Damage Health"
-effect_range = 0
-effect_duration = 1
-min_magnitude = -5
-max_magnitude = -20
+effect_range = 1.0
+effect_duration = 1.0
+min_magnitude = -5.0
+max_magnitude = 1.0
 activation = 1
 metadata/_custom_type_script = "uid://djxm2bkvxdti0"
