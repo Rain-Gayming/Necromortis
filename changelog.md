@@ -141,6 +141,12 @@
 
 --- 16.09.25 ---
 
+## Graphics:
+
+### Tileset:
+
+- added new grass and path tiles
+
 ## Gameplay:
 
 ### Combat:
