@@ -141,6 +141,16 @@
 
 --- 16.09.25 ---
 
+## Gameplay:
+
+### Combat:
+
+- added area of effect attacks
+
 ## UI:
 
-- Added a text when selecting the quickslots
+- added a text when selecting the quickslots
+
+## Scripting:
+
+- refactored spell_projectile.gd
