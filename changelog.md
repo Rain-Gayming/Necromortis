@@ -167,3 +167,29 @@
 - refactored spell_projectile.gd
 - fixed several bugs in spell_projectile.gd
 - split entity_manager.gd into entity_manager.gd and enemy_manager.gd seperating enemey functionality from the general class
+
+---
+
+--- 17.09.25 ---
+
+## Graphics:
+
+### Tileset:
+
+- replaced all tile maps
+
+### Player:
+
+- replace all player assets
+
+### Entities:
+
+- replaced skeleton assets
+
+### UI:
+
+- replaced all UI assets
+
+### Other:
+
+- replaced all magic sprites

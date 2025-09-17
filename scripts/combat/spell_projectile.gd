@@ -73,7 +73,7 @@ func _on_area_area_entered(area:Area2D) -> void:
 				
 				# this needs some way of changing the effect for each one
 				# possibly a function in the effect
-				var change = randi_range(effect.min_magnitude, effect.max_magnitude)
+				var change = floor(randf_range(effect.min_magnitude, effect.max_magnitude))
 				entity.change_health(change)
 				
 			else:

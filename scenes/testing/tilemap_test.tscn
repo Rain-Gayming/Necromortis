@@ -105,9 +105,8 @@ zoom = Vector2(3.5, 3.5)
 
 [node name="sprite" type="AnimatedSprite2D" parent="player"]
 sprite_frames = ExtResource("3_7mr11")
-animation = &"idle"
+animation = &"walking_horizontal"
 autoplay = "idle"
-frame_progress = 0.439893
 
 [node name="collider" type="CollisionShape2D" parent="player" groups=["player"]]
 shape = SubResource("CircleShape2D_5tfjd")
@@ -145,6 +144,7 @@ player_weapon_holder = NodePath("player_weapon_holder")
 position = Vector2(16, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="player/player_manager/player_combat_manager/player_weapon_holder/projectile_spawn_point"]
+visible = false
 scale = Vector2(0.525, 0.525)
 texture = ExtResource("16_4cco4")
 

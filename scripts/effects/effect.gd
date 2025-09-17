@@ -9,6 +9,8 @@ extends Resource
 @export_range(1, 300) var effect_duration: float 
 @export_range(1, 300) var min_magnitude: float 
 @export_range(1, 300) var max_magnitude: float 
+@export var min_neg: bool
+@export var max_neg: bool
 @export_range(1, 500) var duration: float 
 @export var activation: EnumManager.EffectActivation 
 
