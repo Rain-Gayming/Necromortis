@@ -6,8 +6,9 @@ extends EntityManager
 @export var collider: Node2D
 @export var target: Node2D
 @export var agent: NavigationAgent2D
-
+@export var sprite: AnimatedSprite2D
 var current_move_speed: float
+var has_flipped: bool
 
 func _ready():
 	current_move_speed = entity_stats.walk_speed
@@ -28,6 +29,15 @@ func _process(_delta: float) -> void:
 			
 			return
 		
+		if dir.x < 0:
+			has_flipped = true
+			sprite.position = Vector2()
+			sprite.position = Vector2(-7, -14)
+		elif dir.x > 0:
+			has_flipped = false
+			sprite.position = Vector2(7, -14)
+		sprite.flip_h = has_flipped
+
 		state_machine.current_state.move(dir, current_move_speed)
 	else:
 		state_machine.swap_state(PatrolState)

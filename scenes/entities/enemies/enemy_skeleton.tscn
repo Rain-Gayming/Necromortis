@@ -398,19 +398,21 @@ entity_manager = NodePath("entity_manager")
 
 [node name="sprite" type="AnimatedSprite2D" parent="."]
 y_sort_enabled = true
-position = Vector2(7, -14)
+position = Vector2(-8, -14)
 scale = Vector2(0.9, 0.9)
 sprite_frames = SubResource("SpriteFrames_mctla")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.10009322
+flip_h = true
 
-[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("interactable_loot", "collider", "agent", "combat_manager", "entity", "state_machine", "stat_manager")]
+[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("interactable_loot", "collider", "agent", "sprite", "combat_manager", "entity", "state_machine", "stat_manager")]
 script = ExtResource("6_3psa3")
 attack_range = 2.0
 interactable_loot = NodePath("../interactable")
 collider = NodePath("../collider")
 agent = NodePath("../agent")
+sprite = NodePath("../sprite")
 combat_manager = NodePath("entity_combat_manager")
 entity = NodePath("..")
 state_machine = NodePath("state_machine")

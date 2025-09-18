@@ -200,6 +200,13 @@
 
 ## Graphics:
 
-## Entities:
+### Entities:
 
 - added a spear animation to the skeleton
+- entities now flip sprites when moving
+
+## Gameplay:
+
+### General:
+
+- added state machines
