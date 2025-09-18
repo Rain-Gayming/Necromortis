@@ -193,3 +193,13 @@
 ### Other:
 
 - replaced all magic sprites
+
+---
+
+--- 18.09.25 ---
+
+## Graphics:
+
+## Entities:
+
+- added a spear animation to the skeleton

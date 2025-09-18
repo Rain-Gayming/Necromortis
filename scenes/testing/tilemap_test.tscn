@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cgwe0dub2v5qv" path="res://scenes/spell_projectile.tscn" id="12_mfp0e"]
 [ext_resource type="Script" uid="uid://buh5c1qxjbyb" path="res://scripts/managers/cursor_manager.gd" id="13_4cco4"]
 [ext_resource type="Texture2D" uid="uid://cjgtebkmujat4" path="res://assets/ui/crosshair.png" id="14_4utbp"]
-[ext_resource type="Script" uid="uid://bqjesuw683qu5" path="res://scripts/player/player_entity_manager.gd" id="15_mctla"]
+[ext_resource type="Script" path="res://scripts/player/player_entity_manager.gd" id="15_mctla"]
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="16_4cco4"]
 [ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="16_h8qok"]
 [ext_resource type="Texture2D" uid="uid://qkox2saroho8" path="res://assets/ui/container/item_slot.png" id="18_aovkq"]
@@ -44,12 +44,16 @@ agent_radius = 5.0
 [sub_resource type="Resource" id="Resource_hxpbh"]
 script = ExtResource("5_qqfqi")
 item_name = "test"
+can_stack = false
 item_icon = ExtResource("6_biqms")
+description = ""
 metadata/_custom_type_script = "uid://ls6nlmksngj2"
 
 [sub_resource type="Resource" id="Resource_diu3e"]
 script = ExtResource("6_mhxj8")
 item = SubResource("Resource_hxpbh")
+amount = 0
+effects = Array[ExtResource("5_diu3e")]([])
 metadata/_custom_type_script = "uid://bdq3fylws5303"
 
 [sub_resource type="Resource" id="Resource_mfp0e"]
@@ -69,6 +73,7 @@ size = Vector2(12, 16)
 script = ExtResource("6_mhxj8")
 item = ExtResource("29_mfp0e")
 amount = 1
+effects = Array[ExtResource("5_diu3e")]([])
 metadata/_custom_type_script = "uid://bdq3fylws5303"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lia6u"]
@@ -101,11 +106,11 @@ script = ExtResource("2_5tfjd")
 movement_speed = 150.0
 sprite = NodePath("sprite")
 
-[node name="camera" type="Camera2D" parent="player"]
+[node name="camera" type="Camera2D" parent="player" groups=["player"]]
 position = Vector2(0, 1)
 zoom = Vector2(3.5, 3.5)
 
-[node name="sprite" type="AnimatedSprite2D" parent="player"]
+[node name="sprite" type="AnimatedSprite2D" parent="player" groups=["player"]]
 y_sort_enabled = true
 sprite_frames = ExtResource("3_7mr11")
 animation = &"walking_horizontal"
@@ -114,17 +119,17 @@ autoplay = "idle"
 [node name="collider" type="CollisionShape2D" parent="player" groups=["player"]]
 shape = SubResource("CircleShape2D_5tfjd")
 
-[node name="player_manager" type="Node2D" parent="player" node_paths=PackedStringArray("player_combat_manager")]
+[node name="player_manager" type="Node2D" parent="player" node_paths=PackedStringArray("player_combat_manager") groups=["player"]]
 script = ExtResource("10_3livq")
 player_combat_manager = NodePath("player_combat_manager")
 
-[node name="player_container" type="Node" parent="player/player_manager" node_paths=PackedStringArray("container_ui")]
+[node name="player_container" type="Node" parent="player/player_manager" node_paths=PackedStringArray("container_ui") groups=["player"]]
 script = ExtResource("4_5tfjd")
 test_item = SubResource("Resource_diu3e")
 container_ui = NodePath("../../user_interface/ui_inventory")
 metadata/_custom_type_script = "uid://3kgcmfdjgooo"
 
-[node name="player_entity_manager" type="Node2D" parent="player/player_manager" node_paths=PackedStringArray("collider", "hit_collider", "sprite")]
+[node name="player_entity_manager" type="Node2D" parent="player/player_manager" node_paths=PackedStringArray("collider", "hit_collider", "sprite") groups=["player"]]
 script = ExtResource("15_mctla")
 collider = NodePath("../../collider")
 hit_collider = NodePath("../../hitbox")
@@ -132,22 +137,20 @@ sprite = NodePath("../../sprite")
 damage_ui = ExtResource("16_h8qok")
 max_health = 15.0
 max_mana = 150.0
-metadata/_custom_type_script = "uid://bqjesuw683qu5"
 
-[node name="player_combat_manager" type="Node2D" parent="player/player_manager" node_paths=PackedStringArray("projectile_spawn_point", "player_weapon_holder")]
+[node name="player_combat_manager" type="Node2D" parent="player/player_manager" node_paths=PackedStringArray("projectile_spawn_point", "player_weapon_holder") groups=["player"]]
 script = ExtResource("12_bh36p")
 spell_projectile_scene = ExtResource("12_mfp0e")
 projectile_scene = ExtResource("10_bh36p")
 projectile_spawn_point = NodePath("player_weapon_holder/projectile_spawn_point")
 player_weapon_holder = NodePath("player_weapon_holder")
 
-[node name="player_weapon_holder" type="Node2D" parent="player/player_manager/player_combat_manager"]
+[node name="player_weapon_holder" type="Node2D" parent="player/player_manager/player_combat_manager" groups=["player"]]
 
-[node name="projectile_spawn_point" type="Node2D" parent="player/player_manager/player_combat_manager/player_weapon_holder"]
+[node name="projectile_spawn_point" type="Node2D" parent="player/player_manager/player_combat_manager/player_weapon_holder" groups=["player"]]
 position = Vector2(16, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="player/player_manager/player_combat_manager/player_weapon_holder/projectile_spawn_point"]
-visible = false
+[node name="Sprite2D" type="Sprite2D" parent="player/player_manager/player_combat_manager/player_weapon_holder/projectile_spawn_point" groups=["player"]]
 scale = Vector2(0.525, 0.525)
 texture = ExtResource("16_4cco4")
 
@@ -612,30 +615,6 @@ shape = SubResource("RectangleShape2D_h8qok")
 
 [node name="enemy" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
 position = Vector2(101, 86)
-target = NodePath("../player")
-
-[node name="enemy2" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
-position = Vector2(129, 106)
-target = NodePath("../player")
-
-[node name="enemy3" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
-position = Vector2(89, 151)
-target = NodePath("../player")
-
-[node name="enemy4" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
-position = Vector2(124, 167)
-target = NodePath("../player")
-
-[node name="enemy5" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
-position = Vector2(142, 128)
-target = NodePath("../player")
-
-[node name="enemy6" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
-position = Vector2(158, 169)
-target = NodePath("../player")
-
-[node name="enemy7" parent="." node_paths=PackedStringArray("target") instance=ExtResource("25_aovkq")]
-position = Vector2(171, 143)
 target = NodePath("../player")
 
 [node name="interactable" type="Area2D" parent="."]

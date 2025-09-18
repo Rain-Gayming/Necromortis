@@ -37,16 +37,11 @@ func _process(_delta: float) -> void:
 
 
 func _on_area_area_entered(area:Area2D) -> void:
-	if area.is_in_group("player"):
-		return
-
 	for effect in spell.effects:
 			
 		var entities_in_range: Array[EntityManager]
 
 		if area is HitBox:
-			if area.is_in_group("player"):
-				return
 			entities_in_range.append(area.entity_manager)
 
 
@@ -73,7 +68,10 @@ func _on_area_area_entered(area:Area2D) -> void:
 				
 				# this needs some way of changing the effect for each one
 				# possibly a function in the effect
-				var change = floor(randf_range(effect.min_magnitude, effect.max_magnitude))
+				var min_magnitude = -effect.min_magnitude if effect.min_neg else effect.min_magnitude
+				var max_magnitude = -effect.max_magnitude if effect.max_neg else effect.max_magnitude
+
+				var change = round(randf_range(min_magnitude, max_magnitude))
 				entity.change_health(change)
 				
 			else:
@@ -81,7 +79,7 @@ func _on_area_area_entered(area:Area2D) -> void:
 					
 					# revives the entity and turns them to the player if needed
 					entity.revive()
-
 					entity.combat_manager.is_hostile = !effect.turns_target
 
-	queue_free()
+	if not area.is_in_group("player"):	
+		queue_free()

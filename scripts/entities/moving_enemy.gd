@@ -12,8 +12,11 @@ extends Entity
 func _ready() -> void:
 	make_path()
 
-func _physics_process(delta: float) -> void:
-	if not entity_manager.is_dead: 
+func _physics_process(_delta: float) -> void:
+	if not entity_manager.is_dead:
+
+		if entity_manager.combat_manager.is_in_combat:
+			return
 
 		var dir = to_local(agent.get_next_path_position()).normalized()
 
