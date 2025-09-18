@@ -3,20 +3,42 @@ extends EntityManager
 
 @export var attack_range: float
 @export var interactable_loot: Area2D 
+@export var collider: Node2D
+@export var target: Node2D
+@export var agent: NavigationAgent2D
+
+var current_move_speed: float
+
+func _ready():
+	current_move_speed = entity_stats.walk_speed
+
 func _process(_delta: float) -> void:
-	collider.disabled = is_dead
+	collider.disabled = stat_manager.is_dead
 	
-	var distance_to_target = position.distance_to(entity.agent.target_position) 
-	print(distance_to_target)	
-	if distance_to_target < attack_range:
-		combat_manager.attack()
+	if target != null:
+		state_machine.swap_state(MovementState)
+
+		var dir = to_local(agent.get_next_path_position()).normalized()
+		agent.target_position = target.global_position
+
+		var distance_to_target = position.distance_to(agent.target_position) 
+
+		if distance_to_target < agent.target_desired_distance:
+			state_machine.swap_state(IdleState)
+			
+			return
+		
+		state_machine.current_state.move(dir, current_move_speed)
 	else:
-		combat_manager.stop_attacking()	
+		state_machine.swap_state(PatrolState)
+func make_path() -> void:
+	if target == null:
+		return
 
-func die():
-	super()
-	interactable_loot.process_mode = Node.PROCESS_MODE_ALWAYS
+	if stat_manager.is_dead:
+		return
 
-func revive():
-	super()
-	interactable_loot.process_mode = Node.PROCESS_MODE_DISABLED
+	agent.target_position = target.global_position
+
+func _on_agent_timer_timeout() -> void:
+	make_path()

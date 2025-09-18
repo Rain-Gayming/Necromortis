@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://bq4vdxrieq7g0" path="res://assets/player/player_walking.png" id="3_aicwx"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kw6nv"]
-load_path = "res://.godot/imported/player_accelerate.png-4860ff9cb1089d6764e4f20d73d7aaa9.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n0cpb"]
 atlas = SubResource("CompressedTexture2D_kw6nv")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=66 format=3 uid="uid://ib206apdc4v"]
+[gd_scene load_steps=72 format=3 uid="uid://ib206apdc4v"]
 
 [ext_resource type="Script" uid="uid://dt1ogtaf3kamq" path="res://scripts/entities/moving_enemy.gd" id="1_tqeih"]
 [ext_resource type="Texture2D" uid="uid://bnvtrpm4vg8xe" path="res://assets/enemies/skeleton/skeleton_dead.png" id="2_ge0oe"]
@@ -7,13 +7,19 @@
 [ext_resource type="Texture2D" uid="uid://bw2p5frc23n7d" path="res://assets/enemies/skeleton/skeleton_idle.png" id="4_qphr2"]
 [ext_resource type="Texture2D" uid="uid://cjukr05nq62om" path="res://assets/enemies/skeleton/skeleton_walking.png" id="5_4n334"]
 [ext_resource type="Script" uid="uid://c6f738crldsni" path="res://scripts/entities/enemy_manager.gd" id="6_3psa3"]
-[ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="7_cdqyv"]
 [ext_resource type="Script" uid="uid://ya7o8ebyabl8" path="res://scripts/combat/entity_combat_manager.gd" id="8_gem8c"]
+[ext_resource type="Resource" uid="uid://c5dc6npv8et2e" path="res://resources/entities/es_skeleton_spearman.tres" id="8_vllp8"]
 [ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="9_m4vik"]
 [ext_resource type="Script" uid="uid://w67luw61tun1" path="res://scripts/interacting/item_interactable.gd" id="10_dbedi"]
+[ext_resource type="Script" uid="uid://cjvotm7xbb2yd" path="res://scripts/state_machine/state_machine.gd" id="10_hutj7"]
 [ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="11_hkoc3"]
+[ext_resource type="Script" uid="uid://bq0bc0723qa04" path="res://scripts/state_machine/idle_state.gd" id="11_vllp8"]
 [ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/container_item.gd" id="12_3psa3"]
+[ext_resource type="Script" uid="uid://b2q8rh6y5uv1y" path="res://scripts/state_machine/movement_state.gd" id="12_ci4v4"]
 [ext_resource type="Script" uid="uid://ls6nlmksngj2" path="res://scripts/containers/items/item_resource.gd" id="12_w7jaw"]
+[ext_resource type="Script" uid="uid://dvs2po65weimk" path="res://scripts/state_machine/attack_state.gd" id="13_cmk77"]
+[ext_resource type="Script" uid="uid://borpxjekknk6a" path="res://scripts/entities/stat_manager.gd" id="14_hutj7"]
+[ext_resource type="Script" uid="uid://djlnt8gi2qnrw" path="res://scripts/state_machine/patrol_state.gd" id="14_qvdpy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w7jaw"]
 atlas = ExtResource("2_w7jaw")
@@ -89,39 +95,39 @@ region = Rect2(416, 0, 52, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cmk77"]
 atlas = ExtResource("4_qphr2")
-region = Rect2(0, 0, 32, 32)
+region = Rect2(0, 0, 52, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvdpy"]
 atlas = ExtResource("4_qphr2")
-region = Rect2(32, 0, 32, 32)
+region = Rect2(52, 0, 52, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i5x0g"]
 atlas = ExtResource("4_qphr2")
-region = Rect2(64, 0, 32, 32)
+region = Rect2(104, 0, 52, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nivh0"]
 atlas = ExtResource("4_qphr2")
-region = Rect2(96, 0, 32, 32)
+region = Rect2(156, 0, 52, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e4y3o"]
 atlas = ExtResource("4_qphr2")
-region = Rect2(128, 0, 32, 32)
+region = Rect2(208, 0, 52, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dxsm6"]
 atlas = ExtResource("4_qphr2")
-region = Rect2(160, 0, 32, 32)
+region = Rect2(260, 0, 52, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r4m2x"]
 atlas = ExtResource("4_qphr2")
-region = Rect2(192, 0, 32, 32)
+region = Rect2(312, 0, 52, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6f6ck"]
 atlas = ExtResource("4_qphr2")
-region = Rect2(224, 0, 32, 32)
+region = Rect2(364, 0, 52, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_10mxo"]
 atlas = ExtResource("4_qphr2")
-region = Rect2(256, 0, 32, 32)
+region = Rect2(416, 0, 52, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dukqm"]
 atlas = ExtResource("3_l5tqj")
@@ -373,26 +379,21 @@ script = ExtResource("12_w7jaw")
 item_name = "Bone"
 can_stack = true
 item_icon = SubResource("CompressedTexture2D_nfbxv")
-description = ""
 metadata/_custom_type_script = "uid://ls6nlmksngj2"
 
 [sub_resource type="Resource" id="Resource_wtmrc"]
 script = ExtResource("12_3psa3")
 item = SubResource("Resource_huslv")
 amount = 1
-effects = Array[ExtResource("11_hkoc3")]([])
 metadata/_custom_type_script = "uid://bdq3fylws5303"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3psa3"]
 size = Vector2(12, 21)
 
-[node name="enemy_skeleton" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "agent", "entity_manager") groups=["entity"]]
+[node name="enemy_skeleton" type="CharacterBody2D" node_paths=PackedStringArray("entity_manager") groups=["entity"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_tqeih")
-speed = 50.0
-sprite = NodePath("sprite")
-agent = NodePath("agent2D")
 entity_manager = NodePath("entity_manager")
 
 [node name="sprite" type="AnimatedSprite2D" parent="."]
@@ -400,21 +401,21 @@ y_sort_enabled = true
 position = Vector2(7, -14)
 scale = Vector2(0.9, 0.9)
 sprite_frames = SubResource("SpriteFrames_mctla")
-animation = &"attack_spear"
+animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.0822188
+frame_progress = 0.10009322
 
-[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("interactable_loot", "collider", "hit_collider", "sprite", "combat_manager", "entity")]
+[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("interactable_loot", "collider", "agent", "combat_manager", "entity", "state_machine", "stat_manager")]
 script = ExtResource("6_3psa3")
 attack_range = 2.0
 interactable_loot = NodePath("../interactable")
 collider = NodePath("../collider")
-hit_collider = NodePath("../hitbox")
-sprite = NodePath("../sprite")
+agent = NodePath("../agent")
 combat_manager = NodePath("entity_combat_manager")
 entity = NodePath("..")
-damage_ui = ExtResource("7_cdqyv")
-max_health = 30.0
+state_machine = NodePath("state_machine")
+stat_manager = NodePath("stat_manager")
+entity_stats = ExtResource("8_vllp8")
 
 [node name="entity_combat_manager" type="Node2D" parent="entity_manager" node_paths=PackedStringArray("entity")]
 script = ExtResource("8_gem8c")
@@ -422,19 +423,49 @@ is_hostile = true
 entity = NodePath("../..")
 metadata/_custom_type_script = "uid://ya7o8ebyabl8"
 
-[node name="agent2D" type="NavigationAgent2D" parent="."]
+[node name="state_machine" type="Node" parent="entity_manager" node_paths=PackedStringArray("sprite", "states")]
+script = ExtResource("10_hutj7")
+sprite = NodePath("../../sprite")
+states = [NodePath("idle_state"), NodePath("movement_state"), NodePath("attack_state"), NodePath("patrol_state")]
+
+[node name="idle_state" type="Node" parent="entity_manager/state_machine" node_paths=PackedStringArray("sprite")]
+script = ExtResource("11_vllp8")
+sprite = NodePath("../../../sprite")
+
+[node name="movement_state" type="Node" parent="entity_manager/state_machine" node_paths=PackedStringArray("character_body", "sprite")]
+script = ExtResource("12_ci4v4")
+character_body = NodePath("../../..")
+sprite = NodePath("../../../sprite")
+
+[node name="attack_state" type="Node" parent="entity_manager/state_machine" node_paths=PackedStringArray("sprite")]
+script = ExtResource("13_cmk77")
+sprite = NodePath("../../../sprite")
+
+[node name="patrol_state" type="Node" parent="entity_manager/state_machine"]
+script = ExtResource("14_qvdpy")
+
+[node name="stat_manager" type="Node" parent="entity_manager" node_paths=PackedStringArray("parent", "sprite")]
+script = ExtResource("14_hutj7")
+parent = NodePath("../..")
+sprite = NodePath("../../sprite")
+metadata/_custom_type_script = "uid://borpxjekknk6a"
+
+[node name="timers" type="Node" parent="."]
+
+[node name="agent_timer" type="Timer" parent="timers"]
+wait_time = 0.25
+autostart = true
+
+[node name="agent" type="NavigationAgent2D" parent="."]
 path_desired_distance = 3.0
 target_desired_distance = 25.0
 navigation_layers = 3
 avoidance_enabled = true
+radius = 6.0
 avoidance_layers = 2
 avoidance_mask = 2
 debug_use_custom = true
 debug_path_custom_color = Color(1, 0, 0, 1)
-
-[node name="agent_timer" type="Timer" parent="."]
-wait_time = 0.25
-autostart = true
 
 [node name="hitbox" type="Area2D" parent="." node_paths=PackedStringArray("entity_manager")]
 visible = false
@@ -466,6 +497,6 @@ shape = SubResource("RectangleShape2D_3psa3")
 debug_color = Color(1, 1, 1, 0.0980392)
 
 [connection signal="animation_finished" from="sprite" to="entity_manager" method="_on_sprite_animation_finished"]
-[connection signal="timeout" from="agent_timer" to="." method="_on_agent_timer_timeout"]
+[connection signal="timeout" from="timers/agent_timer" to="entity_manager" method="_on_agent_timer_timeout"]
 [connection signal="mouse_entered" from="interactable" to="interactable" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="interactable" to="interactable" method="_on_mouse_exited"]
