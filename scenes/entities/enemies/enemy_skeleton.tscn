@@ -1,4 +1,4 @@
-[gd_scene load_steps=72 format=3 uid="uid://ib206apdc4v"]
+[gd_scene load_steps=73 format=3 uid="uid://ib206apdc4v"]
 
 [ext_resource type="Script" uid="uid://dt1ogtaf3kamq" path="res://scripts/entities/moving_enemy.gd" id="1_tqeih"]
 [ext_resource type="Texture2D" uid="uid://bnvtrpm4vg8xe" path="res://assets/enemies/skeleton/skeleton_dead.png" id="2_ge0oe"]
@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://b2q8rh6y5uv1y" path="res://scripts/state_machine/movement_state.gd" id="12_ci4v4"]
 [ext_resource type="Script" uid="uid://ls6nlmksngj2" path="res://scripts/containers/items/item_resource.gd" id="12_w7jaw"]
 [ext_resource type="Script" uid="uid://dvs2po65weimk" path="res://scripts/state_machine/attack_state.gd" id="13_cmk77"]
+[ext_resource type="Script" uid="uid://clqukvvivqrey" path="res://scripts/state_machine/follow_state.gd" id="14_ci4v4"]
 [ext_resource type="Script" uid="uid://borpxjekknk6a" path="res://scripts/entities/stat_manager.gd" id="14_hutj7"]
 [ext_resource type="Script" uid="uid://djlnt8gi2qnrw" path="res://scripts/state_machine/patrol_state.gd" id="14_qvdpy"]
 
@@ -406,7 +407,7 @@ autoplay = "idle"
 frame_progress = 0.10009322
 flip_h = true
 
-[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("interactable_loot", "collider", "agent", "sprite", "combat_manager", "entity", "state_machine", "stat_manager")]
+[node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("interactable_loot", "collider", "agent", "sprite", "combat_manager", "entity", "stat_manager")]
 script = ExtResource("6_3psa3")
 attack_range = 2.0
 interactable_loot = NodePath("../interactable")
@@ -415,7 +416,6 @@ agent = NodePath("../agent")
 sprite = NodePath("../sprite")
 combat_manager = NodePath("entity_combat_manager")
 entity = NodePath("..")
-state_machine = NodePath("state_machine")
 stat_manager = NodePath("stat_manager")
 entity_stats = ExtResource("8_vllp8")
 
@@ -425,26 +425,43 @@ is_hostile = true
 entity = NodePath("../..")
 metadata/_custom_type_script = "uid://ya7o8ebyabl8"
 
-[node name="state_machine" type="Node" parent="entity_manager" node_paths=PackedStringArray("sprite", "states")]
+[node name="state_machine" type="Node2D" parent="entity_manager" node_paths=PackedStringArray("sprite", "current_state", "states")]
 script = ExtResource("10_hutj7")
 sprite = NodePath("../../sprite")
-states = [NodePath("idle_state"), NodePath("movement_state"), NodePath("attack_state"), NodePath("patrol_state")]
+current_state = NodePath("follow_state")
+states = [NodePath("idle_state"), NodePath("movement_state"), NodePath("attack_state"), NodePath("follow_state"), NodePath("patrol_state")]
 
-[node name="idle_state" type="Node" parent="entity_manager/state_machine" node_paths=PackedStringArray("sprite")]
+[node name="state_timer" type="Timer" parent="entity_manager/state_machine"]
+wait_time = 5.0
+autostart = true
+
+[node name="idle_state" type="Node2D" parent="entity_manager/state_machine" node_paths=PackedStringArray("sprite")]
 script = ExtResource("11_vllp8")
 sprite = NodePath("../../../sprite")
 
-[node name="movement_state" type="Node" parent="entity_manager/state_machine" node_paths=PackedStringArray("character_body", "sprite")]
+[node name="movement_state" type="Node2D" parent="entity_manager/state_machine" node_paths=PackedStringArray("character_body", "sprite")]
 script = ExtResource("12_ci4v4")
 character_body = NodePath("../../..")
 sprite = NodePath("../../../sprite")
 
-[node name="attack_state" type="Node" parent="entity_manager/state_machine" node_paths=PackedStringArray("sprite")]
+[node name="attack_state" type="Node2D" parent="entity_manager/state_machine" node_paths=PackedStringArray("sprite")]
 script = ExtResource("13_cmk77")
 sprite = NodePath("../../../sprite")
 
-[node name="patrol_state" type="Node" parent="entity_manager/state_machine"]
+[node name="follow_state" type="Node2D" parent="entity_manager/state_machine" node_paths=PackedStringArray("agent", "character_body", "sprite", "entity_manager")]
+script = ExtResource("14_ci4v4")
+agent = NodePath("../../../agent")
+character_body = NodePath("../../..")
+sprite = NodePath("../../../sprite")
+entity_manager = NodePath("../..")
+
+[node name="patrol_state" type="Node2D" parent="entity_manager/state_machine" node_paths=PackedStringArray("patrol_timer")]
 script = ExtResource("14_qvdpy")
+patrol_timer = NodePath("patrol_timer")
+
+[node name="patrol_timer" type="Timer" parent="entity_manager/state_machine/patrol_state"]
+wait_time = 5.0
+autostart = true
 
 [node name="stat_manager" type="Node" parent="entity_manager" node_paths=PackedStringArray("parent", "sprite")]
 script = ExtResource("14_hutj7")
@@ -460,17 +477,16 @@ autostart = true
 
 [node name="agent" type="NavigationAgent2D" parent="."]
 path_desired_distance = 3.0
-target_desired_distance = 25.0
-navigation_layers = 3
+target_desired_distance = 3.0
+path_postprocessing = 1
 avoidance_enabled = true
-radius = 6.0
 avoidance_layers = 2
 avoidance_mask = 2
+debug_enabled = true
 debug_use_custom = true
 debug_path_custom_color = Color(1, 0, 0, 1)
 
 [node name="hitbox" type="Area2D" parent="." node_paths=PackedStringArray("entity_manager")]
-visible = false
 position = Vector2(1, -19)
 script = ExtResource("9_m4vik")
 entity_manager = NodePath("../entity_manager")
@@ -480,13 +496,11 @@ position = Vector2(-1, 4)
 shape = SubResource("RectangleShape2D_bh36p")
 
 [node name="collider" type="CollisionShape2D" parent="."]
-visible = false
-position = Vector2(0, -15)
+position = Vector2(0, -9)
 shape = SubResource("CircleShape2D_c2ioa")
 debug_color = Color(1, 0.41733, 0.421734, 0.42)
 
 [node name="interactable" type="Area2D" parent="." node_paths=PackedStringArray("parent")]
-visible = false
 position = Vector2(0, -15)
 priority = 1
 script = ExtResource("10_dbedi")
@@ -499,6 +513,8 @@ shape = SubResource("RectangleShape2D_3psa3")
 debug_color = Color(1, 1, 1, 0.0980392)
 
 [connection signal="animation_finished" from="sprite" to="entity_manager" method="_on_sprite_animation_finished"]
+[connection signal="timeout" from="entity_manager/state_machine/state_timer" to="entity_manager/state_machine" method="_on_state_timer_timeout"]
+[connection signal="timeout" from="entity_manager/state_machine/patrol_state/patrol_timer" to="entity_manager/state_machine/patrol_state" method="_on_patrol_timer_timeout"]
 [connection signal="timeout" from="timers/agent_timer" to="entity_manager" method="_on_agent_timer_timeout"]
 [connection signal="mouse_entered" from="interactable" to="interactable" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="interactable" to="interactable" method="_on_mouse_exited"]

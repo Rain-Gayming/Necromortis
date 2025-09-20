@@ -8,8 +8,6 @@ extends Node
 @export var current_state: State
 @export var states: Array[State]
 
-func _ready():
-	swap_state(IdleState)	
 
 func _process(_delta: float) -> void:
 	current_state.run()
@@ -22,4 +20,9 @@ func swap_state(next_state: Script):
 	for state in states:
 		if state.get_script() == next_state:
 			current_state = state
+			print("swapping state")	
 			return
+
+
+func _on_state_timer_timeout() -> void:
+	print(current_state)
