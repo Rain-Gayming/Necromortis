@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cgwe0dub2v5qv" path="res://scenes/spell_projectile.tscn" id="12_mfp0e"]
 [ext_resource type="Script" uid="uid://buh5c1qxjbyb" path="res://scripts/managers/cursor_manager.gd" id="13_4cco4"]
 [ext_resource type="Texture2D" uid="uid://cjgtebkmujat4" path="res://assets/ui/crosshair.png" id="14_4utbp"]
-[ext_resource type="Script" uid="uid://bqjesuw683qu5" path="res://scripts/player/player_entity_manager.gd" id="15_mctla"]
+[ext_resource type="Script" path="res://scripts/player/player_entity_manager.gd" id="15_mctla"]
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="16_4cco4"]
 [ext_resource type="Texture2D" uid="uid://qkox2saroho8" path="res://assets/ui/container/item_slot.png" id="18_aovkq"]
 [ext_resource type="PackedScene" uid="uid://g03akx055lls" path="res://scenes/ui/quickbar/quickslot_button.tscn" id="19_3livq"]

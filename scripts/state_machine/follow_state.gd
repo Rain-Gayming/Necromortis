@@ -40,8 +40,8 @@ func move(speed: float):
 	# flip the sprite if moving left	
 	if dir.x < 0:
 		has_flipped = true
-		sprite.position = Vector2()
 		sprite.position = Vector2(-7, -14)
+		sprite.flip_h = has_flipped
 	elif dir.x > 0:
 		has_flipped = false
 		sprite.position = Vector2(7, -14)

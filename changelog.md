@@ -220,3 +220,13 @@
 ### General:
 
 - states will no longer run if an entity is dead
+
+---
+
+--- 22.09.25 ---
+
+## Graphics:
+
+### Entities:
+
+- fixed flipping on entities when moving in the x and y directions
