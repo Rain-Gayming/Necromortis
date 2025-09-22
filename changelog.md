@@ -210,3 +210,13 @@
 ### General:
 
 - added state machines
+
+---
+
+--- 21.09.25 ---
+
+## Gameplay:
+
+### General:
+
+- states will no longer run if an entity is dead

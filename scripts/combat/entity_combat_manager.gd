@@ -20,3 +20,18 @@ func stop_attacking():
 
 	if entity.sprite.animation_finished:
 		is_in_combat = false
+
+
+func _on_search_timer_timeout() -> void:
+	detect_hostile_targets()	
+
+func detect_hostile_targets():
+	if not is_hostile:
+		return
+
+	var player = get_tree().get_first_node_in_group("player")
+	var distance = player.global_position.distance_to(global_position)
+
+	# if the distance is less than the sight range target the player
+	if distance > entity_manager.entity_stats.sight_range:
+		entity_manager.target = player 

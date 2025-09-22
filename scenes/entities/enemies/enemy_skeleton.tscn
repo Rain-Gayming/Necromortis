@@ -1,4 +1,4 @@
-[gd_scene load_steps=73 format=3 uid="uid://ib206apdc4v"]
+[gd_scene load_steps=74 format=3 uid="uid://ib206apdc4v"]
 
 [ext_resource type="Script" uid="uid://dt1ogtaf3kamq" path="res://scripts/entities/moving_enemy.gd" id="1_tqeih"]
 [ext_resource type="Texture2D" uid="uid://bnvtrpm4vg8xe" path="res://assets/enemies/skeleton/skeleton_dead.png" id="2_ge0oe"]
@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://clqukvvivqrey" path="res://scripts/state_machine/follow_state.gd" id="14_ci4v4"]
 [ext_resource type="Script" uid="uid://borpxjekknk6a" path="res://scripts/entities/stat_manager.gd" id="14_hutj7"]
 [ext_resource type="Script" uid="uid://djlnt8gi2qnrw" path="res://scripts/state_machine/patrol_state.gd" id="14_qvdpy"]
+[ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="17_cmk77"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w7jaw"]
 atlas = ExtResource("2_w7jaw")
@@ -367,10 +368,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bh36p"]
-size = Vector2(14, 28)
+size = Vector2(20, 28)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c2ioa"]
-radius = 8.94427
+radius = 9.055386
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nfbxv"]
 load_path = "res://.godot/imported/i_sprite_bone.png-167f3e9713f06452d5b28b025778519f.ctex"
@@ -419,15 +420,21 @@ entity = NodePath("..")
 stat_manager = NodePath("stat_manager")
 entity_stats = ExtResource("8_vllp8")
 
-[node name="entity_combat_manager" type="Node2D" parent="entity_manager" node_paths=PackedStringArray("entity")]
+[node name="entity_combat_manager" type="Node2D" parent="entity_manager" node_paths=PackedStringArray("entity", "entity_manager")]
 script = ExtResource("8_gem8c")
 is_hostile = true
 entity = NodePath("../..")
+entity_manager = NodePath("..")
 metadata/_custom_type_script = "uid://ya7o8ebyabl8"
 
-[node name="state_machine" type="Node2D" parent="entity_manager" node_paths=PackedStringArray("sprite", "current_state", "states")]
+[node name="search_timer" type="Timer" parent="entity_manager/entity_combat_manager"]
+wait_time = 2.0
+autostart = true
+
+[node name="state_machine" type="Node2D" parent="entity_manager" node_paths=PackedStringArray("sprite", "entity_manager", "current_state", "states")]
 script = ExtResource("10_hutj7")
 sprite = NodePath("../../sprite")
+entity_manager = NodePath("..")
 current_state = NodePath("follow_state")
 states = [NodePath("idle_state"), NodePath("movement_state"), NodePath("attack_state"), NodePath("follow_state"), NodePath("patrol_state")]
 
@@ -467,6 +474,8 @@ autostart = true
 script = ExtResource("14_hutj7")
 parent = NodePath("../..")
 sprite = NodePath("../../sprite")
+max_health = 50.0
+damage_ui = ExtResource("17_cmk77")
 metadata/_custom_type_script = "uid://borpxjekknk6a"
 
 [node name="timers" type="Node" parent="."]
@@ -512,7 +521,8 @@ metadata/_custom_type_script = "uid://ddt5mvy317tkh"
 shape = SubResource("RectangleShape2D_3psa3")
 debug_color = Color(1, 1, 1, 0.0980392)
 
-[connection signal="animation_finished" from="sprite" to="entity_manager" method="_on_sprite_animation_finished"]
+[connection signal="animation_finished" from="sprite" to="entity_manager/stat_manager" method="_on_sprite_animation_finished"]
+[connection signal="timeout" from="entity_manager/entity_combat_manager/search_timer" to="entity_manager/entity_combat_manager" method="_on_search_timer_timeout"]
 [connection signal="timeout" from="entity_manager/state_machine/state_timer" to="entity_manager/state_machine" method="_on_state_timer_timeout"]
 [connection signal="timeout" from="entity_manager/state_machine/patrol_state/patrol_timer" to="entity_manager/state_machine/patrol_state" method="_on_patrol_timer_timeout"]
 [connection signal="timeout" from="timers/agent_timer" to="entity_manager" method="_on_agent_timer_timeout"]

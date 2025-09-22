@@ -46,6 +46,7 @@ folder_colors={
 entity="for all entities"
 dead=""
 player=""
+projectile=""
 
 [gui]
 

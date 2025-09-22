@@ -10,11 +10,14 @@ extends State
 var has_flipped: bool
 
 func run() -> void:
-	sprite.play("walking")		
+	
 	target = entity_manager.target
 	
 	if not target:
+		print("i have no target")
 		return
+
+	sprite.play("walking")		
 	
 	var distance_to_target = character_body.global_position.distance_to(agent.target_position) 
 	

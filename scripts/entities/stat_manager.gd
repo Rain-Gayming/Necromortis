@@ -23,6 +23,7 @@ extends Node
 func _ready() -> void:
 	current_health = max_health
 
+
 func damage_main_stat(main_stat: EnumManager.MainStat, damage: int):
 	match main_stat:
 		EnumManager.MainStat.Health:
@@ -55,6 +56,9 @@ func die():
 	sprite.play("dying")
 
 func revive():
+	if is_dead:
+		return
+
 	is_dying = false
 	sprite.play("revive")
 

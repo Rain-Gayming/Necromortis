@@ -40,10 +40,10 @@ func _on_area_area_entered(area:Area2D) -> void:
 	for effect in spell.effects:
 			
 		var entities_in_range: Array[EntityManager]
-
+		entities_in_range.clear()
+	
 		if area is HitBox:
 			entities_in_range.append(area.entity_manager)
-
 
 		# for each entity in the world
 		for entity in get_tree().get_nodes_in_group("entity"):
@@ -57,14 +57,14 @@ func _on_area_area_entered(area:Area2D) -> void:
 			if entities_in_range.has(entity):
 				continue
 
+
 			# add it to the array
 			entities_in_range.append(entity.entity_manager)
 
 		# loop through the entities in the range
 		for entity in entities_in_range:
-
 			# if the entity isnt dead do non dead effects
-			if not entity.is_dead:
+			if not entity.stat_manager.is_dead:
 				
 				# this needs some way of changing the effect for each one
 				# possibly a function in the effect
@@ -72,14 +72,15 @@ func _on_area_area_entered(area:Area2D) -> void:
 				var max_magnitude = -effect.max_magnitude if effect.max_neg else effect.max_magnitude
 
 				var change = round(randf_range(min_magnitude, max_magnitude))
-				entity.change_health(change)
+				entity.stat_manager.change_health(change)
 				
 			else:
 				if effect is ReviveEffect:
 					
 					# revives the entity and turns them to the player if needed
-					entity.revive()
+					entity.stat_manager.revive()
 					entity.combat_manager.is_hostile = !effect.turns_target
-
-	if not area.is_in_group("player"):	
+		
+		entities_in_range.clear()
+	if not area.is_in_group("player") and not area.is_in_group("projectile"):	
 		queue_free()

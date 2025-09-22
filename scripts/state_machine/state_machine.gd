@@ -3,6 +3,7 @@ extends Node
 
 @export_group("References")
 @export var sprite: AnimatedSprite2D
+@export var entity_manager: EntityManager
 
 @export_group("States")
 @export var current_state: State
@@ -10,6 +11,9 @@ extends Node
 
 
 func _process(_delta: float) -> void:
+	if entity_manager.stat_manager.is_dead:
+		return
+	
 	current_state.run()
 
 
