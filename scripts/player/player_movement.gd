@@ -14,7 +14,7 @@ func _process(delta: float) -> void:
 		has_flipped = false
 	sprite.flip_h = has_flipped
 	
-	if direction.x != 0.0:
+	if direction.x != 0.0 or direction.y != 0:
 		sprite.play("walking_horizontal")
 	else:
 		sprite.play("idle")	
