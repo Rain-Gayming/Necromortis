@@ -230,3 +230,8 @@
 ### Entities:
 
 - fixed flipping on entities when moving in the x and y directions
+
+### Tilesets:
+
+- new grass path tileset
+- updated all tilesets to use the full set
