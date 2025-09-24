@@ -1,12 +1,14 @@
 class_name PlayerCombatManager
 extends CombatManager 
 
+@export var player_movement: PlayerMovement  
+@export var attack_point: Node2D
+@export var player_weapon_holder: Node2D
+
+@export_group("Spell Specific")
 @export var current_spell: Spell
 @export var spell_projectile_scene: PackedScene
 @export var projectile_scene: PackedScene
-@export var projectile_spawn_point: Node2D
-@export var player_weapon_holder: Node2D
-
 
 func _process(_delta: float) -> void:
 	player_weapon_holder.rotation = (get_global_mouse_position() - global_position).normalized().angle()	
@@ -17,7 +19,12 @@ func attack() -> void:
 	super();
 	
 		
-
+	var attack_direction = attack_point.global_position.direction_to(get_global_mouse_position())
+	if attack_direction.x < 0:
+		player_movement.has_flipped = true
+	else:
+		player_movement.has_flipped = false 
+	
 
 	# spawns a new projectile
 
@@ -25,13 +32,14 @@ func attack() -> void:
 		var spawned_projectile: Projectile 
 		spawned_projectile = spell_projectile_scene.instantiate()
 		spawned_projectile.spell = current_spell
-		
+
+
 		current_spell.calculate_mana_cost()
 		# gets the projectiles direction based off the spawn point and the mouses position
-		spawned_projectile.direction = projectile_spawn_point.global_position.direction_to(get_global_mouse_position()) 
+		spawned_projectile.direction = attack_direction 
 
 		# sets the projectiles position to the spawn point
-		spawned_projectile.global_position = projectile_spawn_point.global_position
+		spawned_projectile.global_position = attack_point.global_position
 
 		# renders the projectile
 		get_tree().current_scene.add_child(spawned_projectile)

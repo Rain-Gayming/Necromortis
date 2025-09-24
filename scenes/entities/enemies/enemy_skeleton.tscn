@@ -231,6 +231,30 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_18pmp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3tpb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vllp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hutj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqres")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtmrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huslv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfbxv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7jaw")
 }],
 "loop": false,
 "name": &"attack_spear",
@@ -416,8 +440,8 @@ scale = Vector2(0.9, 0.9)
 sprite_frames = SubResource("SpriteFrames_mctla")
 animation = &"attack_spear"
 autoplay = "idle"
-frame = 6
-frame_progress = 0.39991602
+frame = 16
+frame_progress = 1.0
 flip_h = true
 
 [node name="entity_manager" type="Node2D" parent="entity_holder" node_paths=PackedStringArray("interactable_loot", "collider", "agent", "sprite", "combat_manager", "entity", "stat_manager")]
@@ -454,9 +478,12 @@ states = [NodePath("idle_state"), NodePath("movement_state"), NodePath("attack_s
 wait_time = 5.0
 autostart = true
 
-[node name="idle_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("sprite")]
+[node name="idle_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("sprite", "combat_manager", "state_machine", "entity_manager")]
 script = ExtResource("11_vllp8")
 sprite = NodePath("../../../sprite")
+combat_manager = NodePath("../../entity_combat_manager")
+state_machine = NodePath("..")
+entity_manager = NodePath("../..")
 
 [node name="movement_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("character_body", "sprite")]
 script = ExtResource("12_ci4v4")

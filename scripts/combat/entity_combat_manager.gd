@@ -4,7 +4,7 @@ extends CombatManager
 @export var is_in_combat: bool
 @export var is_hostile: bool
 @export var entity: Entity
-
+@export var sprite: AnimatedSprite2D
 # @export var sprite: AnimatedSprite2D
 
 func attack():

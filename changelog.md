@@ -246,8 +246,14 @@
 - fixed entities getting stuck when changing target
 - entities now stop following their target if they leave their range
 - entities now flip depending on where their target is
+- entities continue moving after attacking
 
 ### Combat:
 
 - entities now hit at each other when in range
 - removed suicide
+
+### Misc:
+
+- player rotates when attacking
+- projectiles despawn after 15 seconds to prevent lagging

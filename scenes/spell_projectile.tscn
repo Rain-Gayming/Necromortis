@@ -19,6 +19,10 @@ texture = ExtResource("3_qao35")
 [node name="collider" type="CollisionShape2D" parent="area" groups=["projectile"]]
 shape = SubResource("RectangleShape2D_wbfuf")
 
+[node name="despawn_timer" type="Timer" parent="."]
+wait_time = 15.0
+
 [connection signal="area_entered" from="area" to="." method="_on_area_area_entered"]
 [connection signal="body_entered" from="area" to="." method="_on_area_body_entered"]
 [connection signal="body_shape_entered" from="area" to="." method="_on_area_body_shape_entered"]
+[connection signal="timeout" from="despawn_timer" to="." method="_on_despawn_timer_timeout"]

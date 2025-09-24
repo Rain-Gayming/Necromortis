@@ -108,19 +108,20 @@ test_item = SubResource("Resource_diu3e")
 container_ui = NodePath("../../user_interface/ui_inventory")
 metadata/_custom_type_script = "uid://3kgcmfdjgooo"
 
-[node name="player_combat_manager" type="Node2D" parent="player/player_entity_manager" node_paths=PackedStringArray("projectile_spawn_point", "player_weapon_holder") groups=["player"]]
+[node name="player_combat_manager" type="Node2D" parent="player/player_entity_manager" node_paths=PackedStringArray("player_movement", "attack_point", "player_weapon_holder") groups=["player"]]
 script = ExtResource("12_bh36p")
+player_movement = NodePath("../..")
+attack_point = NodePath("player_weapon_holder/attack_point")
+player_weapon_holder = NodePath("player_weapon_holder")
 spell_projectile_scene = ExtResource("12_mfp0e")
 projectile_scene = ExtResource("10_bh36p")
-projectile_spawn_point = NodePath("player_weapon_holder/projectile_spawn_point")
-player_weapon_holder = NodePath("player_weapon_holder")
 
 [node name="player_weapon_holder" type="Node2D" parent="player/player_entity_manager/player_combat_manager" groups=["player"]]
 
-[node name="projectile_spawn_point" type="Node2D" parent="player/player_entity_manager/player_combat_manager/player_weapon_holder" groups=["player"]]
+[node name="attack_point" type="Node2D" parent="player/player_entity_manager/player_combat_manager/player_weapon_holder" groups=["player"]]
 position = Vector2(19, 8)
 
-[node name="debug_point" type="Sprite2D" parent="player/player_entity_manager/player_combat_manager/player_weapon_holder/projectile_spawn_point" groups=["player"]]
+[node name="debug_point" type="Sprite2D" parent="player/player_entity_manager/player_combat_manager/player_weapon_holder/attack_point" groups=["player"]]
 scale = Vector2(0.525, 0.525)
 texture = ExtResource("16_4cco4")
 
