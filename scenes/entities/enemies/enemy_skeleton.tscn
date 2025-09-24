@@ -229,7 +229,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_18pmp")
 }],
-"loop": true,
+"loop": false,
 "name": &"attack_spear",
 "speed": 12.0
 }, {
@@ -371,7 +371,7 @@ animations = [{
 size = Vector2(20, 28)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c2ioa"]
-radius = 9.055386
+radius = 6.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nfbxv"]
 load_path = "res://.godot/imported/i_sprite_bone.png-167f3e9713f06452d5b28b025778519f.ctex"
@@ -403,9 +403,8 @@ y_sort_enabled = true
 position = Vector2(-8, -14)
 scale = Vector2(0.9, 0.9)
 sprite_frames = SubResource("SpriteFrames_mctla")
-animation = &"idle"
+animation = &"attack_spear"
 autoplay = "idle"
-frame_progress = 0.10009322
 flip_h = true
 
 [node name="entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("interactable_loot", "collider", "agent", "sprite", "combat_manager", "entity", "stat_manager")]
@@ -428,7 +427,7 @@ entity_manager = NodePath("..")
 metadata/_custom_type_script = "uid://ya7o8ebyabl8"
 
 [node name="search_timer" type="Timer" parent="entity_manager/entity_combat_manager"]
-wait_time = 2.0
+wait_time = 0.5
 autostart = true
 
 [node name="state_machine" type="Node2D" parent="entity_manager" node_paths=PackedStringArray("sprite", "entity_manager", "current_state", "states")]
@@ -451,9 +450,10 @@ script = ExtResource("12_ci4v4")
 character_body = NodePath("../../..")
 sprite = NodePath("../../../sprite")
 
-[node name="attack_state" type="Node2D" parent="entity_manager/state_machine" node_paths=PackedStringArray("sprite")]
+[node name="attack_state" type="Node2D" parent="entity_manager/state_machine" node_paths=PackedStringArray("sprite", "state_machine")]
 script = ExtResource("13_cmk77")
 sprite = NodePath("../../../sprite")
+state_machine = NodePath("..")
 
 [node name="follow_state" type="Node2D" parent="entity_manager/state_machine" node_paths=PackedStringArray("agent", "character_body", "sprite", "entity_manager")]
 script = ExtResource("14_ci4v4")
@@ -462,9 +462,10 @@ character_body = NodePath("../../..")
 sprite = NodePath("../../../sprite")
 entity_manager = NodePath("../..")
 
-[node name="patrol_state" type="Node2D" parent="entity_manager/state_machine" node_paths=PackedStringArray("patrol_timer")]
+[node name="patrol_state" type="Node2D" parent="entity_manager/state_machine" node_paths=PackedStringArray("patrol_timer", "entity_manager") groups=["patrol_state"]]
 script = ExtResource("14_qvdpy")
 patrol_timer = NodePath("patrol_timer")
+entity_manager = NodePath("../..")
 
 [node name="patrol_timer" type="Timer" parent="entity_manager/state_machine/patrol_state"]
 wait_time = 5.0
@@ -487,8 +488,8 @@ autostart = true
 [node name="agent" type="NavigationAgent2D" parent="."]
 path_desired_distance = 3.0
 target_desired_distance = 3.0
-path_postprocessing = 1
 avoidance_enabled = true
+radius = 15.0
 avoidance_layers = 2
 avoidance_mask = 2
 debug_enabled = true
@@ -521,6 +522,7 @@ metadata/_custom_type_script = "uid://ddt5mvy317tkh"
 shape = SubResource("RectangleShape2D_3psa3")
 debug_color = Color(1, 1, 1, 0.0980392)
 
+[connection signal="animation_finished" from="sprite" to="entity_manager/state_machine/attack_state" method="_on_sprite_animation_finished"]
 [connection signal="animation_finished" from="sprite" to="entity_manager/stat_manager" method="_on_sprite_animation_finished"]
 [connection signal="timeout" from="entity_manager/entity_combat_manager/search_timer" to="entity_manager/entity_combat_manager" method="_on_search_timer_timeout"]
 [connection signal="timeout" from="entity_manager/state_machine/state_timer" to="entity_manager/state_machine" method="_on_state_timer_timeout"]

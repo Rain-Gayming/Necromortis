@@ -23,7 +23,6 @@ func make_path() -> void:
 	if stat_manager.is_dead:
 		return
 
-	agent.target_position = target.global_position
 
 func _on_agent_timer_timeout() -> void:
 	make_path()

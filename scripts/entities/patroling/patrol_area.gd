@@ -5,7 +5,8 @@ extends Node2D
 @export var patrol_points: Array[Node2D]
 
 func _ready():
-	connect("get_patrol_position", get_random_point_signal)
+	for patrol_state in get_tree().get_nodes_in_group("patrol_state"):
+		patrol_state.connect("get_patrol_position", get_random_point_signal)
 
 	for child in get_children():
 		if child is PatrolPoint:
@@ -19,12 +20,17 @@ func _process(_delta: float) -> void:
 		entity.entity_manager.target = get_random_point()
 
 func get_random_point_signal(entity: EntityManager):
-	print("wa")	
 	if not entities_patroling.has(entity.get_parent()):
-		print("entity" + entity.get_parent().name + " does not exist in my list")	
 		return
 
-	entity.target = get_random_point()
+	var new_point =  get_random_point()
+	if new_point == entity.target:
+		# print("entity: " + entity.get_parent().name + " already has target of " + new_point.name + " getting new target")
+		# get_random_point_signal(entity)
+		return
+
+	entity.target = new_point
+	return 
 
 func get_random_point() -> Node2D:
 	
@@ -33,5 +39,5 @@ func get_random_point() -> Node2D:
 
 	if random_point.is_focused:
 		get_random_point()
-	print(random_point)	
+	# print("got point: " + random_point.name)	
 	return random_point

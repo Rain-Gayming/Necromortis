@@ -14,9 +14,9 @@ func _on_patrol_timer_timeout() -> void:
 	patrol_timer.stop()
 	has_run = false 
 	get_new_patrol_state()
-	print("ran out of time")
 
 signal get_patrol_position(entity)
 func get_new_patrol_state():
 	get_patrol_position.emit(entity_manager)
 	get_parent().swap_state(FollowState)
+	# print(entity_manager.name + " has new target of " + entity_manager.target.name)

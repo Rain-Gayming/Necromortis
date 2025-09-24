@@ -47,6 +47,7 @@ entity="for all entities"
 dead=""
 player=""
 projectile=""
+patrol_state=""
 
 [gui]
 

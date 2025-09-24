@@ -14,15 +14,22 @@ func run() -> void:
 	target = entity_manager.target
 	
 	if not target:
-		print("i have no target")
+		print(character_body.name + " has no target")
 		return
 
 	sprite.play("walking")		
 	
-	var distance_to_target = character_body.global_position.distance_to(agent.target_position) 
-	
+	var distance_to_target = global_position.distance_to(target.global_position) 
+	if target.is_in_group("player"):
+		if distance_to_target < entity_manager.entity_stats.attack_range:
+			get_parent().swap_state(AttackState)
+			return
+		if distance_to_target > entity_manager.entity_stats.follow_distance:
+			get_parent().swap_state(PatrolState)
+			return
+
 	if distance_to_target < agent.target_desired_distance:
-		print("i have reached my target")
+		print(character_body.name + " has reached its target")
 		get_parent().swap_state(PatrolState)
 		return
 

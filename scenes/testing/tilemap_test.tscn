@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cgwe0dub2v5qv" path="res://scenes/spell_projectile.tscn" id="12_mfp0e"]
 [ext_resource type="Script" uid="uid://buh5c1qxjbyb" path="res://scripts/managers/cursor_manager.gd" id="13_4cco4"]
 [ext_resource type="Texture2D" uid="uid://cjgtebkmujat4" path="res://assets/ui/crosshair.png" id="14_4utbp"]
-[ext_resource type="Script" path="res://scripts/player/player_entity_manager.gd" id="15_mctla"]
+[ext_resource type="Script" uid="uid://bqjesuw683qu5" path="res://scripts/player/player_entity_manager.gd" id="15_mctla"]
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="16_4cco4"]
 [ext_resource type="Texture2D" uid="uid://qkox2saroho8" path="res://assets/ui/container/item_slot.png" id="18_aovkq"]
 [ext_resource type="PackedScene" uid="uid://g03akx055lls" path="res://scenes/ui/quickbar/quickslot_button.tscn" id="19_3livq"]
@@ -118,7 +118,7 @@ player_weapon_holder = NodePath("player_weapon_holder")
 [node name="player_weapon_holder" type="Node2D" parent="player/player_manager/player_combat_manager" groups=["player"]]
 
 [node name="projectile_spawn_point" type="Node2D" parent="player/player_manager/player_combat_manager/player_weapon_holder" groups=["player"]]
-position = Vector2(16, 0)
+position = Vector2(55, 24)
 
 [node name="debug_point" type="Sprite2D" parent="player/player_manager/player_combat_manager/player_weapon_holder/projectile_spawn_point" groups=["player"]]
 visible = false
@@ -586,19 +586,19 @@ position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_h8qok")
 
 [node name="enemy" parent="." instance=ExtResource("25_aovkq")]
-position = Vector2(286, 16)
+position = Vector2(-122, 215)
 
 [node name="patrol_area" type="Node2D" parent="." node_paths=PackedStringArray("entities_patroling")]
 script = ExtResource("32_muumb")
 entities_patroling = [NodePath("../enemy")]
 
 [node name="patrol_point" type="Node2D" parent="patrol_area"]
-position = Vector2(32, 17)
+position = Vector2(58, -40)
 script = ExtResource("32_h8qok")
 metadata/_custom_type_script = "uid://fy58ft6aciwy"
 
 [node name="patrol_point6" type="Node2D" parent="patrol_area"]
-position = Vector2(286, 110)
+position = Vector2(245, -40)
 script = ExtResource("32_h8qok")
 metadata/_custom_type_script = "uid://fy58ft6aciwy"
 
@@ -608,16 +608,16 @@ script = ExtResource("32_h8qok")
 metadata/_custom_type_script = "uid://fy58ft6aciwy"
 
 [node name="patrol_point5" type="Node2D" parent="patrol_area"]
-position = Vector2(-206, 17)
+position = Vector2(-204, -38)
 script = ExtResource("32_h8qok")
 metadata/_custom_type_script = "uid://fy58ft6aciwy"
 
 [node name="patrol_point2" type="Node2D" parent="patrol_area"]
-position = Vector2(32, 111)
+position = Vector2(56, 177)
 script = ExtResource("32_h8qok")
 metadata/_custom_type_script = "uid://fy58ft6aciwy"
 
 [node name="patrol_point3" type="Node2D" parent="patrol_area"]
-position = Vector2(-184, 111)
+position = Vector2(-204, 177)
 script = ExtResource("32_h8qok")
 metadata/_custom_type_script = "uid://fy58ft6aciwy"
