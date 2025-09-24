@@ -245,3 +245,9 @@
 - entities no longer stop moving when they reach the player if theyre the target
 - fixed entities getting stuck when changing target
 - entities now stop following their target if they leave their range
+- entities now flip depending on where their target is
+
+### Combat:
+
+- entities now hit at each other when in range
+- removed suicide

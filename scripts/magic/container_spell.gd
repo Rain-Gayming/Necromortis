@@ -3,6 +3,6 @@ extends QuickSlotable
 
 @export var spell: Spell
 
-func quickslot_used(player_manager: PlayerManager):
+func quickslot_used(player_manager: EntityManager):
 	super(player_manager)
-	player_manager.player_combat_manager.current_spell = spell
+	player_manager.combat_manager.current_spell = spell

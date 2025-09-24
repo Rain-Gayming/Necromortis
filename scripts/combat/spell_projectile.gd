@@ -42,7 +42,7 @@ func _on_area_area_entered(area:Area2D) -> void:
 		var entities_in_range: Array[EntityManager]
 		entities_in_range.clear()
 	
-		if area is HitBox:
+		if area is HitBox and not area.is_in_group("player"):
 			entities_in_range.append(area.entity_manager)
 
 		# for each entity in the world
@@ -82,5 +82,7 @@ func _on_area_area_entered(area:Area2D) -> void:
 					entity.combat_manager.is_hostile = !effect.turns_target
 		
 		entities_in_range.clear()
+
+	print(area.get_groups())
 	if not area.is_in_group("player") and not area.is_in_group("projectile"):	
 		queue_free()

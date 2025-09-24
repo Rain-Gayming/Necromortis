@@ -6,9 +6,7 @@ extends State
 @export var character_body: CharacterBody2D
 @export var sprite: AnimatedSprite2D
 @export var entity_manager: EntityManager
-
-var has_flipped: bool
-
+@export var to_flip: Node2D
 func run() -> void:
 	
 	target = entity_manager.target
@@ -43,20 +41,16 @@ func move(speed: float):
 	
 	# get the direction to the next path position
 	var dir = character_body.global_position.direction_to(agent.get_next_path_position()) 
-
-	# flip the sprite if moving left	
-	if dir.x < 0:
-		has_flipped = true
-		sprite.position = Vector2(-7, -14)
-		sprite.flip_h = has_flipped
-	elif dir.x > 0:
-		has_flipped = false
-		sprite.position = Vector2(7, -14)
-		sprite.flip_h = has_flipped
-
 	# calculate the velocity
 	var velocity = dir * speed
 	
+	# flip the object if moving right 
+	if dir.x < 0:
+		to_flip.scale.x = 1
+	elif dir.x > 0:
+		to_flip.scale.x = -1
+
+
 	# apply the velocity and move the entity
 	character_body.velocity = velocity
 	character_body.move_and_slide()

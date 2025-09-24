@@ -1,4 +1,3 @@
 class_name PlayerManager	
-extends Node
+extends EntityManager 
 
-@export var player_combat_manager: PlayerCombatManager 

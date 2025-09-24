@@ -1,7 +1,7 @@
 class_name QuickBarSlot
 extends Node
 
-@export var player_manager: PlayerManager
+@export var player_manager: EntityManager 
 @export var slottable: QuickSlotable
 @export var slot_icon: TextureRect
 

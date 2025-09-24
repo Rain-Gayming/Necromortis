@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=4 uid="uid://crder3oh1e7k1"]
+[gd_scene load_steps=40 format=4 uid="uid://crder3oh1e7k1"]
 
 [ext_resource type="Script" uid="uid://cj7aixqskp8wh" path="res://scripts/tilemap/tilemap.gd" id="1_mctla"]
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
@@ -11,15 +11,16 @@
 [ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/container_item.gd" id="6_mhxj8"]
 [ext_resource type="Script" uid="uid://krmwt15gdy5t" path="res://scripts/containers/container_ui.gd" id="8_q8sev"]
 [ext_resource type="PackedScene" uid="uid://dveio40f4v4of" path="res://scenes/ui/container/item_slot.tscn" id="9_174aa"]
-[ext_resource type="Script" uid="uid://buiqkes0lksb" path="res://scripts/player/player_manager.gd" id="10_3livq"]
 [ext_resource type="Texture2D" uid="uid://c8r86b6dye5fp" path="res://assets/ui/container/backpack.png" id="10_617kr"]
 [ext_resource type="PackedScene" uid="uid://b5bg8hat6epw8" path="res://scenes/projectile.tscn" id="10_bh36p"]
 [ext_resource type="Script" uid="uid://ct52ugkqxqyot" path="res://scripts/player/player_combat_manager.gd" id="12_bh36p"]
 [ext_resource type="PackedScene" uid="uid://cgwe0dub2v5qv" path="res://scenes/spell_projectile.tscn" id="12_mfp0e"]
 [ext_resource type="Script" uid="uid://buh5c1qxjbyb" path="res://scripts/managers/cursor_manager.gd" id="13_4cco4"]
 [ext_resource type="Texture2D" uid="uid://cjgtebkmujat4" path="res://assets/ui/crosshair.png" id="14_4utbp"]
+[ext_resource type="Script" uid="uid://borpxjekknk6a" path="res://scripts/entities/stat_manager.gd" id="15_h8qok"]
 [ext_resource type="Script" uid="uid://bqjesuw683qu5" path="res://scripts/player/player_entity_manager.gd" id="15_mctla"]
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="16_4cco4"]
+[ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="16_muumb"]
 [ext_resource type="Texture2D" uid="uid://qkox2saroho8" path="res://assets/ui/container/item_slot.png" id="18_aovkq"]
 [ext_resource type="PackedScene" uid="uid://g03akx055lls" path="res://scenes/ui/quickbar/quickslot_button.tscn" id="19_3livq"]
 [ext_resource type="Script" uid="uid://dhs0it5g3qd45" path="res://scripts/quickbar/quick_bar.gd" id="20_3livq"]
@@ -29,6 +30,7 @@
 [ext_resource type="Resource" uid="uid://cjs1lga6kyoah" path="res://resources/spells/spell_necrotic_revive.tres" id="24_mctla"]
 [ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/entities/enemies/enemy_skeleton.tscn" id="25_aovkq"]
 [ext_resource type="Script" uid="uid://o14nonqartbw" path="res://scripts/ui/floating_text.gd" id="27_mfp0e"]
+[ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="29_muumb"]
 [ext_resource type="Script" uid="uid://fy58ft6aciwy" path="res://scripts/entities/patroling/patrol_point.gd" id="32_h8qok"]
 [ext_resource type="Script" uid="uid://bf2ek633d8gnx" path="res://scripts/entities/patroling/patrol_area.gd" id="32_muumb"]
 
@@ -95,35 +97,40 @@ autoplay = "idle"
 position = Vector2(1, 6)
 shape = SubResource("CircleShape2D_5tfjd")
 
-[node name="player_manager" type="Node2D" parent="player" node_paths=PackedStringArray("player_combat_manager") groups=["player"]]
-script = ExtResource("10_3livq")
-player_combat_manager = NodePath("player_combat_manager")
+[node name="player_entity_manager" type="Node2D" parent="player" node_paths=PackedStringArray("combat_manager", "stat_manager") groups=["player"]]
+script = ExtResource("15_mctla")
+combat_manager = NodePath("player_combat_manager")
+stat_manager = NodePath("stat_manager")
 
-[node name="player_container" type="Node" parent="player/player_manager" node_paths=PackedStringArray("container_ui") groups=["player"]]
+[node name="player_container" type="Node" parent="player/player_entity_manager" node_paths=PackedStringArray("container_ui") groups=["player"]]
 script = ExtResource("4_5tfjd")
 test_item = SubResource("Resource_diu3e")
 container_ui = NodePath("../../user_interface/ui_inventory")
 metadata/_custom_type_script = "uid://3kgcmfdjgooo"
 
-[node name="player_entity_manager" type="Node2D" parent="player/player_manager" groups=["player"]]
-script = ExtResource("15_mctla")
-
-[node name="player_combat_manager" type="Node2D" parent="player/player_manager" node_paths=PackedStringArray("projectile_spawn_point", "player_weapon_holder") groups=["player"]]
+[node name="player_combat_manager" type="Node2D" parent="player/player_entity_manager" node_paths=PackedStringArray("projectile_spawn_point", "player_weapon_holder") groups=["player"]]
 script = ExtResource("12_bh36p")
 spell_projectile_scene = ExtResource("12_mfp0e")
 projectile_scene = ExtResource("10_bh36p")
 projectile_spawn_point = NodePath("player_weapon_holder/projectile_spawn_point")
 player_weapon_holder = NodePath("player_weapon_holder")
 
-[node name="player_weapon_holder" type="Node2D" parent="player/player_manager/player_combat_manager" groups=["player"]]
+[node name="player_weapon_holder" type="Node2D" parent="player/player_entity_manager/player_combat_manager" groups=["player"]]
 
-[node name="projectile_spawn_point" type="Node2D" parent="player/player_manager/player_combat_manager/player_weapon_holder" groups=["player"]]
-position = Vector2(55, 24)
+[node name="projectile_spawn_point" type="Node2D" parent="player/player_entity_manager/player_combat_manager/player_weapon_holder" groups=["player"]]
+position = Vector2(19, 8)
 
-[node name="debug_point" type="Sprite2D" parent="player/player_manager/player_combat_manager/player_weapon_holder/projectile_spawn_point" groups=["player"]]
-visible = false
+[node name="debug_point" type="Sprite2D" parent="player/player_entity_manager/player_combat_manager/player_weapon_holder/projectile_spawn_point" groups=["player"]]
 scale = Vector2(0.525, 0.525)
 texture = ExtResource("16_4cco4")
+
+[node name="stat_manager" type="Node" parent="player/player_entity_manager" node_paths=PackedStringArray("parent", "sprite")]
+script = ExtResource("15_h8qok")
+parent = NodePath("../..")
+sprite = NodePath("../../sprite")
+max_health = 15.0
+damage_ui = ExtResource("16_muumb")
+metadata/_custom_type_script = "uid://borpxjekknk6a"
 
 [node name="user_interface" type="Control" parent="player"]
 layout_mode = 3
@@ -526,25 +533,25 @@ columns = 9
 
 [node name="quickslot_button" parent="player/user_interface/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
-player_manager = NodePath("../../../../../player_manager")
+player_manager = NodePath("../../../../../player_entity_manager")
 slottable = SubResource("Resource_mfp0e")
 
 [node name="quickslot_button2" parent="player/user_interface/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
-player_manager = NodePath("../../../../../player_manager")
+player_manager = NodePath("../../../../../player_entity_manager")
 slottable = SubResource("Resource_h8qok")
 
 [node name="quickslot_button3" parent="player/user_interface/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
-player_manager = NodePath("../../../../../player_manager")
+player_manager = NodePath("../../../../../player_entity_manager")
 
 [node name="quickslot_button4" parent="player/user_interface/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
-player_manager = NodePath("../../../../../player_manager")
+player_manager = NodePath("../../../../../player_entity_manager")
 
 [node name="quickslot_button5" parent="player/user_interface/quick_bar/quick_bar_background/quick_slot_holder" node_paths=PackedStringArray("player_manager") instance=ExtResource("19_3livq")]
 layout_mode = 2
-player_manager = NodePath("../../../../../player_manager")
+player_manager = NodePath("../../../../../player_entity_manager")
 
 [node name="quickslot_label" type="Label" parent="player/user_interface/quick_bar"]
 layout_mode = 0
@@ -579,7 +586,9 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("14_4utbp")
 
-[node name="hitbox" type="Area2D" parent="player" groups=["player"]]
+[node name="hitbox" type="Area2D" parent="player" node_paths=PackedStringArray("entity_manager") groups=["player"]]
+script = ExtResource("29_muumb")
+entity_manager = NodePath("../player_entity_manager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player/hitbox" groups=["player"]]
 position = Vector2(0.5, 2.5)
