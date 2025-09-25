@@ -19,9 +19,9 @@
 [ext_resource type="Script" uid="uid://ls6nlmksngj2" path="res://scripts/containers/items/item_resource.gd" id="12_w7jaw"]
 [ext_resource type="Script" uid="uid://dvs2po65weimk" path="res://scripts/state_machine/attack_state.gd" id="13_cmk77"]
 [ext_resource type="Script" uid="uid://clqukvvivqrey" path="res://scripts/state_machine/follow_state.gd" id="14_ci4v4"]
-[ext_resource type="Script" uid="uid://borpxjekknk6a" path="res://scripts/entities/stat_manager.gd" id="14_hutj7"]
+[ext_resource type="Script" path="res://scripts/entities/stat_manager.gd" id="14_hutj7"]
 [ext_resource type="Script" uid="uid://djlnt8gi2qnrw" path="res://scripts/state_machine/patrol_state.gd" id="14_qvdpy"]
-[ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/floating_damage.tscn" id="17_cmk77"]
+[ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/ui/floating_damage.tscn" id="17_cmk77"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c2ioa"]
 radius = 6.0

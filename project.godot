@@ -12,7 +12,7 @@ config_version=5
 
 config/name="magic-game"
 config/tags=PackedStringArray("college")
-run/main_scene="uid://crder3oh1e7k1"
+run/main_scene="uid://ct8nlu824d106"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
