@@ -281,3 +281,4 @@
 ### Combat:
 
 - spells that do not have an effect on the dead no longer break when hitting a dead entity
+- fixed revival spells

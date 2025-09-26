@@ -78,16 +78,15 @@ func _on_area_area_entered(area:Area2D) -> void:
 							
 			else:
 				if effect is ReviveEffect:
-					
 					# revives the entity and turns them to the player if needed
 					entity.stat_manager.revive()
+				
 					entity.combat_manager.is_hostile = !effect.turns_target
+					
 					if not area.is_in_group("player") and not area.is_in_group("projectile"):	
 						queue_free()
 						
 		entities_in_range.clear()
-
-
 
 func _on_despawn_timer_timeout() -> void:
 	queue_free()

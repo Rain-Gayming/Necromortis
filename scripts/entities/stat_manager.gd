@@ -61,9 +61,9 @@ func die():
 			entity_manager.spawned_from.enemy = null
 
 func revive():
-	if is_dead:
+	if not is_dead:
 		return
-
+	
 	is_dying = false
 	sprite.play("revive")
 
