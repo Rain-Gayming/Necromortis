@@ -18,3 +18,6 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 func close():
 	door_collider.set_deferred("disabled", false)
 	has_been_triggered = true
+
+func open():
+	door_collider.set_deferred("disabled", true)

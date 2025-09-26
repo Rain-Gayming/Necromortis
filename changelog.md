@@ -273,3 +273,4 @@
 
 - dungeon door system added
 - added dungeon room system
+- rooms now open when all enemies are dead

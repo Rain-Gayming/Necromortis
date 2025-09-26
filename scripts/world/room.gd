@@ -5,6 +5,9 @@ extends Node2D
 @export var spawners: Array[Spawner]
 @export var shroud: Node2D
 @export var remove_shroud: bool
+@export var enemies_left: int
+@export var has_started := false
+
 func _ready() -> void:
 	for child in get_children():
 		if child.name == "doors":
@@ -15,13 +18,27 @@ func _ready() -> void:
 		if child.name == "spawners":
 			for spawner in child.get_children():
 				spawners.append(spawner)
+				spawner.room = self
+
 func _process(delta):
+	if not has_started:
+		return
+
 	if remove_shroud:	
 		shroud.modulate.a = lerpf(shroud.modulate.a, 0, 8.5 * delta)
+	
+	if enemies_left <= 0:
+		for door in doors:
+			door.open()
 
 func start_room():
 	remove_shroud = true
+
 	for door in doors:
 		door.close()
+		door.has_been_triggered = true
+
 	for spawner in spawners:
 		spawner.spawn_enemy()
+	
+	has_started = true
