@@ -268,6 +268,10 @@
 - dungeon shrouds reveal over time
 - dungeon door assets
 
+### Entities:
+
+- split weapon and entity sprites
+
 ## Gameplay:
 
 ### World:
@@ -286,3 +290,4 @@
 ## Misc
 
 - renamed all sprites to follow an order
+- renamed all animations to follow an order

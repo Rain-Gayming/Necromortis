@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="2_b8ol0"]
 [ext_resource type="Resource" uid="uid://y32apmm3t2dk" path="res://resources/items/ingredients/ingredient_deathbell.tres" id="3_qhhry"]
 [ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/container_item.gd" id="4_1bigm"]
-[ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/sprite_item_deathbell.png" id="5_l1vly"]
-[ext_resource type="Texture2D" uid="uid://27j0asvfs1d" path="res://assets/items/ingredients/sprite_item_deathbell_picked.png" id="6_4ri4q"]
+[ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/sprites/items/ingredients/sprite_item_deathbell.png" id="5_l1vly"]
+[ext_resource type="Texture2D" uid="uid://27j0asvfs1d" path="res://assets/sprites/items/ingredients/sprite_item_deathbell_picked.png" id="6_4ri4q"]
 
 [sub_resource type="Resource" id="Resource_4cco4"]
 script = ExtResource("4_1bigm")

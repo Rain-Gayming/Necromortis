@@ -1,12 +1,12 @@
 [gd_scene load_steps=8 format=4 uid="uid://ct8nlu824d106"]
 
 [ext_resource type="PackedScene" uid="uid://bd1i47x110gjt" path="res://scenes/entities/player.tscn" id="1_3mv5p"]
-[ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="2_l8d17"]
+[ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/sprites/tiles/tile_sets.tres" id="2_l8d17"]
 [ext_resource type="PackedScene" uid="uid://dd65jogsxuuy3" path="res://scenes/world/dungeon_door.tscn" id="4_l8d17"]
 [ext_resource type="Script" uid="uid://ckvtms6jab1ln" path="res://scripts/world/room.gd" id="4_mbwl0"]
 [ext_resource type="PackedScene" uid="uid://v0w2yarcug6o" path="res://scenes/world/spawner.tscn" id="5_mbwl0"]
 [ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/entities/enemies/enemy_skeleton.tscn" id="6_2osum"]
-[ext_resource type="Texture2D" uid="uid://70d2inym5mmt" path="res://assets/tiles/sprite_tileset_dungeon.png" id="7_xg7x1"]
+[ext_resource type="Texture2D" uid="uid://70d2inym5mmt" path="res://assets/sprites/tiles/sprite_tileset_dungeon.png" id="7_xg7x1"]
 
 [node name="tilemap_test" type="Node2D"]
 metadata/_edit_horizontal_guides_ = [0.0]

@@ -1,22 +1,26 @@
 class_name AttackState
 extends State
 
-@export var sprite: AnimatedSprite2D
+@export var entity_sprite: AnimatedSprite2D
+@export var weapon_sprite: AnimatedSprite2D
 @export var state_machine: StateMachine
 @export var hit_box: Node2D
 
 func run() -> void:
-	sprite.play("attack_spear")
+	weapon_sprite.visible = true	
+	entity_sprite.play("attack_thrust")
+	weapon_sprite.play("attack_thrust")
 
 
 func _on_sprite_animation_finished() -> void:
-	if sprite.animation == "attack_spear":
+	if entity_sprite.animation == "attack_thrust":
 		hit_box.process_mode = Node.PROCESS_MODE_DISABLED
+		weapon_sprite.visible = false 
 		state_machine.swap_state(IdleState)	
 
 
 func _on_sprite_frame_changed() -> void:
-	if sprite.frame == 6 or sprite.frame == 7:
+	if entity_sprite.frame == 6 or entity_sprite.frame == 7:
 		hit_box.process_mode = Node.PROCESS_MODE_ALWAYS
 	else:
 		hit_box.process_mode = Node.PROCESS_MODE_DISABLED
