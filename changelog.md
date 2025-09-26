@@ -276,3 +276,7 @@
 - added dungeon room system
 - rooms now open when all enemies are dead
 - rooms now allow for revivable enemies to be counted as dead when opening doors
+
+### Combat:
+
+- spells that do not have an effect on the dead no longer break when hitting a dead entity
