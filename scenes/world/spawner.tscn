@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://v0w2yarcug6o"]
 
 [ext_resource type="Script" uid="uid://driwvxvuqrcew" path="res://scripts/world/spawner.gd" id="1_nekus"]
-[ext_resource type="Texture2D" uid="uid://hx2bd0fetq7t" path="res://assets/enemies/skeleton/skeleton.png" id="1_sm5lk"]
+[ext_resource type="Texture2D" uid="uid://hx2bd0fetq7t" path="res://assets/enemies/skeleton/sprite_enemy_skeleton_old.png" id="1_sm5lk"]
 
 [node name="spawner" type="Node2D" node_paths=PackedStringArray("debug_sprite")]
 script = ExtResource("1_nekus")

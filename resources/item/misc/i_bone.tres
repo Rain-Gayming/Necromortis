@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bmvmkv157fccg"]
 
-[ext_resource type="Texture2D" uid="uid://ge4mqkteyu8p" path="res://assets/items/misc/i_sprite_bone.png" id="1_j1mah"]
+[ext_resource type="Texture2D" uid="uid://ge4mqkteyu8p" path="res://assets/items/misc/sprite_item__bone.png" id="1_j1mah"]
 [ext_resource type="Script" uid="uid://ls6nlmksngj2" path="res://scripts/containers/items/item_resource.gd" id="1_yoi0s"]
 
 [resource]

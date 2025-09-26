@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bgvwib1e20rd6" path="res://scripts/containers/container_slot.gd" id="1_c3lde"]
 [ext_resource type="StyleBox" uid="uid://pa6e82rvf8h2" path="res://resources/styles/button_style.tres" id="1_q8ykd"]
-[ext_resource type="FontFile" uid="uid://phur6jy3hc6o" path="res://assets/font/GothicByte.ttf" id="3_q8ykd"]
+[ext_resource type="FontFile" uid="uid://phur6jy3hc6o" path="res://assets/font/font_gothicbyte.ttf" id="3_q8ykd"]
 
 [node name="container_slot" type="Button" node_paths=PackedStringArray("slot_icon", "slot_amount")]
 z_index = 1

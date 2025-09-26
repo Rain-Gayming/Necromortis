@@ -1,7 +1,7 @@
 [gd_scene load_steps=20 format=3 uid="uid://dd65jogsxuuy3"]
 
 [ext_resource type="Script" uid="uid://nn73hw45e51b" path="res://scripts/world/dungeon_door.gd" id="1_78k1o"]
-[ext_resource type="Texture2D" uid="uid://dquvt5qahqc61" path="res://assets/world/dungeon_doors.png" id="2_sboyt"]
+[ext_resource type="Texture2D" uid="uid://dquvt5qahqc61" path="res://assets/world/sprite_world_dungeon_doors.png" id="2_sboyt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sboyt"]
 atlas = ExtResource("2_sboyt")

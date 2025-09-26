@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://dia43efs5qkba" path="res://resources/effects/sce_necromancy_heal.tres" id="2_ajac1"]
 [ext_resource type="Script" uid="uid://dwosnjommup00" path="res://scripts/magic/spell.gd" id="2_f61iw"]
 [ext_resource type="Resource" uid="uid://bi2s6b3t1ys80" path="res://resources/effects/re_necrotic_revive.tres" id="3_tqybr"]
-[ext_resource type="Texture2D" uid="uid://h56lb5xirkm" path="res://assets/projectiles/necromancy.png" id="4_tqybr"]
+[ext_resource type="Texture2D" uid="uid://h56lb5xirkm" path="res://assets/projectiles/sprite_projectiles_necromancy.png" id="4_tqybr"]
 
 [resource]
 script = ExtResource("2_f61iw")
