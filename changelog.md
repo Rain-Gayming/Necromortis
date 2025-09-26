@@ -276,6 +276,7 @@
 - added dungeon room system
 - rooms now open when all enemies are dead
 - rooms now allow for revivable enemies to be counted as dead when opening doors
+- fixed dungeon's tileset being off centered and several doors being misaligned
 
 ### Combat:
 

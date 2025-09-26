@@ -127,7 +127,7 @@ sprite = NodePath("sprite")
 
 [node name="sprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_xobnw")
-animation = &"close"
+animation = &"open"
 
 [node name="door_collider" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_78k1o")
