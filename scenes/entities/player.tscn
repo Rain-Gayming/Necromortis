@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="1_3hm5d"]
 [ext_resource type="SpriteFrames" uid="uid://cm6nbsfpvhmjd" path="res://assets/player/player_animations.tres" id="2_yw3xw"]
-[ext_resource type="Script" path="res://scripts/player/player_entity_manager.gd" id="3_6gvyl"]
+[ext_resource type="Script" uid="uid://bqjesuw683qu5" path="res://scripts/player/player_entity_manager.gd" id="3_6gvyl"]
 [ext_resource type="Script" uid="uid://3kgcmfdjgooo" path="res://scripts/containers/player_container.gd" id="4_u2s01"]
 [ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="5_tb0mf"]
 [ext_resource type="Texture2D" uid="uid://cc44sm57d5aj3" path="res://assets/ui/container/backpack_background.png" id="6_y2dek"]
@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cgwe0dub2v5qv" path="res://scenes/spell_projectile.tscn" id="10_527fh"]
 [ext_resource type="PackedScene" uid="uid://b5bg8hat6epw8" path="res://scenes/projectile.tscn" id="11_ow4gm"]
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/items/ingredients/deathbell.png" id="12_fxsl8"]
-[ext_resource type="Script" path="res://scripts/entities/stat_manager.gd" id="13_d5vbf"]
+[ext_resource type="Script" uid="uid://borpxjekknk6a" path="res://scripts/entities/stat_manager.gd" id="13_d5vbf"]
 [ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/ui/floating_damage.tscn" id="14_fh725"]
 [ext_resource type="Script" uid="uid://krmwt15gdy5t" path="res://scripts/containers/container_ui.gd" id="15_mgf8m"]
 [ext_resource type="Texture2D" uid="uid://buj8x5ib3gi8n" path="res://assets/ui/container/item_slot_selected.png" id="16_dgu1j"]
@@ -103,10 +103,11 @@ position = Vector2(19, 8)
 scale = Vector2(0.525, 0.525)
 texture = ExtResource("12_fxsl8")
 
-[node name="stat_manager" type="Node" parent="player_entity_manager" node_paths=PackedStringArray("parent", "sprite")]
+[node name="stat_manager" type="Node" parent="player_entity_manager" node_paths=PackedStringArray("parent", "sprite", "entity_manager")]
 script = ExtResource("13_d5vbf")
 parent = NodePath("../..")
 sprite = NodePath("../../sprite")
+entity_manager = NodePath("..")
 max_health = 15.0
 damage_ui = ExtResource("14_fh725")
 

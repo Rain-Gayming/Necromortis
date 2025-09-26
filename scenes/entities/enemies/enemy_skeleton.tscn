@@ -513,10 +513,11 @@ entity_manager = NodePath("../..")
 wait_time = 2.0
 autostart = true
 
-[node name="stat_manager" type="Node" parent="entity_holder/entity_manager" node_paths=PackedStringArray("parent", "sprite")]
+[node name="stat_manager" type="Node" parent="entity_holder/entity_manager" node_paths=PackedStringArray("parent", "sprite", "entity_manager")]
 script = ExtResource("14_hutj7")
 parent = NodePath("../../..")
 sprite = NodePath("../../sprite")
+entity_manager = NodePath("..")
 max_health = 50.0
 damage_ui = ExtResource("17_cmk77")
 metadata/_custom_type_script = "uid://borpxjekknk6a"

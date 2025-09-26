@@ -3,7 +3,7 @@ extends Node2D
 
 @export var doors: Array[DungeonDoor]
 @export var spawners: Array[Spawner]
-@export var shroud: Node2D
+@export var shrouds: Array[Node2D]
 @export var remove_shroud: bool
 @export var enemies_left: int
 @export var has_started := false
@@ -20,12 +20,17 @@ func _ready() -> void:
 				spawners.append(spawner)
 				spawner.room = self
 
+		if child.name == "shrouds":
+			for shroud in child.get_children():
+				shrouds.append(shroud)
+
 func _process(delta):
 	if not has_started:
 		return
 
-	if remove_shroud:	
-		shroud.modulate.a = lerpf(shroud.modulate.a, 0, 8.5 * delta)
+	if remove_shroud:
+		for shroud in shrouds:
+			shroud.modulate.a = lerpf(shroud.modulate.a, 0, 8.5 * delta)
 	
 	if enemies_left <= 0:
 		for door in doors:

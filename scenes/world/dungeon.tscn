@@ -26,10 +26,9 @@ navigation_visibility_mode = 2
 
 [node name="player" parent="." instance=ExtResource("1_3mv5p")]
 
-[node name="room" type="Node2D" parent="." node_paths=PackedStringArray("shroud")]
+[node name="room" type="Node2D" parent="."]
 position = Vector2(-232, 71)
 script = ExtResource("4_mbwl0")
-shroud = NodePath("shroud")
 
 [node name="doors" type="Node2D" parent="room"]
 
@@ -74,9 +73,11 @@ enemy_to_spawn = ExtResource("6_2osum")
 position = Vector2(74, 113)
 enemy_to_spawn = ExtResource("6_2osum")
 
-[node name="shroud" type="Sprite2D" parent="room"]
-position = Vector2(2.4999905, 0)
-scale = Vector2(13.812499, 18.75)
+[node name="shrouds" type="Node2D" parent="room"]
+
+[node name="shroud" type="Sprite2D" parent="room/shrouds"]
+position = Vector2(2.4999847, -15.500003)
+scale = Vector2(13.812499, 20.687502)
 texture = ExtResource("7_xg7x1")
 region_enabled = true
 region_rect = Rect2(128, 32, 16, 16)
@@ -100,6 +101,23 @@ rotation = -3.1415925
 
 [node name="spawners" type="Node2D" parent="room2"]
 
+[node name="shrouds" type="Node2D" parent="room2"]
+
+[node name="shroud" type="Sprite2D" parent="room2/shrouds"]
+position = Vector2(-113.000015, 80.00002)
+scale = Vector2(13.812499, 21.750002)
+texture = ExtResource("7_xg7x1")
+region_enabled = true
+region_rect = Rect2(128, 32, 16, 16)
+
+[node name="shroud2" type="Sprite2D" parent="room2/shrouds"]
+position = Vector2(239.25, -15.545464)
+rotation = 1.5707964
+scale = Vector2(9.494316, 30.281256)
+texture = ExtResource("7_xg7x1")
+region_enabled = true
+region_rect = Rect2(128, 32, 16, 16)
+
 [node name="room3" type="Node2D" parent="."]
 position = Vector2(135, -182)
 script = ExtResource("4_mbwl0")
@@ -114,6 +132,47 @@ rotation = 3.1415925
 position = Vector2(11, -78)
 
 [node name="spawners" type="Node2D" parent="room3"]
+
+[node name="shrouds" type="Node2D" parent="room3"]
+
+[node name="shroud" type="Sprite2D" parent="room3/shrouds"]
+position = Vector2(-7.4999886, -0.4999962)
+scale = Vector2(27.9375, 8.8125)
+texture = ExtResource("7_xg7x1")
+region_enabled = true
+region_rect = Rect2(128, 32, 16, 16)
+
+[node name="room4" type="Node2D" parent="."]
+position = Vector2(259, 146)
+script = ExtResource("4_mbwl0")
+
+[node name="doors" type="Node2D" parent="room4"]
+
+[node name="dungeon_door" parent="room4/doors" instance=ExtResource("4_l8d17")]
+position = Vector2(-58, -145)
+rotation = -1.5707964
+
+[node name="dungeon_door2" parent="room4/doors" instance=ExtResource("4_l8d17")]
+position = Vector2(29, -225)
+
+[node name="spawners" type="Node2D" parent="room4"]
+
+[node name="shrouds" type="Node2D" parent="room4"]
+
+[node name="shroud" type="Sprite2D" parent="room4/shrouds"]
+position = Vector2(-131.25, 23.5)
+scale = Vector2(27.906254, 9.312499)
+texture = ExtResource("7_xg7x1")
+region_enabled = true
+region_rect = Rect2(128, 32, 16, 16)
+
+[node name="shroud2" type="Sprite2D" parent="room4/shrouds"]
+position = Vector2(25.313354, -136.39996)
+rotation = 1.5707964
+scale = Vector2(10.8562565, 9.773329)
+texture = ExtResource("7_xg7x1")
+region_enabled = true
+region_rect = Rect2(128, 32, 16, 16)
 
 [node name="room5" type="Node2D" parent="."]
 position = Vector2(52, -622)
@@ -131,17 +190,11 @@ rotation = 1.5707964
 
 [node name="spawners" type="Node2D" parent="room5"]
 
-[node name="room4" type="Node2D" parent="."]
-position = Vector2(259, 146)
-script = ExtResource("4_mbwl0")
+[node name="shrouds" type="Node2D" parent="room5"]
 
-[node name="doors" type="Node2D" parent="room4"]
-
-[node name="dungeon_door" parent="room4/doors" instance=ExtResource("4_l8d17")]
-position = Vector2(-58, -145)
-rotation = -1.5707964
-
-[node name="dungeon_door2" parent="room4/doors" instance=ExtResource("4_l8d17")]
-position = Vector2(29, -225)
-
-[node name="spawners" type="Node2D" parent="room4"]
+[node name="shroud" type="Sprite2D" parent="room5/shrouds"]
+position = Vector2(2.4999924, 0)
+scale = Vector2(18.562502, 18.75)
+texture = ExtResource("7_xg7x1")
+region_enabled = true
+region_rect = Rect2(128, 32, 16, 16)

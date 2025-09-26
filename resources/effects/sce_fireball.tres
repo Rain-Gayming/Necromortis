@@ -6,15 +6,13 @@
 [resource]
 script = ExtResource("1_hhhvb")
 effects_main_stat = true
-main_stat = 0
 base_effect = ExtResource("1_2gbtp")
 effect_name = "Damage Health"
 effect_range = 1.0
 effect_duration = 1.0
 min_magnitude = 1.0
-max_magnitude = 10.0
+max_magnitude = 151.0
 min_neg = true
 max_neg = true
-duration = 0.0
 activation = 1
 metadata/_custom_type_script = "uid://djxm2bkvxdti0"

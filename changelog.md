@@ -274,3 +274,4 @@
 - dungeon door system added
 - added dungeon room system
 - rooms now open when all enemies are dead
+- rooms now allow for revivable enemies to be counted as dead when opening doors

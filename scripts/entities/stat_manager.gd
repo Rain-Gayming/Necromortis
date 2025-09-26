@@ -3,6 +3,7 @@ extends Node
 
 @export var parent: Node2D
 @export var sprite: AnimatedSprite2D
+@export var entity_manager: EntityManager
 
 @export_group("Stats")
 @export_group("Stats/Health")
@@ -54,6 +55,9 @@ func die():
 	is_dead = true
 	is_dying = true
 	sprite.play("dying")
+
+	if entity_manager.spawned_from:
+		entity_manager.spawned_from.enemy = null
 
 func revive():
 	if is_dead:
