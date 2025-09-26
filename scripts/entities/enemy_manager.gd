@@ -8,6 +8,7 @@ extends EntityManager
 @export var sprite: AnimatedSprite2D
 @export var target: Node2D
 @export var spawned_from: Spawner
+
 var current_move_speed: float
 func _ready():
 	current_move_speed = entity_stats.walk_speed

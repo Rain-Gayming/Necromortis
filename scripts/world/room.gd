@@ -7,6 +7,7 @@ extends Node2D
 @export var remove_shroud: bool
 @export var enemies_left: int
 @export var has_started := false
+@export var has_cleared := false
 
 func _ready() -> void:
 	for child in get_children():
@@ -33,8 +34,13 @@ func _process(delta):
 			shroud.modulate.a = lerpf(shroud.modulate.a, 0, 8.5 * delta)
 	
 	if enemies_left <= 0:
+		if has_cleared:
+			return
+
 		for door in doors:
 			door.open()
+		
+		has_cleared = true
 
 func start_room():
 	remove_shroud = true

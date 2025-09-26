@@ -266,6 +266,7 @@
 
 - updated all tilesets to remove a specific symbol from it
 - dungeon shrouds reveal over time
+- dungeon door assets
 
 ## Gameplay:
 
