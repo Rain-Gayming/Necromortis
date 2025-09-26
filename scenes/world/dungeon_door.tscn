@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://dd65jogsxuuy3"]
+
+[ext_resource type="Script" uid="uid://nn73hw45e51b" path="res://scripts/world/dungeon_door.gd" id="1_78k1o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78k1o"]
+size = Vector2(52, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mh00"]
+size = Vector2(58, 3)
+
+[node name="door" type="StaticBody2D" node_paths=PackedStringArray("door_collider")]
+script = ExtResource("1_78k1o")
+door_collider = NodePath("door_collider")
+
+[node name="sprite" type="AnimatedSprite2D" parent="."]
+
+[node name="door_collider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_78k1o")
+disabled = true
+
+[node name="door_hitbox" type="Area2D" parent="."]
+position = Vector2(0, 10)
+
+[node name="door_hitbox_collider" type="CollisionShape2D" parent="door_hitbox"]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_7mh00")
+debug_color = Color(0.9623886, 0.11343772, 0.40632173, 0.41960785)
+
+[connection signal="area_entered" from="door_hitbox" to="." method="_on_area_2d_area_entered"]

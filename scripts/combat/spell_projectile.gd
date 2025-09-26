@@ -83,7 +83,7 @@ func _on_area_area_entered(area:Area2D) -> void:
 		
 		entities_in_range.clear()
 
-	print(area.get_groups())
+	# print(area.get_groups())
 	if not area.is_in_group("player") and not area.is_in_group("projectile"):	
 		queue_free()
 

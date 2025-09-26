@@ -18,16 +18,13 @@ func _process(_delta: float) -> void:
 func attack() -> void:
 	super();
 	
-		
 	var attack_direction = attack_point.global_position.direction_to(get_global_mouse_position())
 	if attack_direction.x < 0:
 		player_movement.has_flipped = true
 	else:
 		player_movement.has_flipped = false 
-	
 
 	# spawns a new projectile
-
 	if current_spell:
 		var spawned_projectile: Projectile 
 		spawned_projectile = spell_projectile_scene.instantiate()

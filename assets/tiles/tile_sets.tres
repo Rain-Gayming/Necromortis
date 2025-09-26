@@ -985,6 +985,7 @@ texture = ExtResource("6_6n5tr")
 8:5/0 = 0
 8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 4, 8, 8, 0, 8, 0, -8, 8, -8, 8, -4, 4, -4, 4, 4, 8, 4, 8, 8)
 8:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lttwo")
+8:2/0 = 0
 
 [resource]
 physics_layer_0/collision_layer = 1

@@ -257,3 +257,19 @@
 
 - player rotates when attacking
 - projectiles despawn after 15 seconds to prevent lagging
+
+--- 26.09.25 ---
+
+## Graphics:
+
+### Tileset:
+
+- updated all tilesets to remove a specific symbol from it
+- dungeon shrouds reveal over time
+
+## Gameplay:
+
+### World:
+
+- dungeon door system added
+- added dungeon room system

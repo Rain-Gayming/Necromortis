@@ -24,9 +24,10 @@ func swap_state(next_state: Script):
 	for state in states:
 		if state.get_script() == next_state:
 			current_state = state
-			print("swapping state: " + state.name)	
+			# print("swapping state: " + state.name)	
 			return
 
 
 func _on_state_timer_timeout() -> void:
-	print("current state is: " + current_state.name)
+	pass
+	# print("current state is: " + current_state.name)

@@ -12,7 +12,7 @@ func run() -> void:
 	target = entity_manager.target
 	
 	if not target:
-		print(character_body.name + " has no target")
+		# print(character_body.name + " has no target")
 		return
 
 	sprite.play("walking")		
@@ -27,7 +27,7 @@ func run() -> void:
 			return
 
 	if distance_to_target < agent.target_desired_distance:
-		print(character_body.name + " has reached its target")
+		# print(character_body.name + " has reached its target")
 		get_parent().swap_state(PatrolState)
 		return
 

@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=4 uid="uid://crder3oh1e7k1"]
 
-[ext_resource type="Script" uid="uid://cj7aixqskp8wh" path="res://scripts/tilemap/tilemap.gd" id="1_mctla"]
+[ext_resource type="Script" uid="uid://cj7aixqskp8wh" path="res://scripts/world/tilemap.gd" id="1_mctla"]
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/tiles/tile_sets.tres" id="1_w6xkm"]
 [ext_resource type="PackedScene" uid="uid://bd1i47x110gjt" path="res://scenes/entities/player.tscn" id="3_qqfqi"]
 [ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/entities/enemies/enemy_skeleton.tscn" id="25_aovkq"]
