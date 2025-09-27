@@ -65,6 +65,7 @@ func _on_area_area_entered(area:Area2D) -> void:
 			return
 
 		despawn(area)	
+
 func trigger_effects(entity: EntityManager, ignore_range: bool):
 	for effect in spell.effects:
 		var distance = global_position.distance_to(entity.global_position)

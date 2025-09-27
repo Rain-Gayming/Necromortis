@@ -47,18 +47,10 @@ enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="spawner2" parent="room/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(74, -112)
-enemy_to_spawn = ExtResource("6_lyvul")
-
-[node name="spawner3" parent="room/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(-72, -28)
 enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner4" parent="room/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(74, -28)
-enemy_to_spawn = ExtResource("6_hv0t6")
-
-[node name="spawner5" parent="room/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(74, 49)
 enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner6" parent="room/spawners" instance=ExtResource("5_0waap")]
@@ -127,14 +119,6 @@ enemy_to_spawn = ExtResource("6_hv0t6")
 position = Vector2(-39, 53)
 enemy_to_spawn = ExtResource("6_lyvul")
 
-[node name="spawner7" parent="room2/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(-197, 0)
-enemy_to_spawn = ExtResource("6_lyvul")
-
-[node name="spawner8" parent="room2/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(-39, 0)
-enemy_to_spawn = ExtResource("6_hv0t6")
-
 [node name="spawner9" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-197, -52)
 enemy_to_spawn = ExtResource("6_lyvul")
@@ -143,36 +127,20 @@ enemy_to_spawn = ExtResource("6_lyvul")
 position = Vector2(-39, -52)
 enemy_to_spawn = ExtResource("6_hv0t6")
 
-[node name="spawner11" parent="room2/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(23, -52)
-enemy_to_spawn = ExtResource("6_hv0t6")
-
-[node name="spawner12" parent="room2/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(181, -52)
-enemy_to_spawn = ExtResource("6_lyvul")
-
-[node name="spawner13" parent="room2/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(23, 0)
-enemy_to_spawn = ExtResource("6_hv0t6")
-
-[node name="spawner14" parent="room2/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(181, 0)
-enemy_to_spawn = ExtResource("6_lyvul")
-
 [node name="spawner15" parent="room2/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(247, 0)
-enemy_to_spawn = ExtResource("6_hv0t6")
+position = Vector2(103, 0)
+enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="spawner16" parent="room2/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(405, 0)
+position = Vector2(261, 0)
 enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner17" parent="room2/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(247, -52)
-enemy_to_spawn = ExtResource("6_hv0t6")
+position = Vector2(103, -52)
+enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="spawner18" parent="room2/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(405, -52)
+position = Vector2(261, -52)
 enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="shrouds" type="Node2D" parent="room2"]
@@ -209,18 +177,6 @@ position = Vector2(9, -80)
 
 [node name="spawners" type="Node2D" parent="room3"]
 
-[node name="spawner" parent="room3/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(-49, -61)
-enemy_to_spawn = ExtResource("6_hv0t6")
-
-[node name="spawner2" parent="room3/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(57, -61)
-enemy_to_spawn = ExtResource("6_hv0t6")
-
-[node name="spawner3" parent="room3/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(-52, 54)
-enemy_to_spawn = ExtResource("6_hv0t6")
-
 [node name="spawner5" parent="room3/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-129, -61)
 enemy_to_spawn = ExtResource("6_hv0t6")
@@ -233,17 +189,33 @@ enemy_to_spawn = ExtResource("6_hv0t6")
 position = Vector2(140, -61)
 enemy_to_spawn = ExtResource("6_hv0t6")
 
+[node name="spawner10" parent="room3/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(204, -58)
+enemy_to_spawn = ExtResource("6_lyvul")
+
+[node name="spawner11" parent="room3/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(204, 54)
+enemy_to_spawn = ExtResource("6_lyvul")
+
+[node name="spawner12" parent="room3/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-200, -61)
+enemy_to_spawn = ExtResource("6_lyvul")
+
+[node name="spawner13" parent="room3/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-200, 51)
+enemy_to_spawn = ExtResource("6_lyvul")
+
 [node name="spawner8" parent="room3/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(137, 54)
 enemy_to_spawn = ExtResource("6_hv0t6")
 
-[node name="spawner4" parent="room3/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(54, 54)
+[node name="spawner9" parent="room3/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(21, 0)
 enemy_to_spawn = ExtResource("6_hv0t6")
 
-[node name="spawner9" parent="room3/spawners" instance=ExtResource("5_0waap")]
-position = Vector2(5, 0)
-enemy_to_spawn = ExtResource("6_hv0t6")
+[node name="spawner14" parent="room3/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-19, 0)
+enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="shrouds" type="Node2D" parent="room3"]
 visible = false
@@ -257,35 +229,51 @@ region_enabled = true
 region_rect = Rect2(128, 32, 16, 16)
 
 [node name="room4" type="Node2D" parent="."]
-position = Vector2(259, 146)
+position = Vector2(281, 18)
 script = ExtResource("3_d0xf1")
 
 [node name="doors" type="Node2D" parent="room4"]
 
 [node name="dungeon_door" parent="room4/doors" instance=ExtResource("4_uej8v")]
-position = Vector2(-57, -145)
+position = Vector2(-79, -18)
 rotation = -1.5707964
 
 [node name="dungeon_door2" parent="room4/doors" instance=ExtResource("4_uej8v")]
-position = Vector2(29, -232)
+position = Vector2(7, -105)
 
 [node name="spawners" type="Node2D" parent="room4"]
 
+[node name="spawner" parent="room4/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(0, -15)
+enemy_to_spawn = ExtResource("6_lyvul")
+
+[node name="spawner2" parent="room4/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-54, -72)
+enemy_to_spawn = ExtResource("6_hv0t6")
+
+[node name="spawner3" parent="room4/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(47, -71)
+enemy_to_spawn = ExtResource("6_hv0t6")
+
+[node name="spawner4" parent="room4/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(53, 61)
+enemy_to_spawn = ExtResource("6_hv0t6")
+
+[node name="spawner5" parent="room4/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-54, 64)
+enemy_to_spawn = ExtResource("6_hv0t6")
+
+[node name="spawner6" parent="room4/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(0, 64)
+enemy_to_spawn = ExtResource("6_lyvul")
+
 [node name="shrouds" type="Node2D" parent="room4"]
-visible = false
 z_index = 1
 
-[node name="shroud" type="Sprite2D" parent="room4/shrouds"]
-position = Vector2(-134.49998, 23.5)
-scale = Vector2(28.312502, 9.312499)
-texture = ExtResource("7_sqt1n")
-region_enabled = true
-region_rect = Rect2(128, 32, 16, 16)
-
 [node name="shroud2" type="Sprite2D" parent="room4/shrouds"]
-position = Vector2(22.760324, -145.37187)
+position = Vector2(2.2831843, -18.63508)
 rotation = 1.5707964
-scale = Vector2(11.977743, 10.092457)
+scale = Vector2(12.182128, 10.30706)
 texture = ExtResource("7_sqt1n")
 region_enabled = true
 region_rect = Rect2(128, 32, 16, 16)
@@ -305,6 +293,54 @@ position = Vector2(146, 30)
 rotation = 1.5707964
 
 [node name="spawners" type="Node2D" parent="room5"]
+
+[node name="spawner" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-52, 117)
+enemy_to_spawn = ExtResource("6_hv0t6")
+
+[node name="spawner2" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(43, 117)
+enemy_to_spawn = ExtResource("6_hv0t6")
+
+[node name="spawner3" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-52, 34)
+enemy_to_spawn = ExtResource("6_hv0t6")
+
+[node name="spawner4" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(43, 34)
+enemy_to_spawn = ExtResource("6_hv0t6")
+
+[node name="spawner5" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-51, -50)
+enemy_to_spawn = ExtResource("6_hv0t6")
+
+[node name="spawner6" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(44, -50)
+enemy_to_spawn = ExtResource("6_hv0t6")
+
+[node name="spawner7" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(100, 117)
+enemy_to_spawn = ExtResource("6_lyvul")
+
+[node name="spawner8" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(100, 34)
+enemy_to_spawn = ExtResource("6_lyvul")
+
+[node name="spawner9" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(101, -50)
+enemy_to_spawn = ExtResource("6_lyvul")
+
+[node name="spawner10" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-115, 117)
+enemy_to_spawn = ExtResource("6_lyvul")
+
+[node name="spawner11" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-115, 34)
+enemy_to_spawn = ExtResource("6_lyvul")
+
+[node name="spawner12" parent="room5/spawners" instance=ExtResource("5_0waap")]
+position = Vector2(-114, -50)
+enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="shrouds" type="Node2D" parent="room5"]
 visible = false
