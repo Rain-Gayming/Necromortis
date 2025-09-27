@@ -23,7 +23,9 @@ func run() -> void:
 func _on_cast_timer_timeout() -> void:
 	if not can_cast:
 		return
-
+	
+	if state_machine.current_state != CastingState:
+		return
 
 	has_run = false
 

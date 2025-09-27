@@ -7,6 +7,7 @@ script = ExtResource("1_g4mmv")
 walk_speed = 45.0
 sight_range = 50.0
 follow_distance = 300.0
+max_health = 10.0
 attack_range = 15.0
 attack_type = 1
 metadata/_custom_type_script = "uid://mjf1l1ygngdt"

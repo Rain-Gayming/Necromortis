@@ -10,6 +10,9 @@ extends Resource
 @export_group("following")
 @export var follow_distance: float
 
+@export_group("Resources")
+@export var max_health: float
+
 @export_group("Combat")
 @export var attack_range: float
 @export var attack_type: EnumManager.AttackType

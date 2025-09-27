@@ -317,12 +317,14 @@
 
 - added new skeleton mage enemy
 - rebalanced some stats for the skeletons
+- fixed a bug where sometimes enemies dont attack when spawning near the player
 
 ### Combat:
 
 - added melee states and casting states to enemies
 - enemies can now cast spells
 - fixed several bugs that caused generalised scripts to be player only
+- entities can no longer cast while dead
 
 ## Misc:
 

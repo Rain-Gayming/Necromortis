@@ -117,7 +117,7 @@ enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner4" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-39, 124)
-enemy_to_spawn = ExtResource("6_hv0t6")
+enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="spawner5" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-197, 53)
@@ -125,11 +125,11 @@ enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner6" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-39, 53)
-enemy_to_spawn = ExtResource("6_hv0t6")
+enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="spawner7" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-197, 0)
-enemy_to_spawn = ExtResource("6_hv0t6")
+enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="spawner8" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-39, 0)
@@ -137,7 +137,7 @@ enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner9" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-197, -52)
-enemy_to_spawn = ExtResource("6_hv0t6")
+enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="spawner10" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-39, -52)
@@ -149,7 +149,7 @@ enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner12" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(181, -52)
-enemy_to_spawn = ExtResource("6_hv0t6")
+enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="spawner13" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(23, 0)
@@ -157,7 +157,7 @@ enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner14" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(181, 0)
-enemy_to_spawn = ExtResource("6_hv0t6")
+enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="spawner15" parent="room2/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(247, 0)

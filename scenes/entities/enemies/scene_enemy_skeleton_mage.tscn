@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://b2veb53cldpvc"]
+[gd_scene load_steps=30 format=3 uid="uid://b2veb53cldpvc"]
 
 [ext_resource type="Script" uid="uid://dt1ogtaf3kamq" path="res://scripts/entities/moving_enemy.gd" id="1_rgxj4"]
 [ext_resource type="SpriteFrames" uid="uid://dk75ffvl7rs0a" path="res://assets/sprites/enemies/skeleton_mage/animation_enemy_skeleton_mage.tres" id="2_rgxj4"]
@@ -10,14 +10,15 @@
 [ext_resource type="Script" uid="uid://cjvotm7xbb2yd" path="res://scripts/state_machine/state_machine.gd" id="7_kokl1"]
 [ext_resource type="Script" uid="uid://bq0bc0723qa04" path="res://scripts/state_machine/idle_state.gd" id="8_fh33w"]
 [ext_resource type="Script" uid="uid://b2q8rh6y5uv1y" path="res://scripts/state_machine/movement_state.gd" id="9_yi2bf"]
+[ext_resource type="Script" uid="uid://dsophdv0riy5q" path="res://scripts/state_machine/dead_state.gd" id="10_7a2m2"]
 [ext_resource type="Script" uid="uid://2lcoettyofmn" path="res://scripts/state_machine/casting_state.gd" id="10_rgxj4"]
 [ext_resource type="Script" uid="uid://clqukvvivqrey" path="res://scripts/state_machine/follow_state.gd" id="11_f6a4u"]
 [ext_resource type="PackedScene" uid="uid://cgwe0dub2v5qv" path="res://scenes/combat/scene_combat_spell_projectile.tscn" id="11_vt623"]
 [ext_resource type="Script" uid="uid://djlnt8gi2qnrw" path="res://scripts/state_machine/patrol_state.gd" id="12_j0f8m"]
 [ext_resource type="Resource" uid="uid://x46envilb8mh" path="res://resources/spells/spell_skeleton_mage_ball.tres" id="12_tipa2"]
-[ext_resource type="Script" uid="uid://borpxjekknk6a" path="res://scripts/entities/stat_manager.gd" id="13_st1fx"]
 [ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/ui/scene_ui_floating_damage.tscn" id="14_gnkna"]
 [ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="15_wpwqj"]
+[ext_resource type="Script" uid="uid://dlpi5gwkrv02w" path="res://scripts/entities/enemy_stat_manager.gd" id="16_6hjtj"]
 [ext_resource type="Script" uid="uid://w67luw61tun1" path="res://scripts/interacting/item_interactable.gd" id="16_e3vkr"]
 [ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="17_q46da"]
 [ext_resource type="Script" uid="uid://ls6nlmksngj2" path="res://scripts/containers/items/item_resource.gd" id="18_oadnt"]
@@ -113,7 +114,7 @@ script = ExtResource("7_kokl1")
 sprite = NodePath("../../entity_sprite")
 entity_manager = NodePath("..")
 current_state = NodePath("follow_state")
-states = [NodePath("idle_state"), NodePath("movement_state"), NodePath("casting_state"), NodePath("follow_state"), NodePath("patrol_state")]
+states = [NodePath("idle_state"), NodePath("movement_state"), NodePath("casting_state"), NodePath("follow_state"), NodePath("patrol_state"), NodePath("dead_state")]
 
 [node name="state_timer" type="Timer" parent="entity_holder/entity_manager/state_machine"]
 wait_time = 5.0
@@ -125,6 +126,9 @@ sprite = NodePath("../../../entity_sprite")
 combat_manager = NodePath("../../entity_combat_manager")
 state_machine = NodePath("..")
 entity_manager = NodePath("../..")
+
+[node name="dead_state" type="Node2D" parent="entity_holder/entity_manager/state_machine"]
+script = ExtResource("10_7a2m2")
 
 [node name="movement_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("character_body", "sprite")]
 script = ExtResource("9_yi2bf")
@@ -150,13 +154,14 @@ wait_time = 1.5
 [node name="cast_delay_timer" type="Timer" parent="entity_holder/entity_manager/state_machine/casting_state"]
 wait_time = 3.0
 
-[node name="follow_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("agent", "character_body", "sprite", "entity_manager", "to_flip")]
+[node name="follow_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("agent", "character_body", "sprite", "entity_manager", "to_flip", "raycast")]
 script = ExtResource("11_f6a4u")
 agent = NodePath("../../../agent")
 character_body = NodePath("../../../..")
 sprite = NodePath("../../../entity_sprite")
 entity_manager = NodePath("../..")
 to_flip = NodePath("../../..")
+raycast = NodePath("../../../../raycast")
 
 [node name="patrol_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("patrol_timer", "entity_manager") groups=["patrol_state"]]
 script = ExtResource("12_j0f8m")
@@ -167,8 +172,10 @@ entity_manager = NodePath("../..")
 wait_time = 2.0
 autostart = true
 
-[node name="stat_manager" type="Node" parent="entity_holder/entity_manager" node_paths=PackedStringArray("parent", "sprite", "entity_manager")]
-script = ExtResource("13_st1fx")
+[node name="stat_manager" type="Node" parent="entity_holder/entity_manager" node_paths=PackedStringArray("state_machine", "parent", "sprite", "entity_manager")]
+script = ExtResource("16_6hjtj")
+stat_object = ExtResource("5_rgxj4")
+state_machine = NodePath("../state_machine")
 parent = NodePath("../../..")
 sprite = NodePath("../../entity_sprite")
 entity_manager = NodePath("..")
@@ -212,6 +219,8 @@ metadata/_custom_type_script = "uid://ddt5mvy317tkh"
 [node name="collider" type="CollisionShape2D" parent="entity_holder/interactable"]
 shape = SubResource("RectangleShape2D_3psa3")
 debug_color = Color(1, 1, 1, 0.0980392)
+
+[node name="raycast" type="RayCast2D" parent="."]
 
 [connection signal="animation_finished" from="entity_holder/entity_sprite" to="entity_holder/entity_manager/state_machine/casting_state" method="_on_sprite_animation_finished"]
 [connection signal="animation_finished" from="entity_holder/entity_sprite" to="entity_holder/entity_manager/stat_manager" method="_on_sprite_animation_finished"]

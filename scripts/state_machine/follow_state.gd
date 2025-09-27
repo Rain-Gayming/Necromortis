@@ -7,6 +7,8 @@ extends State
 @export var sprite: AnimatedSprite2D
 @export var entity_manager: EntityManager
 @export var to_flip: Node2D
+@export var raycast: RayCast2D
+
 func run() -> void:
 	
 	target = entity_manager.target
@@ -20,17 +22,19 @@ func run() -> void:
 	var distance_to_target = global_position.distance_to(target.global_position) 
 	if target.is_in_group("player"):
 		if distance_to_target < entity_manager.entity_stats.attack_range:
+			raycast.target_position = target.global_position
+			
+
 			match entity_manager.entity_stats.attack_type:
 				EnumManager.AttackType.Melee:
 					get_parent().swap_state(MeleeState)
 				EnumManager.AttackType.Casting:
 					get_parent().swap_state(CastingState)
 			return
-		if distance_to_target > entity_manager.entity_stats.follow_distance:
+		elif distance_to_target > entity_manager.entity_stats.follow_distance:
 			get_parent().swap_state(PatrolState)
 			return
-
-	if distance_to_target < agent.target_desired_distance:
+	elif distance_to_target < agent.target_desired_distance:
 		# print(character_body.name + " has reached its target")
 		get_parent().swap_state(PatrolState)
 		return

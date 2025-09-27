@@ -15,5 +15,3 @@ func _on_sprite_animation_finished() -> void:
 	if entity_sprite.animation == "attack":
 		weapon_sprite.visible = false 
 		state_machine.swap_state(IdleState)	
-
-

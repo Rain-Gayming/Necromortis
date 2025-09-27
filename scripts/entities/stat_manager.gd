@@ -56,10 +56,6 @@ func die():
 	is_dying = true
 	sprite.play("dying")
 
-	if entity_manager is EnemyManager:
-		if entity_manager.spawned_from != null:
-			entity_manager.spawned_from.enemy = null
-
 func revive():
 	if not is_dead:
 		return
