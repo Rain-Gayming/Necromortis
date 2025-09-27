@@ -236,6 +236,8 @@
 - new grass path tileset
 - updated all tilesets to use the full set
 
+---
+
 --- 24.09.25 ---
 
 ## Gameplay:
@@ -257,6 +259,8 @@
 
 - player rotates when attacking
 - projectiles despawn after 15 seconds to prevent lagging
+
+---
 
 --- 26.09.25 ---
 
@@ -305,6 +309,7 @@
 ### Effects:
 
 - added dust particle effect for spawning enemies and when skeletons cast a spell
+- added a dust particle effect to the players walking
 
 ## Gameplay:
 
