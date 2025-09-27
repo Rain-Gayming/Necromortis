@@ -13,7 +13,7 @@ extends Resource
 @export var max_neg: bool
 @export_range(1, 500) var spawn_time: float 
 @export var activation: EnumManager.EffectActivation 
+@export var triggers_on_dead: bool
 
 func trigger(entity_manager: EntityManager): 
-	print("I have triggered on " + entity_manager.name)
-
+	pass

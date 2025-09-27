@@ -9,6 +9,8 @@ extends CombatManager
 @export var current_spell: Spell
 @export var spell_projectile_scene: PackedScene
 @export var projectile_scene: PackedScene
+@export var summon_limit: int
+@export var current_summons: int
 
 func _process(_delta: float) -> void:
 	player_weapon_holder.rotation = (get_global_mouse_position() - global_position).normalized().angle()	

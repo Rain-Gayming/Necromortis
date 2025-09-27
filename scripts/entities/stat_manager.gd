@@ -31,7 +31,11 @@ func damage_main_stat(main_stat: EnumManager.MainStat, damage: int):
 			change_health(damage)
 		EnumManager.MainStat.Mana:
 			change_mana(damage)
+
 func change_health(change: float) -> void:
+	if current_health <= 0:
+		return
+
 	current_health += change 
 
 	var floating_damage = damage_ui.instantiate()
@@ -62,11 +66,11 @@ func revive():
 	
 	is_dying = false
 	sprite.play("revive")
+	is_dead = false
 
 func _on_sprite_animation_finished() -> void:
 	if is_dying:
 		sprite.play("dead")
 	else:
 		sprite.play("idle")
-		is_dead = false
 		current_health = 1

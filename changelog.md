@@ -329,6 +329,7 @@
 - enemies can now cast spells
 - fixed several bugs that caused generalised scripts to be player only
 - entities can no longer cast while dead
+- changed how spell effects trigger to make it easier to add new ones
 
 ## Misc:
 

@@ -24,8 +24,6 @@ func _on_cast_timer_timeout() -> void:
 	if not can_cast:
 		return
 	
-	if state_machine.current_state != CastingState:
-		return
 
 	has_run = false
 
@@ -56,6 +54,7 @@ func _on_cast_timer_timeout() -> void:
 	
 	cast_delay_timer.start()
 	can_cast = false
+	cast_timer.stop()
 
 func _on_puff_animation_finished() -> void:
 	puff_effect.visible = false

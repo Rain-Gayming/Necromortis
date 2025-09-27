@@ -5,6 +5,8 @@ extends Projectile
 @export_group("Stats")
 @export var spell: Spell
 
+var should_destroy
+
 func _ready():
 	look_at(to_global(direction))
 	
@@ -38,57 +40,46 @@ func _process(_delta: float) -> void:
 
 
 func _on_area_area_entered(area:Area2D) -> void:
+	
+	var first_hit_enemy: EntityManager
+	
+	# adds the entity it hit
+	if player_spawned:
+		if area is HitBox and not area.is_in_group("player"):
+			first_hit_enemy = area.entity_manager
+	else:
+		if area is HitBox and area.is_in_group("player"):
+			first_hit_enemy = area.entity_manager
+
+	if first_hit_enemy:
+		trigger_effects(first_hit_enemy, true)
+
+	# for each entity in the world
+	for entity in get_tree().get_nodes_in_group("entity"):
+		trigger_effects(entity.entity_manager, false)
+		if should_destroy:
+			queue_free()
+	
+	if area is HitBox:
+		if area.entity_manager.stat_manager.is_dead:
+			return
+
+		despawn(area)	
+func trigger_effects(entity: EntityManager, ignore_range: bool):
 	for effect in spell.effects:
-			
-		var entities_in_range: Array[EntityManager]
-		entities_in_range.clear()
-		
-		if player_spawned:
-			if area is HitBox and not area.is_in_group("player"):
-				entities_in_range.append(area.entity_manager)
+		var distance = global_position.distance_to(entity.global_position)
+
+		# if its out of the range go to the next entity
+		if not ignore_range:
+			if distance < effect.effect_range:
+				effect.trigger(entity)
 		else:
-			if area is HitBox and area.is_in_group("player"):
-				entities_in_range.append(area.entity_manager)
+			effect.trigger(entity)
 
-		# for each entity in the world
-		for entity in get_tree().get_nodes_in_group("entity"):
-			var distance = global_position.distance_to(entity.global_position)
-		
-			# if its out of the range go to the next entity
-			if distance > effect.effect_range:
-				continue
+		if entity.stat_manager.is_dead:
+			if effect.triggers_on_dead:
+				should_destroy = true	
 			
-			# if its already counted skip it
-			if entities_in_range.has(entity):
-				continue
-
-
-			# add it to the array
-			entities_in_range.append(entity.entity_manager)
-
-		# loop through the entities in the range
-		for entity in entities_in_range:
-			# if the entity isnt dead do non dead effects
-			if not entity.stat_manager.is_dead:
-				
-				# this needs some way of changing the effect for each one
-				# possibly a function in the effect
-				var min_magnitude = -effect.min_magnitude if effect.min_neg else effect.min_magnitude
-				var max_magnitude = -effect.max_magnitude if effect.max_neg else effect.max_magnitude
-
-				var change = round(randf_range(min_magnitude, max_magnitude))
-				entity.stat_manager.change_health(change)
-				
-				despawn(area)	
-			else:
-				if effect is ReviveEffect:
-					# revives the entity and turns them to the player if needed
-					entity.stat_manager.revive()
-				
-					entity.combat_manager.is_hostile = !effect.turns_target
-					
-					despawn(area)	
-		entities_in_range.clear()
 
 func _on_despawn_timer_timeout() -> void:
 	queue_free()

@@ -7,7 +7,9 @@ extends Effect
 func trigger(entity_manager: EntityManager): 
 	super(entity_manager)
 
-	var strength = randi_range(min_magnitude, max_magnitude)
+	var final_min_magnitude= -min_magnitude if min_neg else min_magnitude
+	var final_max_magnitude = -max_magnitude if max_neg else max_magnitude
+	var change = round(randf_range(final_min_magnitude, final_max_magnitude))
 	
 	if effects_main_stat:
-		entity_manager.damage_main_stat(main_stat, strength)
+		entity_manager.stat_manager.damage_main_stat(main_stat, change)
