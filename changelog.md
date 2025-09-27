@@ -311,6 +311,10 @@
 - added dust particle effect for spawning enemies and when skeletons cast a spell
 - added a dust particle effect to the players walking
 
+### Tiles:
+
+- set up autotiling on the dungeon tile set
+
 ## Gameplay:
 
 ### Entities:
