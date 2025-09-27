@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcodexdk0xoka"]
+
+[ext_resource type="SpriteFrames" uid="uid://bywjnoa2oiila" path="res://assets/sprites/effects/animation_effect_puff.tres" id="1_fmc3n"]
+
+[node name="puff" type="AnimatedSprite2D"]
+visible = false
+sprite_frames = ExtResource("1_fmc3n")
+animation = &"puff"

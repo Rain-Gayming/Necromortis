@@ -296,6 +296,28 @@
 
 --- 27.09.25 ---
 
+## Graphics:
+
+### Entities:
+
+- added new skeleton mage enemy
+
+### Effects:
+
+- added dust particle effect for spawning enemies and when skeletons cast a spell
+
+## Gameplay:
+
+### Entities:
+
+- added new skeleton mage enemy
+
+### Combat:
+
+- added melee states and casting states to enemies
+- enemies can now cast spells
+- fixed several bugs that caused generalised scripts to be player only
+
 ## Misc:
 
 - renamed all scenes to follow an order

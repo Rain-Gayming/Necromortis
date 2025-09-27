@@ -1,11 +1,17 @@
-[gd_scene load_steps=3 format=3 uid="uid://v0w2yarcug6o"]
+[gd_scene load_steps=4 format=3 uid="uid://v0w2yarcug6o"]
 
 [ext_resource type="Script" uid="uid://driwvxvuqrcew" path="res://scripts/world/spawner.gd" id="1_nekus"]
 [ext_resource type="Texture2D" uid="uid://hx2bd0fetq7t" path="res://assets/sprites/enemies/skeleton_spearman/sprite_enemy_skeleton_old.png" id="1_sm5lk"]
+[ext_resource type="PackedScene" uid="uid://bcodexdk0xoka" path="res://scenes/effects/scene_effect_puff.tscn" id="3_wb370"]
 
-[node name="spawner" type="Node2D" node_paths=PackedStringArray("debug_sprite")]
+[node name="spawner" type="Node2D" node_paths=PackedStringArray("debug_sprite", "puff_effect")]
 script = ExtResource("1_nekus")
 debug_sprite = NodePath("debug_sprite")
+puff_effect = NodePath("puff")
 
 [node name="debug_sprite" type="Sprite2D" parent="."]
 texture = ExtResource("1_sm5lk")
+
+[node name="puff" parent="." instance=ExtResource("3_wb370")]
+
+[connection signal="animation_finished" from="puff" to="." method="_on_puff_animation_finished"]

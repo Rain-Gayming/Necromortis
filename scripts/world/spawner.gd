@@ -7,6 +7,9 @@ extends Node2D
 @export var enemy: Node2D
 @export var has_spawned := false
 @export var has_counted_enemy_death := false
+
+@export var puff_effect: AnimatedSprite2D
+
 func _ready() -> void:
 	debug_sprite.visible = false
 
@@ -23,6 +26,10 @@ func _process(delta):
 func spawn_enemy():
 	var new_enemy = enemy_to_spawn.instantiate()
 		
+	# play puff effect
+	puff_effect.visible = true
+	puff_effect.play("puff")
+	
 	new_enemy.global_position = global_position
 	new_enemy.entity_manager.spawned_from = self	
 	room.enemies_left += 1
@@ -30,3 +37,6 @@ func spawn_enemy():
 	get_tree().current_scene.add_child(new_enemy)
 	
 	has_spawned = true
+
+func _on_puff_animation_finished() -> void:
+	puff_effect.visible = false
