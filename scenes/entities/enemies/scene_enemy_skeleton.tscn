@@ -1,0 +1,215 @@
+[gd_scene load_steps=27 format=3 uid="uid://ib206apdc4v"]
+
+[ext_resource type="Script" uid="uid://dt1ogtaf3kamq" path="res://scripts/entities/moving_enemy.gd" id="1_tqeih"]
+[ext_resource type="SpriteFrames" uid="uid://dk75ffvl7rs0a" path="res://assets/sprites/enemies/skeleton/animation_enemy_skeleton.tres" id="2_hutj7"]
+[ext_resource type="Script" uid="uid://c6f738crldsni" path="res://scripts/entities/enemy_manager.gd" id="6_3psa3"]
+[ext_resource type="SpriteFrames" uid="uid://dnb3hgkw8t563" path="res://assets/sprites/items/weapons/spear/animation_item_spear.tres" id="7_qvdpy"]
+[ext_resource type="Script" uid="uid://ya7o8ebyabl8" path="res://scripts/combat/entity_combat_manager.gd" id="8_gem8c"]
+[ext_resource type="Resource" uid="uid://c5dc6npv8et2e" path="res://resources/entities/es_skeleton_spearman.tres" id="8_vllp8"]
+[ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="9_m4vik"]
+[ext_resource type="Script" uid="uid://w67luw61tun1" path="res://scripts/interacting/item_interactable.gd" id="10_dbedi"]
+[ext_resource type="Script" uid="uid://cjvotm7xbb2yd" path="res://scripts/state_machine/state_machine.gd" id="10_hutj7"]
+[ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="11_hkoc3"]
+[ext_resource type="Script" uid="uid://bq0bc0723qa04" path="res://scripts/state_machine/idle_state.gd" id="11_vllp8"]
+[ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/container_item.gd" id="12_3psa3"]
+[ext_resource type="Script" uid="uid://b2q8rh6y5uv1y" path="res://scripts/state_machine/movement_state.gd" id="12_ci4v4"]
+[ext_resource type="Script" uid="uid://ls6nlmksngj2" path="res://scripts/containers/items/item_resource.gd" id="12_w7jaw"]
+[ext_resource type="Script" uid="uid://dvs2po65weimk" path="res://scripts/state_machine/attack_state.gd" id="13_cmk77"]
+[ext_resource type="Script" uid="uid://clqukvvivqrey" path="res://scripts/state_machine/follow_state.gd" id="14_ci4v4"]
+[ext_resource type="Script" uid="uid://borpxjekknk6a" path="res://scripts/entities/stat_manager.gd" id="14_hutj7"]
+[ext_resource type="Script" uid="uid://djlnt8gi2qnrw" path="res://scripts/state_machine/patrol_state.gd" id="14_qvdpy"]
+[ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/ui/scene_ui_floating_damage.tscn" id="17_cmk77"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c2ioa"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cmk77"]
+size = Vector2(22.5, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bh36p"]
+size = Vector2(20, 28)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nfbxv"]
+load_path = "res://.godot/imported/i_sprite_bone.png-167f3e9713f06452d5b28b025778519f.ctex"
+
+[sub_resource type="Resource" id="Resource_huslv"]
+script = ExtResource("12_w7jaw")
+item_name = "Bone"
+can_stack = true
+item_icon = SubResource("CompressedTexture2D_nfbxv")
+metadata/_custom_type_script = "uid://ls6nlmksngj2"
+
+[sub_resource type="Resource" id="Resource_wtmrc"]
+script = ExtResource("12_3psa3")
+item = SubResource("Resource_huslv")
+amount = 1
+metadata/_custom_type_script = "uid://bdq3fylws5303"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3psa3"]
+size = Vector2(12, 21)
+
+[node name="enemy_skeleton" type="CharacterBody2D" node_paths=PackedStringArray("entity_manager") groups=["entity"]]
+collision_layer = 3
+collision_mask = 3
+up_direction = Vector2(0, 1)
+script = ExtResource("1_tqeih")
+entity_manager = NodePath("entity_holder/entity_manager")
+
+[node name="collider" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_c2ioa")
+debug_color = Color(1, 0.41733, 0.421734, 0.42)
+
+[node name="entity_holder" type="Node2D" parent="."]
+
+[node name="entity_sprite" type="AnimatedSprite2D" parent="entity_holder"]
+y_sort_enabled = true
+scale = Vector2(0.9, 0.9)
+sprite_frames = ExtResource("2_hutj7")
+animation = &"attack_thrust"
+autoplay = "idle"
+flip_h = true
+
+[node name="weapon_sprite" type="AnimatedSprite2D" parent="entity_holder"]
+position = Vector2(-9, 0)
+scale = Vector2(0.9, 0.9)
+sprite_frames = ExtResource("7_qvdpy")
+animation = &"attack_thrust"
+flip_h = true
+
+[node name="entity_manager" type="Node2D" parent="entity_holder" node_paths=PackedStringArray("interactable_loot", "collider", "agent", "sprite", "combat_manager", "entity", "stat_manager")]
+script = ExtResource("6_3psa3")
+attack_range = 2.0
+interactable_loot = NodePath("../interactable")
+collider = NodePath("../../collider")
+agent = NodePath("../agent")
+sprite = NodePath("../entity_sprite")
+combat_manager = NodePath("entity_combat_manager")
+entity = NodePath("../..")
+stat_manager = NodePath("stat_manager")
+entity_stats = ExtResource("8_vllp8")
+
+[node name="entity_combat_manager" type="Node2D" parent="entity_holder/entity_manager" node_paths=PackedStringArray("entity", "entity_manager")]
+script = ExtResource("8_gem8c")
+is_hostile = true
+entity = NodePath("../../..")
+entity_manager = NodePath("..")
+metadata/_custom_type_script = "uid://ya7o8ebyabl8"
+
+[node name="search_timer" type="Timer" parent="entity_holder/entity_manager/entity_combat_manager"]
+wait_time = 0.5
+autostart = true
+
+[node name="state_machine" type="Node2D" parent="entity_holder/entity_manager" node_paths=PackedStringArray("sprite", "entity_manager", "current_state", "states")]
+script = ExtResource("10_hutj7")
+sprite = NodePath("../../entity_sprite")
+entity_manager = NodePath("..")
+current_state = NodePath("follow_state")
+states = [NodePath("idle_state"), NodePath("movement_state"), NodePath("attack_state"), NodePath("follow_state"), NodePath("patrol_state")]
+
+[node name="state_timer" type="Timer" parent="entity_holder/entity_manager/state_machine"]
+wait_time = 5.0
+autostart = true
+
+[node name="idle_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("sprite", "combat_manager", "state_machine", "entity_manager")]
+script = ExtResource("11_vllp8")
+sprite = NodePath("../../../entity_sprite")
+combat_manager = NodePath("../../entity_combat_manager")
+state_machine = NodePath("..")
+entity_manager = NodePath("../..")
+
+[node name="movement_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("character_body", "sprite")]
+script = ExtResource("12_ci4v4")
+character_body = NodePath("../../../..")
+sprite = NodePath("../../../entity_sprite")
+
+[node name="attack_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("entity_sprite", "weapon_sprite", "state_machine", "hit_box")]
+script = ExtResource("13_cmk77")
+entity_sprite = NodePath("../../../entity_sprite")
+weapon_sprite = NodePath("../../../weapon_sprite")
+state_machine = NodePath("..")
+hit_box = NodePath("../../../attack_box")
+
+[node name="follow_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("agent", "character_body", "sprite", "entity_manager", "to_flip")]
+script = ExtResource("14_ci4v4")
+agent = NodePath("../../../agent")
+character_body = NodePath("../../../..")
+sprite = NodePath("../../../entity_sprite")
+entity_manager = NodePath("../..")
+to_flip = NodePath("../../..")
+
+[node name="patrol_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("patrol_timer", "entity_manager") groups=["patrol_state"]]
+script = ExtResource("14_qvdpy")
+patrol_timer = NodePath("patrol_timer")
+entity_manager = NodePath("../..")
+
+[node name="patrol_timer" type="Timer" parent="entity_holder/entity_manager/state_machine/patrol_state"]
+wait_time = 2.0
+autostart = true
+
+[node name="stat_manager" type="Node" parent="entity_holder/entity_manager" node_paths=PackedStringArray("parent", "sprite", "entity_manager")]
+script = ExtResource("14_hutj7")
+parent = NodePath("../../..")
+sprite = NodePath("../../entity_sprite")
+entity_manager = NodePath("..")
+max_health = 50.0
+damage_ui = ExtResource("17_cmk77")
+metadata/_custom_type_script = "uid://borpxjekknk6a"
+
+[node name="timers" type="Node" parent="entity_holder"]
+
+[node name="agent_timer" type="Timer" parent="entity_holder/timers"]
+wait_time = 0.25
+autostart = true
+
+[node name="agent" type="NavigationAgent2D" parent="entity_holder"]
+path_desired_distance = 3.0
+target_desired_distance = 3.0
+avoidance_enabled = true
+radius = 15.0
+avoidance_layers = 2
+avoidance_mask = 2
+debug_use_custom = true
+debug_path_custom_color = Color(1, 0, 0, 1)
+
+[node name="attack_box" type="Area2D" parent="entity_holder" node_paths=PackedStringArray("entity_manager")]
+process_mode = 4
+position = Vector2(-11, -2)
+script = ExtResource("9_m4vik")
+entity_manager = NodePath("../entity_manager")
+
+[node name="collider" type="CollisionShape2D" parent="entity_holder/attack_box"]
+position = Vector2(-1.75, 0)
+shape = SubResource("RectangleShape2D_cmk77")
+
+[node name="hitbox" type="Area2D" parent="entity_holder" node_paths=PackedStringArray("entity_manager")]
+position = Vector2(1.3999996, -3.6000004)
+script = ExtResource("9_m4vik")
+entity_manager = NodePath("../entity_manager")
+
+[node name="collider" type="CollisionShape2D" parent="entity_holder/hitbox"]
+position = Vector2(-1, 4)
+shape = SubResource("RectangleShape2D_bh36p")
+
+[node name="interactable" type="Area2D" parent="entity_holder" node_paths=PackedStringArray("parent")]
+position = Vector2(0.39999962, 0.39999962)
+priority = 1
+script = ExtResource("10_dbedi")
+parent = NodePath("../..")
+item = SubResource("Resource_wtmrc")
+metadata/_custom_type_script = "uid://ddt5mvy317tkh"
+
+[node name="collider" type="CollisionShape2D" parent="entity_holder/interactable"]
+shape = SubResource("RectangleShape2D_3psa3")
+debug_color = Color(1, 1, 1, 0.0980392)
+
+[connection signal="animation_finished" from="entity_holder/entity_sprite" to="entity_holder/entity_manager/state_machine/attack_state" method="_on_sprite_animation_finished"]
+[connection signal="animation_finished" from="entity_holder/entity_sprite" to="entity_holder/entity_manager/stat_manager" method="_on_sprite_animation_finished"]
+[connection signal="frame_changed" from="entity_holder/entity_sprite" to="entity_holder/entity_manager/state_machine/attack_state" method="_on_sprite_frame_changed"]
+[connection signal="timeout" from="entity_holder/entity_manager/entity_combat_manager/search_timer" to="entity_holder/entity_manager/entity_combat_manager" method="_on_search_timer_timeout"]
+[connection signal="timeout" from="entity_holder/entity_manager/state_machine/state_timer" to="entity_holder/entity_manager/state_machine" method="_on_state_timer_timeout"]
+[connection signal="timeout" from="entity_holder/entity_manager/state_machine/patrol_state/patrol_timer" to="entity_holder/entity_manager/state_machine/patrol_state" method="_on_patrol_timer_timeout"]
+[connection signal="timeout" from="entity_holder/timers/agent_timer" to="entity_holder/entity_manager" method="_on_agent_timer_timeout"]
+[connection signal="area_entered" from="entity_holder/attack_box" to="entity_holder/entity_manager/state_machine/attack_state" method="_on_hitbox_area_entered"]
+[connection signal="mouse_entered" from="entity_holder/interactable" to="entity_holder/interactable" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="entity_holder/interactable" to="entity_holder/interactable" method="_on_mouse_exited"]

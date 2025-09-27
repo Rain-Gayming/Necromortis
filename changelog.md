@@ -287,7 +287,15 @@
 - spells that do not have an effect on the dead no longer break when hitting a dead entity
 - fixed revival spells
 
-## Misc
+## Misc:
 
 - renamed all sprites to follow an order
 - renamed all animations to follow an order
+
+---
+
+--- 27.09.25 ---
+
+## Misc:
+
+- renamed all scenes to follow an order

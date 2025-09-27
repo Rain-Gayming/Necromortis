@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cj7aixqskp8wh" path="res://scripts/world/tilemap.gd" id="1_mctla"]
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/sprites/tiles/tile_sets.tres" id="1_w6xkm"]
-[ext_resource type="PackedScene" uid="uid://bd1i47x110gjt" path="res://scenes/entities/player.tscn" id="3_qqfqi"]
-[ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/entities/enemies/enemy_skeleton.tscn" id="25_aovkq"]
+[ext_resource type="PackedScene" uid="uid://bd1i47x110gjt" path="res://scenes/entities/scene_entity_player.tscn" id="3_qqfqi"]
+[ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/entities/enemies/scene_enemy_skeleton.tscn" id="25_aovkq"]
 [ext_resource type="Script" uid="uid://fy58ft6aciwy" path="res://scripts/entities/patroling/patrol_point.gd" id="32_h8qok"]
 [ext_resource type="Script" uid="uid://bf2ek633d8gnx" path="res://scripts/entities/patroling/patrol_area.gd" id="32_muumb"]
 

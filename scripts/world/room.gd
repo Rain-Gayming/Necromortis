@@ -22,9 +22,9 @@ func _ready() -> void:
 				spawner.room = self
 
 		if child.name == "shrouds":
+			child.visible = true
 			for shroud in child.get_children():
 				shrouds.append(shroud)
-
 func _process(delta):
 	if not has_started:
 		return
