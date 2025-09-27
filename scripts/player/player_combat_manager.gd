@@ -34,7 +34,7 @@ func attack() -> void:
 		current_spell.calculate_mana_cost()
 		# gets the projectiles direction based off the spawn point and the mouses position
 		spawned_projectile.direction = attack_direction 
-
+		spawned_projectile.player_spawned = true
 		# sets the projectiles position to the spawn point
 		spawned_projectile.global_position = attack_point.global_position
 

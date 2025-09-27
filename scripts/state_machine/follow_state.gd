@@ -20,7 +20,11 @@ func run() -> void:
 	var distance_to_target = global_position.distance_to(target.global_position) 
 	if target.is_in_group("player"):
 		if distance_to_target < entity_manager.entity_stats.attack_range:
-			get_parent().swap_state(AttackState)
+			match entity_manager.entity_stats.attack_type:
+				EnumManager.AttackType.Melee:
+					get_parent().swap_state(MeleeState)
+				EnumManager.AttackType.Casting:
+					get_parent().swap_state(CastingState)
 			return
 		if distance_to_target > entity_manager.entity_stats.follow_distance:
 			get_parent().swap_state(PatrolState)

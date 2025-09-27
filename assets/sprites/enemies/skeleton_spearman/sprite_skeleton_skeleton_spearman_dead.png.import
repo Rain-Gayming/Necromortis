@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dopqc5w1hw23u"
-path="res://.godot/imported/sprite_skeleton_skeleton_dead.png-c056019a8b8d43b481794c509d463963.ctex"
+path="res://.godot/imported/sprite_skeleton_skeleton_spearman_dead.png-09b3efa4b798edc0f4a91a11571d5ef7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enemies/skeleton/sprite_skeleton_skeleton_dead.png"
-dest_files=["res://.godot/imported/sprite_skeleton_skeleton_dead.png-c056019a8b8d43b481794c509d463963.ctex"]
+source_file="res://assets/sprites/enemies/skeleton_spearman/sprite_skeleton_skeleton_spearman_dead.png"
+dest_files=["res://.godot/imported/sprite_skeleton_skeleton_spearman_dead.png-09b3efa4b798edc0f4a91a11571d5ef7.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mergw3oqst2b"
-path="res://.godot/imported/sprite_enemy_skeleton_thrusting_attack.png-9250f4092aaf1794b5bfe496fa8f966c.ctex"
+uid="uid://cpatqv0nvjuj6"
+path="res://.godot/imported/sprite_enemy_skeleton_mage_staff_dying.png-b1a3fc8af937972213daccab9ae67367.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enemies/skeleton/sprite_enemy_skeleton_thrusting_attack.png"
-dest_files=["res://.godot/imported/sprite_enemy_skeleton_thrusting_attack.png-9250f4092aaf1794b5bfe496fa8f966c.ctex"]
+source_file="res://assets/sprites/enemies/skeleton_mage/sprite_enemy_skeleton_mage_staff_dying.png"
+dest_files=["res://.godot/imported/sprite_enemy_skeleton_mage_staff_dying.png-b1a3fc8af937972213daccab9ae67367.ctex"]
 
 [params]
 

@@ -11,7 +11,7 @@ extends Resource
 @export_range(1, 300) var max_magnitude: float 
 @export var min_neg: bool
 @export var max_neg: bool
-@export_range(1, 500) var duration: float 
+@export_range(1, 500) var spawn_time: float 
 @export var activation: EnumManager.EffectActivation 
 
 func trigger(entity_manager: EntityManager): 

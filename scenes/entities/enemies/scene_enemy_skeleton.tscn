@@ -1,20 +1,20 @@
 [gd_scene load_steps=27 format=3 uid="uid://ib206apdc4v"]
 
 [ext_resource type="Script" uid="uid://dt1ogtaf3kamq" path="res://scripts/entities/moving_enemy.gd" id="1_tqeih"]
-[ext_resource type="SpriteFrames" uid="uid://dk75ffvl7rs0a" path="res://assets/sprites/enemies/skeleton/animation_enemy_skeleton.tres" id="2_hutj7"]
+[ext_resource type="SpriteFrames" uid="uid://t7i72ywheyho" path="res://assets/sprites/enemies/skeleton_spearman/animation_enemy_skeleton_spearman.tres" id="2_hutj7"]
 [ext_resource type="Script" uid="uid://c6f738crldsni" path="res://scripts/entities/enemy_manager.gd" id="6_3psa3"]
 [ext_resource type="SpriteFrames" uid="uid://dnb3hgkw8t563" path="res://assets/sprites/items/weapons/spear/animation_item_spear.tres" id="7_qvdpy"]
 [ext_resource type="Script" uid="uid://ya7o8ebyabl8" path="res://scripts/combat/entity_combat_manager.gd" id="8_gem8c"]
-[ext_resource type="Resource" uid="uid://c5dc6npv8et2e" path="res://resources/entities/es_skeleton_spearman.tres" id="8_vllp8"]
+[ext_resource type="Resource" uid="uid://c5dc6npv8et2e" path="res://resources/entities/entity_stats_skeleton_spearman.tres" id="8_vllp8"]
 [ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="9_m4vik"]
 [ext_resource type="Script" uid="uid://w67luw61tun1" path="res://scripts/interacting/item_interactable.gd" id="10_dbedi"]
 [ext_resource type="Script" uid="uid://cjvotm7xbb2yd" path="res://scripts/state_machine/state_machine.gd" id="10_hutj7"]
+[ext_resource type="Script" uid="uid://bs0mxs41hdg4v" path="res://scripts/state_machine/melee_state.gd" id="10_pdlrs"]
 [ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="11_hkoc3"]
 [ext_resource type="Script" uid="uid://bq0bc0723qa04" path="res://scripts/state_machine/idle_state.gd" id="11_vllp8"]
 [ext_resource type="Script" uid="uid://bdq3fylws5303" path="res://scripts/containers/container_item.gd" id="12_3psa3"]
 [ext_resource type="Script" uid="uid://b2q8rh6y5uv1y" path="res://scripts/state_machine/movement_state.gd" id="12_ci4v4"]
 [ext_resource type="Script" uid="uid://ls6nlmksngj2" path="res://scripts/containers/items/item_resource.gd" id="12_w7jaw"]
-[ext_resource type="Script" uid="uid://dvs2po65weimk" path="res://scripts/state_machine/attack_state.gd" id="13_cmk77"]
 [ext_resource type="Script" uid="uid://clqukvvivqrey" path="res://scripts/state_machine/follow_state.gd" id="14_ci4v4"]
 [ext_resource type="Script" uid="uid://borpxjekknk6a" path="res://scripts/entities/stat_manager.gd" id="14_hutj7"]
 [ext_resource type="Script" uid="uid://djlnt8gi2qnrw" path="res://scripts/state_machine/patrol_state.gd" id="14_qvdpy"]
@@ -66,7 +66,7 @@ debug_color = Color(1, 0.41733, 0.421734, 0.42)
 y_sort_enabled = true
 scale = Vector2(0.9, 0.9)
 sprite_frames = ExtResource("2_hutj7")
-animation = &"attack_thrust"
+animation = &"attack"
 autoplay = "idle"
 flip_h = true
 
@@ -74,7 +74,9 @@ flip_h = true
 position = Vector2(-9, 0)
 scale = Vector2(0.9, 0.9)
 sprite_frames = ExtResource("7_qvdpy")
-animation = &"attack_thrust"
+animation = &"attack"
+frame = 17
+frame_progress = 1.0
 flip_h = true
 
 [node name="entity_manager" type="Node2D" parent="entity_holder" node_paths=PackedStringArray("interactable_loot", "collider", "agent", "sprite", "combat_manager", "entity", "stat_manager")]
@@ -123,12 +125,12 @@ script = ExtResource("12_ci4v4")
 character_body = NodePath("../../../..")
 sprite = NodePath("../../../entity_sprite")
 
-[node name="attack_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("entity_sprite", "weapon_sprite", "state_machine", "hit_box")]
-script = ExtResource("13_cmk77")
+[node name="attack_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("hit_box", "entity_sprite", "weapon_sprite", "state_machine")]
+script = ExtResource("10_pdlrs")
+hit_box = NodePath("../../../attack_box")
 entity_sprite = NodePath("../../../entity_sprite")
 weapon_sprite = NodePath("../../../weapon_sprite")
 state_machine = NodePath("..")
-hit_box = NodePath("../../../attack_box")
 
 [node name="follow_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("agent", "character_body", "sprite", "entity_manager", "to_flip")]
 script = ExtResource("14_ci4v4")

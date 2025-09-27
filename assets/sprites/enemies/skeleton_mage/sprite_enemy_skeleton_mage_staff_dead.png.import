@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hx2bd0fetq7t"
-path="res://.godot/imported/sprite_enemy_skeleton_old.png-2352d9bc4eae84f783075a94730eb4e8.ctex"
+uid="uid://b5vjnu2of8fhm"
+path="res://.godot/imported/sprite_enemy_skeleton_mage_staff_dead.png-14e619daf40a612ec8df67c83258b754.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enemies/skeleton/sprite_enemy_skeleton_old.png"
-dest_files=["res://.godot/imported/sprite_enemy_skeleton_old.png-2352d9bc4eae84f783075a94730eb4e8.ctex"]
+source_file="res://assets/sprites/enemies/skeleton_mage/sprite_enemy_skeleton_mage_staff_dead.png"
+dest_files=["res://.godot/imported/sprite_enemy_skeleton_mage_staff_dead.png-14e619daf40a612ec8df67c83258b754.ctex"]
 
 [params]
 

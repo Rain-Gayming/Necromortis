@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw2p5frc23n7d"
-path="res://.godot/imported/sprite_enemy_skeleton_idle.png-388679e44c89a4acd4d74ef058d5a6e0.ctex"
+uid="uid://mergw3oqst2b"
+path="res://.godot/imported/sprite_enemy_skeleton_spearman_thrusting_attack.png-12bd3dec8f2db2594c3d071a1eab4650.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enemies/skeleton/sprite_enemy_skeleton_idle.png"
-dest_files=["res://.godot/imported/sprite_enemy_skeleton_idle.png-388679e44c89a4acd4d74ef058d5a6e0.ctex"]
+source_file="res://assets/sprites/enemies/skeleton_spearman/sprite_enemy_skeleton_spearman_thrusting_attack.png"
+dest_files=["res://.godot/imported/sprite_enemy_skeleton_spearman_thrusting_attack.png-12bd3dec8f2db2594c3d071a1eab4650.ctex"]
 
 [params]
 

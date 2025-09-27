@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="EntityStats" load_steps=2 format=3 uid="uid://c5dc6npv8et2e"]
 
-[ext_resource type="Script" uid="uid://mjf1l1ygngdt" path="res://scripts/entities/entity_stats.gd" id="1_eqt3q"]
+[ext_resource type="Script" uid="uid://mjf1l1ygngdt" path="res://scripts/entities/entity_stats.gd" id="1_g4mmv"]
 
 [resource]
-script = ExtResource("1_eqt3q")
-attack_range = 25.0
+script = ExtResource("1_g4mmv")
 walk_speed = 35.0
 sight_range = 50.0
 follow_distance = 300.0
+attack_range = 25.0
+attack_type = 1
 metadata/_custom_type_script = "uid://mjf1l1ygngdt"

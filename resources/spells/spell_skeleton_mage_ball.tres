@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Spell" load_steps=5 format=3 uid="uid://x46envilb8mh"]
+
+[ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="1_dksic"]
+[ext_resource type="Script" uid="uid://dwosnjommup00" path="res://scripts/magic/spell.gd" id="2_36c55"]
+[ext_resource type="Resource" uid="uid://dqmqtepn12sqc" path="res://resources/effects/sce_skeleton_mage_ball.tres" id="2_albbu"]
+[ext_resource type="Texture2D" uid="uid://h56lb5xirkm" path="res://assets/sprites/projectiles/sprite_projectiles_necromancy.png" id="4_xwp6a"]
+
+[resource]
+script = ExtResource("2_36c55")
+spell_icon = ExtResource("4_xwp6a")
+is_homing = true
+speed = 30.0
+effects = Array[ExtResource("1_dksic")]([ExtResource("2_albbu")])
+metadata/_custom_type_script = "uid://dwosnjommup00"

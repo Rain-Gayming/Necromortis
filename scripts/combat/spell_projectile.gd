@@ -11,9 +11,10 @@ func _ready():
 	sprite.texture = spell.spell_icon
 
 	if spell.is_homing:
-		target = get_closest_target()
-		if target != null:
-			had_target = true
+		if player_spawned:
+			target = get_closest_target()
+			if target != null:
+				had_target = true
 
 
 
@@ -41,9 +42,13 @@ func _on_area_area_entered(area:Area2D) -> void:
 			
 		var entities_in_range: Array[EntityManager]
 		entities_in_range.clear()
-	
-		if area is HitBox and not area.is_in_group("player"):
-			entities_in_range.append(area.entity_manager)
+		
+		if player_spawned:
+			if area is HitBox and not area.is_in_group("player"):
+				entities_in_range.append(area.entity_manager)
+		else:
+			if area is HitBox and area.is_in_group("player"):
+				entities_in_range.append(area.entity_manager)
 
 		# for each entity in the world
 		for entity in get_tree().get_nodes_in_group("entity"):
@@ -73,9 +78,8 @@ func _on_area_area_entered(area:Area2D) -> void:
 
 				var change = round(randf_range(min_magnitude, max_magnitude))
 				entity.stat_manager.change_health(change)
-				if not area.is_in_group("player") and not area.is_in_group("projectile"):	
-					queue_free()
-							
+				
+				despawn(area)	
 			else:
 				if effect is ReviveEffect:
 					# revives the entity and turns them to the player if needed
@@ -83,10 +87,16 @@ func _on_area_area_entered(area:Area2D) -> void:
 				
 					entity.combat_manager.is_hostile = !effect.turns_target
 					
-					if not area.is_in_group("player") and not area.is_in_group("projectile"):	
-						queue_free()
-						
+					despawn(area)	
 		entities_in_range.clear()
 
 func _on_despawn_timer_timeout() -> void:
 	queue_free()
+
+func despawn(area: Area2D):
+	if player_spawned:	
+		if not area.is_in_group("player") and not area.is_in_group("projectile"):	
+			queue_free()
+	else:
+		if area.is_in_group("player") and not area.is_in_group("projectile"):	
+			queue_free()

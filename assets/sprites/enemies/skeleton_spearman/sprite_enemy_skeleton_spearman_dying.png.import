@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjukr05nq62om"
-path="res://.godot/imported/sprite_enemy_skeleton_walking.png-e97d80891eb1c320c947a32cb55557fc.ctex"
+uid="uid://bj6t21irlb7s4"
+path="res://.godot/imported/sprite_enemy_skeleton_spearman_dying.png-444d876910e72e1cf769c94c1a28dd8e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enemies/skeleton/sprite_enemy_skeleton_walking.png"
-dest_files=["res://.godot/imported/sprite_enemy_skeleton_walking.png-e97d80891eb1c320c947a32cb55557fc.ctex"]
+source_file="res://assets/sprites/enemies/skeleton_spearman/sprite_enemy_skeleton_spearman_dying.png"
+dest_files=["res://.godot/imported/sprite_enemy_skeleton_spearman_dying.png-444d876910e72e1cf769c94c1a28dd8e.ctex"]
 
 [params]
 

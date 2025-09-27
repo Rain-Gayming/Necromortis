@@ -11,3 +11,9 @@ enum MainStat{
 	Mana,
 	Stamina
 }
+
+enum AttackType{
+	Ranged,
+	Melee,
+	Casting
+}

@@ -2,6 +2,7 @@ class_name Projectile
 extends CharacterBody2D 
 
 @export var sprite: Sprite2D
+@export var player_spawned: bool
 @export_group("Stats")
 @export var stats: ProjectileResource
 
@@ -15,9 +16,11 @@ extends CharacterBody2D
 func _ready():
 	look_at(to_global(direction))
 	if stats.is_homing:
-		target = get_closest_target()
-		if target != null:
-			had_target = true
+		if player_spawned:
+			if target == null:
+				target = get_closest_target()
+			if target != null:
+				had_target = true
 
 func _process(_delta: float) -> void:
 	velocity = direction * stats.speed 
