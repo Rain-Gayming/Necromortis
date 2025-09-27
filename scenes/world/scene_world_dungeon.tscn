@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://ckvtms6jab1ln" path="res://scripts/world/room.gd" id="3_d0xf1"]
 [ext_resource type="PackedScene" uid="uid://dd65jogsxuuy3" path="res://scenes/world/scene_world_dungeon_door.tscn" id="4_uej8v"]
 [ext_resource type="PackedScene" uid="uid://v0w2yarcug6o" path="res://scenes/world/scene_world_spawner.tscn" id="5_0waap"]
-[ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/entities/enemies/scene_enemy_skeleton.tscn" id="6_hv0t6"]
+[ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/entities/enemies/scene_enemy_skeleton_spearman.tscn" id="6_hv0t6"]
 [ext_resource type="PackedScene" uid="uid://b2veb53cldpvc" path="res://scenes/entities/enemies/scene_enemy_skeleton_mage.tscn" id="6_lyvul"]
 [ext_resource type="Texture2D" uid="uid://70d2inym5mmt" path="res://assets/sprites/tiles/sprite_tileset_dungeon.png" id="7_sqt1n"]
 
@@ -51,19 +51,19 @@ enemy_to_spawn = ExtResource("6_lyvul")
 
 [node name="spawner3" parent="room/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-72, -28)
-enemy_to_spawn = ExtResource("6_lyvul")
+enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner4" parent="room/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(74, -28)
-enemy_to_spawn = ExtResource("6_lyvul")
+enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner5" parent="room/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(74, 49)
-enemy_to_spawn = ExtResource("6_lyvul")
+enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner6" parent="room/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-72, 49)
-enemy_to_spawn = ExtResource("6_lyvul")
+enemy_to_spawn = ExtResource("6_hv0t6")
 
 [node name="spawner7" parent="room/spawners" instance=ExtResource("5_0waap")]
 position = Vector2(-72, 113)

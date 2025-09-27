@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_pn0ir")
-walk_speed = 35.0
-sight_range = 50.0
+walk_speed = 20.0
+sight_range = 150.0
 follow_distance = 300.0
 attack_range = 150.0
 attack_type = 2

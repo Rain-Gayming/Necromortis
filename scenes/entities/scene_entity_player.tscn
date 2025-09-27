@@ -138,6 +138,7 @@ animation = &"walking_horizontal"
 autoplay = "idle"
 
 [node name="walk_effect" type="AnimatedSprite2D" parent="."]
+visible = false
 sprite_frames = SubResource("SpriteFrames_vqdy2")
 animation = &"puff"
 frame = 5

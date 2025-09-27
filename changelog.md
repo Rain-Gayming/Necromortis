@@ -316,6 +316,7 @@
 ### Entities:
 
 - added new skeleton mage enemy
+- rebalanced some stats for the skeletons
 
 ### Combat:
 

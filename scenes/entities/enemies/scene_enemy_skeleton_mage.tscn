@@ -184,7 +184,7 @@ autostart = true
 
 [node name="agent" type="NavigationAgent2D" parent="entity_holder"]
 path_desired_distance = 3.0
-target_desired_distance = 3.0
+target_desired_distance = 50.0
 avoidance_enabled = true
 radius = 15.0
 avoidance_layers = 2
