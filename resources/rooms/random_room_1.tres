@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="RandomRoom" load_steps=2 format=3 uid="uid://djoapsfdeejvn"]
+
+[ext_resource type="Script" uid="uid://dwypd7nubbu5t" path="res://scripts/world/random_room.gd" id="1_o1jmd"]
+
+[resource]
+script = ExtResource("1_o1jmd")
+exits = Array[int]([0, 1])
+metadata/_custom_type_script = "uid://dwypd7nubbu5t"
