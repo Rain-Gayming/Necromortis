@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=3 uid="uid://bd1i47x110gjt"]
+[gd_scene load_steps=49 format=3 uid="uid://bd1i47x110gjt"]
 
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="1_3hm5d"]
 [ext_resource type="SpriteFrames" uid="uid://cm6nbsfpvhmjd" path="res://assets/sprites/player/animation_entity_player.tres" id="2_yw3xw"]
@@ -30,6 +30,7 @@
 [ext_resource type="Script" uid="uid://c3osq83kpguwk" path="res://scripts/ui/health_bar.gd" id="27_5wmp1"]
 [ext_resource type="Texture2D" uid="uid://cjgtebkmujat4" path="res://assets/sprites/ui/sprite_ui_crosshair.png" id="27_abpb2"]
 [ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="28_2ctvp"]
+[ext_resource type="Script" uid="uid://ittlihu8etcy" path="res://scripts/ui/upgrade_ui.gd" id="31_8y3g2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5wmp1"]
 atlas = ExtResource("3_kxgsp")
@@ -109,6 +110,9 @@ script = ExtResource("8_txtga")
 item = SubResource("Resource_hxpbh")
 metadata/_custom_type_script = "uid://bdq3fylws5303"
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8qok"]
+size = Vector2(13, 21)
+
 [sub_resource type="Resource" id="Resource_mfp0e"]
 script = ExtResource("22_sbcfq")
 spell = ExtResource("23_dh7fw")
@@ -126,9 +130,6 @@ shadow_size = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8y3g2"]
 bg_color = Color(0.21176471, 0.18431373, 0.23921569, 1)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8qok"]
-size = Vector2(13, 21)
 
 [node name="player" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "dust_effect") groups=["player"]]
 script = ExtResource("1_3hm5d")
@@ -207,14 +208,26 @@ autostart = true
 wait_time = 2.5
 autostart = true
 
+[node name="hitbox" type="Area2D" parent="." node_paths=PackedStringArray("entity_manager") groups=["player"]]
+script = ExtResource("28_2ctvp")
+entity_manager = NodePath("../player_entity_manager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" groups=["player"]]
+position = Vector2(0.5, 2.5)
+shape = SubResource("RectangleShape2D_h8qok")
+
 [node name="user_interface" type="Control" parent="."]
 z_index = 4096
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 1920.0
-offset_bottom = 1080.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -155.0
+offset_right = 275.0
+offset_bottom = 155.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -222,10 +235,10 @@ grow_vertical = 2
 visible = false
 z_index = 4096
 anchors_preset = 0
-offset_left = 16.0
-offset_top = -112.0
-offset_right = 262.0
-offset_bottom = -16.0
+offset_left = 291.0
+offset_top = 43.0
+offset_right = 537.0
+offset_bottom = 139.0
 script = ExtResource("15_mgf8m")
 background_slots = [NodePath("background_slots/background_slot"), NodePath("background_slots/background_slot2"), NodePath("background_slots/background_slot3"), NodePath("background_slots/background_slot4"), NodePath("background_slots/background_slot5"), NodePath("background_slots/background_slot6"), NodePath("background_slots/background_slot7"), NodePath("background_slots/background_slot8"), NodePath("background_slots/background_slot9"), NodePath("background_slots/background_slot10"), NodePath("background_slots/background_slot11"), NodePath("background_slots/background_slot12"), NodePath("background_slots/background_slot13"), NodePath("background_slots/background_slot14"), NodePath("background_slots/background_slot15"), NodePath("background_slots/background_slot16"), NodePath("background_slots/background_slot17"), NodePath("background_slots/background_slot18"), NodePath("background_slots/background_slot19"), NodePath("background_slots/background_slot20"), NodePath("background_slots/background_slot21"), NodePath("background_slots/background_slot22"), NodePath("background_slots/background_slot23"), NodePath("background_slots/background_slot24"), NodePath("background_slots/background_slot25"), NodePath("background_slots/background_slot26"), NodePath("background_slots/background_slot27"), NodePath("background_slots/background_slot28"), NodePath("background_slots/background_slot29"), NodePath("background_slots/background_slot30")]
 selected_slot_texture = ExtResource("16_dgu1j")
@@ -530,10 +543,10 @@ container_ui = NodePath("../..")
 [node name="quick_bar" type="Control" parent="user_interface" node_paths=PackedStringArray("quick_slots", "background_slots", "quickslot_label")]
 z_index = 4096
 anchors_preset = 0
-offset_left = -65.0
-offset_top = 118.0
-offset_right = 59.0
-offset_bottom = 146.0
+offset_left = 210.0
+offset_top = 273.0
+offset_right = 334.0
+offset_bottom = 301.0
 script = ExtResource("20_ufll5")
 quick_slots = [NodePath("quick_bar_background/quick_slot_holder/quickslot_button"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button2"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button3"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button4"), NodePath("quick_bar_background/quick_slot_holder/quickslot_button5")]
 background_slots = [NodePath("quick_bar_background/background_holder/quick_slot_background"), NodePath("quick_bar_background/background_holder/quick_slot_background2"), NodePath("quick_bar_background/background_holder/quick_slot_background3"), NodePath("quick_bar_background/background_holder/quick_slot_background4"), NodePath("quick_bar_background/background_holder/quick_slot_background5")]
@@ -641,10 +654,10 @@ render_length = 1.25
 
 [node name="health_bar" type="Control" parent="user_interface"]
 anchors_preset = 0
-offset_left = -210.0
-offset_top = 125.0
-offset_right = -81.0
-offset_bottom = 139.0
+offset_left = 65.0
+offset_top = 280.0
+offset_right = 194.0
+offset_bottom = 294.0
 
 [node name="health_bar" type="ProgressBar" parent="user_interface/health_bar" node_paths=PackedStringArray("stat_manager")]
 layout_mode = 1
@@ -676,10 +689,10 @@ text = "Health :"
 
 [node name="mana_bar" type="Control" parent="user_interface"]
 anchors_preset = 0
-offset_left = 75.0
-offset_top = 125.0
-offset_right = 204.0
-offset_bottom = 139.0
+offset_left = 350.0
+offset_top = 280.0
+offset_right = 479.0
+offset_bottom = 294.0
 
 [node name="bar" type="ProgressBar" parent="user_interface/mana_bar" node_paths=PackedStringArray("stat_manager")]
 layout_mode = 1
@@ -732,14 +745,71 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("27_abpb2")
 
-[node name="hitbox" type="Area2D" parent="." node_paths=PackedStringArray("entity_manager") groups=["player"]]
-script = ExtResource("28_2ctvp")
-entity_manager = NodePath("../player_entity_manager")
+[node name="upgrade_popup" type="Control" parent="user_interface" node_paths=PackedStringArray("title", "upgrade_name", "upgrade_description", "timer")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = -136.0
+offset_right = 129.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.75, 0.75)
+script = ExtResource("31_8y3g2")
+title = NodePath("title")
+upgrade_name = NodePath("upgrade_name")
+upgrade_description = NodePath("upgrade_description")
+timer = NodePath("fade_timer")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" groups=["player"]]
-position = Vector2(0.5, 2.5)
-shape = SubResource("RectangleShape2D_h8qok")
+[node name="title" type="Label" parent="user_interface/upgrade_popup"]
+custom_minimum_size = Vector2(174, 0)
+layout_mode = 0
+offset_left = 3.0
+offset_top = 11.0
+offset_right = 183.0
+offset_bottom = 43.0
+scale = Vector2(1.2, 1.2)
+theme_override_constants/outline_size = 5
+text = "Upgrade Recieved"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="upgrade_name" type="Label" parent="user_interface/upgrade_popup"]
+custom_minimum_size = Vector2(174, 0)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 38.0
+offset_right = 192.0
+offset_bottom = 70.0
+scale = Vector2(1.1, 1.1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Wizards Staff"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="upgrade_description" type="Label" parent="user_interface/upgrade_popup"]
+custom_minimum_size = Vector2(174, 0)
+layout_mode = 0
+offset_left = 21.0
+offset_top = 64.0
+offset_right = 201.0
+offset_bottom = 96.0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "+5 spell damage,"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="fade_timer" type="Timer" parent="user_interface/upgrade_popup"]
+wait_time = 5.0
 
 [connection signal="animation_finished" from="walk_effect" to="." method="_on_walk_effect_animation_finished"]
 [connection signal="timeout" from="player_entity_manager/stat_manager/mana_regen_timer" to="player_entity_manager/stat_manager" method="_on_mana_regen_timer_timeout"]
 [connection signal="timeout" from="player_entity_manager/stat_manager/health_regen_timer" to="player_entity_manager/stat_manager" method="_on_health_regen_timer_timeout"]
+[connection signal="timeout" from="user_interface/upgrade_popup/fade_timer" to="user_interface/upgrade_popup" method="_on_timer_timeout"]

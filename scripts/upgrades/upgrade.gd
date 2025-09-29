@@ -7,3 +7,5 @@ extends Resource
 
 func trigger(player_manager: PlayerManager):
 	pass
+func get_description() -> String:
+	return ""

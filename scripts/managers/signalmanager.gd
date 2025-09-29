@@ -12,3 +12,7 @@ signal player_start_position(position)
 func emit_player_start_position(position):
 	print(position)
 	player_start_position.emit(position)
+
+signal open_upgrade_ui(upgrade)
+func emit_open_upgrade_ui(upgrade: Upgrade):
+	open_upgrade_ui.emit(upgrade)

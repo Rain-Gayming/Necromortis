@@ -352,6 +352,7 @@
 
 - **added rendering of randomly generated dungeons**
 - **dungeons now have randomly spawning enemies**
+- **dungeons now have a random change to spawn an upgrade**
 
 ## **Gameplay:**
 
@@ -374,3 +375,7 @@
 - **added mana regen**
 - **mana system is being used now**
 - **rebalanced fireball spell to cost 2 base mana, default fireball spell will now cost 30 mana instead of 75**
+
+## UI:
+
+- **added ui for picking up upgrades**

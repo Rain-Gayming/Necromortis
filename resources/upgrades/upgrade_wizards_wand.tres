@@ -1,13 +1,14 @@
 [gd_resource type="Resource" script_class="UpgradeWizardsWand" load_steps=3 format=3 uid="uid://bsnqopxwoulhm"]
 
 [ext_resource type="Script" uid="uid://cev0f68ga0y61" path="res://scripts/upgrades/upgrade_wizards_wand.gd" id="1_25iyq"]
-[ext_resource type="Texture2D" uid="uid://ge4mqkteyu8p" path="res://assets/sprites/items/misc/sprite_item__bone.png" id="2_qshyh"]
+[ext_resource type="Texture2D" uid="uid://m4hx7wchatwk" path="res://assets/sprites/upgrades/sprite_upgrade_wizards_wand.png" id="2_qshyh"]
 
 [resource]
 script = ExtResource("1_25iyq")
 spell_dmg_buff = 2.5
 spell_cost_buff = 5.0
 upgrade_name = "Wizard's Wand"
-upgrade_description = "An old wizard's wand"
+upgrade_description = "+ [d] spell damage
+- [c] spell cost"
 upgrade_icon = ExtResource("2_qshyh")
 metadata/_custom_type_script = "uid://cev0f68ga0y61"
