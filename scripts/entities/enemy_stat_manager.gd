@@ -4,7 +4,7 @@ extends StatManager
 @export var stat_object: EntityStats
 @export var state_machine: StateMachine
 func _ready() -> void:
-	max_health = stat_object.max_health
+	base_health = stat_object.max_health
 	super()
 
 func die():

@@ -81,7 +81,7 @@ func trigger_effects(target_entity: EntityManager, ignore_range: bool, from_enti
 
 		# if its out of the range go to the next entity
 		if not ignore_range:
-			if distance < effect.effect_range:
+			if distance < (effect.effect_range + from_entity_manager.spell_range_buff):
 				effect.trigger(target_entity, from_entity_manager)
 		else:
 			effect.trigger(target_entity, from_entity_manager)

@@ -36,7 +36,6 @@ func attack() -> void:
 			spawned_projectile.spell = current_spell
 			
 			stat_manager.current_mana -= (mana_cost - entity_manager.spell_cost_buff) 
-			print(mana_cost)
 			# gets the projectiles direction based off the spawn point and the mouses position
 			spawned_projectile.direction = attack_direction 
 			spawned_projectile.player_spawned = true

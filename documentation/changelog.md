@@ -368,6 +368,7 @@
 - **added upgrade system**
 - **upped base health to 75 from 25**
 - **upped based mana from 250 to 500**
+- **added upgradable health, mana, health regen and mana regen**
 
 ### **Magic:**
 

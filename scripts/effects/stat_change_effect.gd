@@ -9,7 +9,7 @@ func trigger(target_entity_manager: EntityManager, from_entity_manager: EntityMa
 	var final_max_magnitude = -max_magnitude if max_neg else max_magnitude
 	var change = round(randf_range(final_min_magnitude, final_max_magnitude))
 	
-	change += from_entity_manager.spell_dmg_buff
+	change -= from_entity_manager.spell_dmg_buff
 
 	if effects_main_stat:
 		target_entity_manager.stat_manager.damage_main_stat(main_stat, change)

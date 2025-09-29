@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UpgradeLichsCrown" load_steps=3 format=3 uid="uid://ccnio5gs2wlk6"]
+
+[ext_resource type="Script" uid="uid://0dgae8gqy751" path="res://scripts/upgrades/upgrade_lichs_crown.gd" id="1_l7a8p"]
+[ext_resource type="Texture2D" uid="uid://7tgx7s3q2no" path="res://assets/sprites/upgrades/sprite_upgrade_lichs_crown.png" id="2_wjt2f"]
+
+[resource]
+script = ExtResource("1_l7a8p")
+spell_dmg_buff = 10.0
+spell_cost_buff = 12.5
+spell_range_buff = 7.5
+upgrade_name = "Lich's Crown"
+base_upgrade_description = "yest"
+upgrade_description = "		A crown of an old lich,
+		+ 0.0 damage
+		- 0.0 spell cost
+		+ 0.0 base spell range"
+upgrade_icon = ExtResource("2_wjt2f")
+metadata/_custom_type_script = "uid://0dgae8gqy751"

@@ -10,7 +10,7 @@ func trigger(player_manager: PlayerManager):
 	print(player_manager.spell_dmg_buff)
 
 func get_description() -> String:
-	var description = upgrade_description
+	var description = base_upgrade_description
 
 	description = description.replace("[d]", str(spell_dmg_buff))
 	description = description.replace("[c]", str(spell_cost_buff))

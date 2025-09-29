@@ -194,10 +194,10 @@ script = ExtResource("14_kxgsp")
 parent = NodePath("../..")
 sprite = NodePath("../../player_sprite")
 entity_manager = NodePath("..")
-max_health = 75.0
-health_regeneration = 2.5
-max_mana = 500.0
-mana_regeneration = 15.0
+base_health = 75.0
+base_health_regeneration = 2.5
+base_mana = 500.0
+base_mana_regeneration = 15.0
 damage_ui = ExtResource("14_fh725")
 
 [node name="mana_regen_timer" type="Timer" parent="player_entity_manager/stat_manager"]
