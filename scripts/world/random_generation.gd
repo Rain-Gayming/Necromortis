@@ -20,11 +20,14 @@ func _ready() -> void:
 	initialize_dungeon()
 	
 	place_entrance()
-	generate_path(start, critical_path_length, "C")
+	generate_path(start, critical_path_length, 2)
 	generate_branches()
-	render_paths()
-
+	
 	print_dungeon()
+
+	render_paths()
+	
+	SignalManager.emit_player_start_position(start * (16 * 16))
 
 func initialize_dungeon():
 	for x in dimensions.x:
@@ -36,9 +39,9 @@ func place_entrance():
 	start.x = randi_range(0, dimensions.x - 1)
 	start.y = randi_range(0, dimensions.y - 1)
 
-	dungeon[start.x][start.y] = "S"
+	dungeon[start.x][start.y] = 1
 
-func generate_path(from: Vector2i, length: int, marker: String) -> bool:
+func generate_path(from: Vector2i, length: int, marker: int) -> bool:
 	if length == 0: return true
 
 	var current: Vector2i = from 
@@ -60,8 +63,7 @@ func generate_path(from: Vector2i, length: int, marker: String) -> bool:
 				if length > 1:
 					branch_canidates.append(current)
 
-				if generate_path(current, length - 1, "C"):
-
+				if generate_path(current, length - 1, 1):
 					return true	
 				else:
 					branch_canidates.erase(current)
@@ -76,7 +78,7 @@ func generate_branches():
 
 	while branches_created < branches and branch_canidates.size():
 		canidate = branch_canidates[randi_range(0, branch_canidates.size() - 1)]
-		if generate_path(canidate, randi_range(branch_length.x, branch_length.y ), str(branches_created +1)):
+		if generate_path(canidate, randi_range(branch_length.x, branch_length.y ), (branches_created + 1)):
 			branches_created += 1
 		else:
 			branch_canidates.erase(canidate)
@@ -86,18 +88,39 @@ func render_paths():
 	for x in dimensions.x:
 		for y in dimensions.y:
 			if dungeon[x][y]:
-				var new_room: Node2D
+				var new_room: Room 
 				new_room = rooms[0].instantiate()
-				get_tree().current_scene.add_child(new_room)
+				if Vector2i(x,y) == start:
+					new_room.is_starting_room = true
+				
+				for i in 4:
+					match i:
+						0:
+							if x == 0 or dungeon[x - 1][y] == 0:
+								new_room.exits[0].visible = true  	
+								new_room.exits[0].collision_enabled = true  	
+						1:
+							if x + 1 == dimensions.x or dungeon[x + 1][y] == 0:
+								new_room.exits[1].visible = true  	
+								new_room.exits[1].collision_enabled = true  	
+						2:
+							if y + 1 == dimensions.y or dungeon[x][y + 1] == 0:
+								new_room.exits[2].visible = true  	
+								new_room.exits[2].collision_enabled = true  	
+						3:
+							if y == 0 or dungeon[x][y - 1] == 0:
+								new_room.exits[3].visible = true  	
+								new_room.exits[3].collision_enabled = true  	
+				
+				new_room.position = Vector2(x * (16 * 16),y * (16 * 16))
+				add_child(new_room)
 
 
 func print_dungeon():
 	var dungeon_as_string = ""
 	for y in range(dimensions.y -1, -1, -1):
 		for x in dimensions.x:
-			if dungeon[x][y]:
-				dungeon_as_string += "[" + str(dungeon[x][y]) + "]"
-			else:
-				dungeon_as_string += "    "
+			dungeon_as_string += "[" + str(dungeon[x][y]) + "]"
+		
 		dungeon_as_string += '\n'
 	print(dungeon_as_string)

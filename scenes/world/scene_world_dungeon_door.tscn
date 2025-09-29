@@ -137,7 +137,7 @@ disabled = true
 position = Vector2(0, 10)
 
 [node name="door_hitbox_collider" type="CollisionShape2D" parent="door_hitbox"]
-position = Vector2(0, 12)
+position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_7mh00")
 debug_color = Color(0.9623886, 0.11343772, 0.40632173, 0.41960785)
 

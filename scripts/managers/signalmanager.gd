@@ -7,3 +7,7 @@ func emit_player_add_item(item: ContainerItem):
 signal interactable_cursor(should_lock)
 func emit_interactable_cursor(should_lock: bool):
 	interactable_cursor.emit(should_lock)
+
+signal player_start_position(position)
+func emit_player_start_position(position):
+	player_start_position.emit(position)

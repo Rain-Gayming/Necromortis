@@ -6,6 +6,13 @@ extends CharacterBody2D
 @export var dust_effect: AnimatedSprite2D
 var has_flipped: bool
 
+func _ready():
+	SignalManager.player_start_position.connect(player_start_update)
+
+func player_start_update(new_position: Vector2i):
+	position = new_position
+	print(new_position)
+
 func _process(delta: float) -> void:
 	var direction = Input.get_vector("movement_left", "movement_right", "movement_up", "movement_down")
 		

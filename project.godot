@@ -36,6 +36,7 @@ window/stretch/mode="viewport"
 
 folder_colors={
 "res://assets/": "green",
+"res://documentation/": "pink",
 "res://resources/": "red",
 "res://scenes/": "blue",
 "res://scripts/": "purple"

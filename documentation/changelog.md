@@ -343,3 +343,11 @@
 ## **Misc:**
 
 - **documentation written**
+
+---
+
+**--- 29.09.25 ---**
+
+## **World:**
+
+- **added rendering of randomly generated dungeons**
