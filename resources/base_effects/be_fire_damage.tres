@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_71yfl")
-base_cost = 5.0
+base_cost = 2.0
 metadata/_custom_type_script = "uid://brnr38ltoypd"

@@ -1,11 +1,10 @@
-[gd_scene load_steps=7 format=4 uid="uid://c554t8h4krj5n"]
+[gd_scene load_steps=6 format=4 uid="uid://c554t8h4krj5n"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/sprites/tiles/tile_sets.tres" id="1_llvuv"]
 [ext_resource type="Script" uid="uid://ckvtms6jab1ln" path="res://scripts/world/room.gd" id="1_lwcd8"]
 [ext_resource type="Texture2D" uid="uid://70d2inym5mmt" path="res://assets/sprites/tiles/sprite_tileset_dungeon.png" id="3_t1pqi"]
 [ext_resource type="PackedScene" uid="uid://dd65jogsxuuy3" path="res://scenes/world/scene_world_dungeon_door.tscn" id="4_t1pqi"]
 [ext_resource type="PackedScene" uid="uid://v0w2yarcug6o" path="res://scenes/world/scene_world_spawner.tscn" id="5_1tnsw"]
-[ext_resource type="PackedScene" uid="uid://b2veb53cldpvc" path="res://scenes/entities/enemies/scene_enemy_skeleton_mage.tscn" id="6_idalx"]
 
 [node name="room" type="Node2D" node_paths=PackedStringArray("exits")]
 script = ExtResource("1_lwcd8")
@@ -72,51 +71,38 @@ region_rect = Rect2(128, 32, 16, 16)
 
 [node name="spawner" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(-86, -91)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner2" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(97, -91)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner3" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(-86, 90)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner5" parent="spawners" instance=ExtResource("5_1tnsw")]
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner6" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(-53, 0)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner7" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(50, 0)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner8" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(0, 43)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner9" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(-53, 43)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner10" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(50, 43)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner11" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(0, -41)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner12" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(-53, -41)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner13" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(50, -41)
-enemy_to_spawn = ExtResource("6_idalx")
 
 [node name="spawner4" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(97, 90)
-enemy_to_spawn = ExtResource("6_idalx")

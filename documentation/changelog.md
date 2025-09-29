@@ -358,13 +358,17 @@
 ### **Entities:**
 
 - **casting entities can no longer cast after death**
+- **casting entities will now attack instantly instead of waiting**
 
 ### **Player:**
 
 - **player can now die causing the world to reset**
 - **health bar added**
-- **mana system is being used now**
+- **added upgrade system**
 
 ### **Magic:**
 
 - **projectiles now despawn when the player dies**
+- **added mana regen**
+- **mana system is being used now**
+- **rebalanced fireball spell to cost 2 base mana, default fireball spell will now cost 30 mana instead of 75**

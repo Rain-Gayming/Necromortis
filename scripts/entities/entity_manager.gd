@@ -6,3 +6,19 @@ extends Node2D
 @export var state_machine: StateMachine
 @export var stat_manager: StatManager
 @export var entity_stats: EntityStats
+
+@export_group("Upgrades")
+@export var upgrades: Array[Upgrade]
+@export var spell_dmg_buff: float
+@export var spell_cost_buff: float
+@export var spell_speed_buff: float
+@export var speed_buff: float
+
+func upgrades_changed():
+	spell_dmg_buff = 0
+	spell_cost_buff = 0
+	speed_buff = 0
+	spell_speed_buff = 0
+
+	for upgrade in upgrades:
+		upgrade.trigger(self)

@@ -34,14 +34,18 @@ func attack() -> void:
 			var spawned_projectile: Projectile 
 			spawned_projectile = spell_projectile_scene.instantiate()
 			spawned_projectile.spell = current_spell
-
-
-			stat_manager.current_mana -= mana_cost 
+			
+			stat_manager.current_mana -= (mana_cost - entity_manager.spell_cost_buff) 
+			print(mana_cost)
 			# gets the projectiles direction based off the spawn point and the mouses position
 			spawned_projectile.direction = attack_direction 
 			spawned_projectile.player_spawned = true
 			# sets the projectiles position to the spawn point
 			spawned_projectile.global_position = attack_point.global_position
 
+			spawned_projectile.bonus_damage = entity_manager.spell_dmg_buff
+			spawned_projectile.bonus_speed = entity_manager.spell_speed_buff
+			
+			spawned_projectile.entity_manager = entity_manager
 			# renders the projectile
 			get_tree().current_scene.add_child(spawned_projectile)

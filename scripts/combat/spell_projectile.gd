@@ -21,7 +21,7 @@ func _ready():
 
 
 func _process(_delta: float) -> void:
-	velocity = direction * spell.speed 
+	velocity = direction * (spell.speed + bonus_speed)
 	
 	# move towards a target if it has one
 	if spell.is_homing and target != null:
@@ -52,14 +52,14 @@ func _on_area_area_entered(area:Area2D) -> void:
 			first_hit_enemy = area.entity_manager
 
 	if first_hit_enemy:
-		trigger_effects(first_hit_enemy, true)
+		trigger_effects(first_hit_enemy, true, entity_manager)
 
 	# for each entity in the world
 	for entity in get_tree().get_nodes_in_group("entity"):
 		if entity.is_in_group("player") and player_spawned:
 			return
 
-		trigger_effects(entity.entity_manager, false)
+		trigger_effects(entity.entity_manager, false, entity_manager)
 		if should_destroy:
 			queue_free()
 	
@@ -71,20 +71,22 @@ func _on_area_area_entered(area:Area2D) -> void:
 	if area.is_in_group("projectile"):
 		if area.get_parent().player_spawned and player_spawned:
 			return
+		if not area.get_parent().player_spawned and not player_spawned:
+			return
 		area.get_parent().queue_free()
 
-func trigger_effects(entity: EntityManager, ignore_range: bool):
+func trigger_effects(target_entity: EntityManager, ignore_range: bool, from_entity_manager: EntityManager):
 	for effect in spell.effects:
-		var distance = global_position.distance_to(entity.global_position)
+		var distance = global_position.distance_to(target_entity.global_position)
 
 		# if its out of the range go to the next entity
 		if not ignore_range:
 			if distance < effect.effect_range:
-				effect.trigger(entity)
+				effect.trigger(target_entity, from_entity_manager)
 		else:
-			effect.trigger(entity)
+			effect.trigger(target_entity, from_entity_manager)
 
-		if entity.stat_manager.is_dead:
+		if target_entity.stat_manager.is_dead:
 			if effect.triggers_on_dead:
 				should_destroy = true	
 			

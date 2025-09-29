@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="1_3hm5d"]
 [ext_resource type="SpriteFrames" uid="uid://cm6nbsfpvhmjd" path="res://assets/sprites/player/animation_entity_player.tres" id="2_yw3xw"]
-[ext_resource type="Script" path="res://scripts/player/player_entity_manager.gd" id="3_6gvyl"]
 [ext_resource type="Texture2D" uid="uid://14cmylktls4o" path="res://assets/sprites/effects/sprite_walk_dust.png" id="3_kxgsp"]
+[ext_resource type="Script" uid="uid://buiqkes0lksb" path="res://scripts/player/player_manager.gd" id="4_5wmp1"]
 [ext_resource type="Script" uid="uid://3kgcmfdjgooo" path="res://scripts/containers/player_container.gd" id="4_u2s01"]
 [ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="5_tb0mf"]
 [ext_resource type="Texture2D" uid="uid://cc44sm57d5aj3" path="res://assets/sprites/ui/container/sprite_ui_backpack_background.png" id="6_y2dek"]
@@ -158,7 +158,7 @@ position = Vector2(1, 6)
 shape = SubResource("CircleShape2D_5tfjd")
 
 [node name="player_entity_manager" type="Node2D" parent="." node_paths=PackedStringArray("combat_manager", "stat_manager") groups=["player"]]
-script = ExtResource("3_6gvyl")
+script = ExtResource("4_5wmp1")
 combat_manager = NodePath("player_combat_manager")
 stat_manager = NodePath("stat_manager")
 
@@ -168,7 +168,7 @@ test_item = SubResource("Resource_diu3e")
 container_ui = NodePath("../../user_interface/ui_inventory")
 metadata/_custom_type_script = "uid://3kgcmfdjgooo"
 
-[node name="player_combat_manager" type="Node2D" parent="player_entity_manager" node_paths=PackedStringArray("player_movement", "attack_point", "player_weapon_holder", "stat_manager") groups=["player"]]
+[node name="player_combat_manager" type="Node2D" parent="player_entity_manager" node_paths=PackedStringArray("player_movement", "attack_point", "player_weapon_holder", "stat_manager", "entity_manager") groups=["player"]]
 script = ExtResource("9_pdlmq")
 player_movement = NodePath("../..")
 attack_point = NodePath("player_weapon_holder/attack_point")
@@ -176,6 +176,7 @@ player_weapon_holder = NodePath("player_weapon_holder")
 stat_manager = NodePath("../stat_manager")
 spell_projectile_scene = ExtResource("10_527fh")
 projectile_scene = ExtResource("11_ow4gm")
+entity_manager = NodePath("..")
 
 [node name="player_weapon_holder" type="Node2D" parent="player_entity_manager/player_combat_manager" groups=["player"]]
 
@@ -192,9 +193,19 @@ script = ExtResource("14_kxgsp")
 parent = NodePath("../..")
 sprite = NodePath("../../player_sprite")
 entity_manager = NodePath("..")
-max_health = 15.0
-max_mana = 250.0
+max_health = 30.0
+health_regeneration = 2.5
+max_mana = 500.0
+mana_regeneration = 15.0
 damage_ui = ExtResource("14_fh725")
+
+[node name="mana_regen_timer" type="Timer" parent="player_entity_manager/stat_manager"]
+wait_time = 0.5
+autostart = true
+
+[node name="health_regen_timer" type="Timer" parent="player_entity_manager/stat_manager"]
+wait_time = 2.5
+autostart = true
 
 [node name="user_interface" type="Control" parent="."]
 layout_mode = 3
@@ -729,3 +740,5 @@ position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_h8qok")
 
 [connection signal="animation_finished" from="walk_effect" to="." method="_on_walk_effect_animation_finished"]
+[connection signal="timeout" from="player_entity_manager/stat_manager/mana_regen_timer" to="player_entity_manager/stat_manager" method="_on_mana_regen_timer_timeout"]
+[connection signal="timeout" from="player_entity_manager/stat_manager/health_regen_timer" to="player_entity_manager/stat_manager" method="_on_health_regen_timer_timeout"]

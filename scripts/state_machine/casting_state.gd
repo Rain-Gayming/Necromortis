@@ -24,7 +24,6 @@ func _on_cast_timer_timeout() -> void:
 	if not can_cast:
 		return
 	
-
 	has_run = false
 
 	# play puff effect
@@ -38,7 +37,7 @@ func _on_cast_timer_timeout() -> void:
 	# set spell info
 	spawned_projectile.spell = current_spell
 	spawned_projectile.target =  entity_manager.target 
-
+	spawned_projectile.entity_manager = entity_manager
 
 	current_spell.calculate_mana_cost()
 	var attack_direction = entity_manager.global_position.direction_to(entity_manager.target.global_position) 

@@ -10,8 +10,4 @@ func run():
 	sprite.play("idle")
 
 	combat_manager.detect_hostile_targets()
-
-	if entity_manager.target == null:
-		state_machine.swap_state(PatrolState)
-	else:
-		state_machine.swap_state(FollowState)
+	state_machine.swap_state(FollowState)

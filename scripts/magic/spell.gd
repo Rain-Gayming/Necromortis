@@ -22,14 +22,14 @@ func calculate_mana_cost() -> int:
 		if base_cost < 1:
 			base_cost = 1
 
-		var cost = (((abs(effect.min_magnitude) + abs(effect.max_magnitude)) * effect.effect_duration* base_cost + (effect.effect_range * base_cost)))
+		var cost = (((abs(effect.min_magnitude) + abs(effect.max_magnitude)) * effect.effect_duration * base_cost + (effect.effect_range * base_cost)))
 		
 		if cost < base_cost:
 			cost = base_cost
 
 
 		if effect.activation == EnumManager.EffectActivation.Target:
-			cost = cost * 1.5
+			cost = cost * 1.25
 		
 		total_cost = total_cost + floor(cost)
 	

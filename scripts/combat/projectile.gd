@@ -3,8 +3,12 @@ extends CharacterBody2D
 
 @export var sprite: Sprite2D
 @export var player_spawned: bool
+@export var entity_manager: EntityManager
+
 @export_group("Stats")
 @export var stats: ProjectileResource
+@export var bonus_damage: float
+@export var bonus_speed: float
 
 @export_group("Movement")
 @export var direction: Vector2

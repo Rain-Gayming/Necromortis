@@ -2,6 +2,8 @@ extends Node
 
 @export_group("Assets")
 @export var rooms: Array[PackedScene]
+@export var upgrade_scene: PackedScene
+
 @export_group("Constraints")
 @export var dimensions: Vector2i = Vector2i(7,5)
 @export var start: Vector2i = Vector2i(3, 0)
@@ -14,6 +16,10 @@ extends Node
 @export var branch_canidates: Array[Vector2i]
 @export var spawned_rooms: Array[Node2D]
 
+@export_group("Upgrade Spawning")
+@export var mid_room_upgrades: Array[Upgrade]
+@export var has_mid_room_upgrade_spawned: bool
+@export var mid_room_upgrade_at: Vector2i
 
 func _ready() -> void:
 	new_world()	
@@ -74,6 +80,11 @@ func generate_path(from: Vector2i, length: int, marker: int) -> bool:
 					branch_canidates.append(current)
 
 				if generate_path(current, length - 1, 1):
+					if not has_mid_room_upgrade_spawned:
+						if randf_range(0, 1) <= 0.05:
+							has_mid_room_upgrade_spawned = true
+							mid_room_upgrade_at = current		
+							print("i had an upgrade")
 					return true	
 				else:
 					branch_canidates.erase(current)
@@ -122,9 +133,17 @@ func render_paths():
 								new_room.exits[3].visible = true  	
 								new_room.exits[3].collision_enabled = true  	
 				
-				new_room.position = Vector2(x * (16 * 16),y * (16 * 16))
+				new_room.position = Vector2(x * (16 * 16),y * (16 * 16))	
 				get_tree().current_scene.add_child(new_room)
 				spawned_rooms.append(new_room)
+
+	var new_upgrade = upgrade_scene.instantiate()
+	
+	var random_upgrade = mid_room_upgrades.pick_random()
+	new_upgrade.upgrade = random_upgrade
+
+	new_upgrade.position = (mid_room_upgrade_at * (16 * 16))
+	get_tree().current_scene.add_child(new_upgrade)
 
 func print_dungeon():
 	var dungeon_as_string = ""

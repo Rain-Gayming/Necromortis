@@ -15,5 +15,5 @@ extends Resource
 @export var activation: EnumManager.EffectActivation 
 @export var triggers_on_dead: bool
 
-func trigger(entity_manager: EntityManager): 
+func trigger(target_entity_manager: EntityManager, from_entity_manager: EntityManager): 
 	pass
