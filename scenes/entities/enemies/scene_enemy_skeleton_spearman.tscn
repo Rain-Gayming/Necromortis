@@ -127,12 +127,13 @@ script = ExtResource("12_ci4v4")
 character_body = NodePath("../../../..")
 sprite = NodePath("../../../entity_sprite")
 
-[node name="attack_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("hit_box", "entity_sprite", "weapon_sprite", "state_machine")]
+[node name="attack_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("hit_box", "entity_sprite", "weapon_sprite", "state_machine", "entity_manager")]
 script = ExtResource("10_pdlrs")
 hit_box = NodePath("../../../attack_box")
 entity_sprite = NodePath("../../../entity_sprite")
 weapon_sprite = NodePath("../../../weapon_sprite")
 state_machine = NodePath("..")
+entity_manager = NodePath("../..")
 
 [node name="follow_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("agent", "character_body", "sprite", "entity_manager", "to_flip", "raycast")]
 script = ExtResource("14_ci4v4")

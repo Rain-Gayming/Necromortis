@@ -3,7 +3,7 @@ extends AttackState
 
 
 @export var hit_box: Node2D
- 
+
 func _on_sprite_animation_finished() -> void:
 	super()
 	if entity_sprite.animation == "attack":
@@ -23,4 +23,4 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.entity_manager.entity and area.entity_manager.entity.is_in_group("entity"):
 		return
 
-	area.entity_manager.stat_manager.change_health(-15)
+	area.entity_manager.stat_manager.change_health(-entity_manager.entity_stats.melee_damage)

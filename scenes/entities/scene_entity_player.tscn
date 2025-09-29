@@ -1,8 +1,8 @@
-[gd_scene load_steps=45 format=3 uid="uid://bd1i47x110gjt"]
+[gd_scene load_steps=48 format=3 uid="uid://bd1i47x110gjt"]
 
 [ext_resource type="Script" uid="uid://dwrp3ptwsxm61" path="res://scripts/player/player_movement.gd" id="1_3hm5d"]
 [ext_resource type="SpriteFrames" uid="uid://cm6nbsfpvhmjd" path="res://assets/sprites/player/animation_entity_player.tres" id="2_yw3xw"]
-[ext_resource type="Script" uid="uid://bqjesuw683qu5" path="res://scripts/player/player_entity_manager.gd" id="3_6gvyl"]
+[ext_resource type="Script" path="res://scripts/player/player_entity_manager.gd" id="3_6gvyl"]
 [ext_resource type="Texture2D" uid="uid://14cmylktls4o" path="res://assets/sprites/effects/sprite_walk_dust.png" id="3_kxgsp"]
 [ext_resource type="Script" uid="uid://3kgcmfdjgooo" path="res://scripts/containers/player_container.gd" id="4_u2s01"]
 [ext_resource type="Script" uid="uid://bi2i6xaeb4y1w" path="res://scripts/effects/effect.gd" id="5_tb0mf"]
@@ -13,8 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://cgwe0dub2v5qv" path="res://scenes/combat/scene_combat_spell_projectile.tscn" id="10_527fh"]
 [ext_resource type="PackedScene" uid="uid://b5bg8hat6epw8" path="res://scenes/combat/scene_combat_projectile.tscn" id="11_ow4gm"]
 [ext_resource type="Texture2D" uid="uid://rphkn2t5kcri" path="res://assets/sprites/items/ingredients/sprite_item_deathbell.png" id="12_fxsl8"]
-[ext_resource type="Script" uid="uid://borpxjekknk6a" path="res://scripts/entities/stat_manager.gd" id="13_d5vbf"]
 [ext_resource type="PackedScene" uid="uid://cr2ugpe2dvvah" path="res://scenes/ui/scene_ui_floating_damage.tscn" id="14_fh725"]
+[ext_resource type="Script" uid="uid://bhc1rklalwinu" path="res://scripts/entities/player_stat_manager.gd" id="14_kxgsp"]
 [ext_resource type="Script" uid="uid://krmwt15gdy5t" path="res://scripts/containers/container_ui.gd" id="15_mgf8m"]
 [ext_resource type="Texture2D" uid="uid://buj8x5ib3gi8n" path="res://assets/sprites/ui/container/sprite_ui_item_slot_selected.png" id="16_dgu1j"]
 [ext_resource type="Texture2D" uid="uid://qkox2saroho8" path="res://assets/sprites/ui/container/sprite_ui_item_slot.png" id="17_dta47"]
@@ -27,6 +27,7 @@
 [ext_resource type="Resource" uid="uid://cjs1lga6kyoah" path="res://resources/spells/spell_necrotic_revive.tres" id="24_0hxvw"]
 [ext_resource type="Script" uid="uid://o14nonqartbw" path="res://scripts/ui/floating_text.gd" id="25_01in8"]
 [ext_resource type="Script" uid="uid://buh5c1qxjbyb" path="res://scripts/managers/cursor_manager.gd" id="26_wk3cj"]
+[ext_resource type="Script" uid="uid://c3osq83kpguwk" path="res://scripts/ui/health_bar.gd" id="27_5wmp1"]
 [ext_resource type="Texture2D" uid="uid://cjgtebkmujat4" path="res://assets/sprites/ui/sprite_ui_crosshair.png" id="27_abpb2"]
 [ext_resource type="Script" uid="uid://den7sqg70kgc8" path="res://scripts/combat/hitbox.gd" id="28_2ctvp"]
 
@@ -118,6 +119,14 @@ script = ExtResource("22_sbcfq")
 spell = ExtResource("24_0hxvw")
 metadata/_custom_type_script = "uid://dq3o100xgwqqb"
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5wmp1"]
+bg_color = Color(0.13725491, 0.09803922, 0.12941177, 1)
+shadow_color = Color(0.13725491, 0.09803922, 0.12941177, 1)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8y3g2"]
+bg_color = Color(0.21176471, 0.18431373, 0.23921569, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8qok"]
 size = Vector2(13, 21)
 
@@ -178,7 +187,7 @@ scale = Vector2(0.525, 0.525)
 texture = ExtResource("12_fxsl8")
 
 [node name="stat_manager" type="Node" parent="player_entity_manager" node_paths=PackedStringArray("parent", "sprite", "entity_manager")]
-script = ExtResource("13_d5vbf")
+script = ExtResource("14_kxgsp")
 parent = NodePath("../..")
 sprite = NodePath("../../player_sprite")
 entity_manager = NodePath("..")
@@ -615,6 +624,40 @@ horizontal_alignment = 1
 script = ExtResource("25_01in8")
 y_offset = -5.0
 render_length = 1.25
+
+[node name="health_bar" type="Control" parent="user_interface"]
+anchors_preset = 0
+offset_left = -217.0
+offset_top = 124.0
+offset_right = -88.0
+offset_bottom = 138.0
+
+[node name="health_bar" type="ProgressBar" parent="user_interface/health_bar" node_paths=PackedStringArray("stat_manager")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -1.0
+offset_right = 4.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+theme_override_styles/background = SubResource("StyleBoxFlat_5wmp1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8y3g2")
+value = 48.68
+script = ExtResource("27_5wmp1")
+stat_manager = NodePath("../../../player_entity_manager/stat_manager")
+
+[node name="Label" type="Label" parent="user_interface/health_bar"]
+layout_mode = 0
+offset_left = -49.0
+offset_top = -1.0
+offset_right = -2.0
+offset_bottom = 15.0
+theme_override_constants/outline_size = 5
+text = "Health:"
 
 [node name="cursor" type="Node2D" parent="user_interface" node_paths=PackedStringArray("cursor_sprite")]
 top_level = true

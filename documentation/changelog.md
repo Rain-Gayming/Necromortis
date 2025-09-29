@@ -358,3 +358,12 @@
 ### **Entities:**
 
 - **casting entities can no longer cast after death**
+
+### **Player:**
+
+- **player can now die causing the world to reset**
+- **health bar added**
+
+### **Magic:**
+
+- **projectiles now despawn when the player dies**

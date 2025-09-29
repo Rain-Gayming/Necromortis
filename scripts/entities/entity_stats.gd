@@ -15,4 +15,5 @@ extends Resource
 
 @export_group("Combat")
 @export var attack_range: float
+@export var melee_damage: int
 @export var attack_type: EnumManager.AttackType

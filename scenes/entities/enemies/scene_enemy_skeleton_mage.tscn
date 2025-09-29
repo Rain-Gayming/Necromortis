@@ -149,10 +149,10 @@ state_machine = NodePath("..")
 entity_manager = NodePath("../..")
 
 [node name="cast_timer" type="Timer" parent="entity_holder/entity_manager/state_machine/casting_state"]
-wait_time = 1.5
+wait_time = 0.5
 
 [node name="cast_delay_timer" type="Timer" parent="entity_holder/entity_manager/state_machine/casting_state"]
-wait_time = 3.0
+wait_time = 1.5
 
 [node name="follow_state" type="Node2D" parent="entity_holder/entity_manager/state_machine" node_paths=PackedStringArray("agent", "character_body", "sprite", "entity_manager", "to_flip", "raycast")]
 script = ExtResource("11_f6a4u")
