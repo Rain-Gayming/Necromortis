@@ -58,15 +58,6 @@ rotation = -3.1415927
 position = Vector2(0, -118)
 rotation = -6.2831855
 
-[node name="shrouds" type="Node2D" parent="."]
-visible = false
-
-[node name="shroud" type="Sprite2D" parent="shrouds"]
-scale = Vector2(16, 16)
-texture = ExtResource("3_t1pqi")
-region_enabled = true
-region_rect = Rect2(128, 32, 16, 16)
-
 [node name="spawners" type="Node2D" parent="."]
 
 [node name="spawner" parent="spawners" instance=ExtResource("5_1tnsw")]
@@ -106,3 +97,13 @@ position = Vector2(50, -41)
 
 [node name="spawner4" parent="spawners" instance=ExtResource("5_1tnsw")]
 position = Vector2(97, 90)
+
+[node name="shrouds" type="Node2D" parent="."]
+visible = false
+z_index = 50
+
+[node name="shroud" type="Sprite2D" parent="shrouds"]
+scale = Vector2(16, 16)
+texture = ExtResource("3_t1pqi")
+region_enabled = true
+region_rect = Rect2(128, 32, 16, 16)

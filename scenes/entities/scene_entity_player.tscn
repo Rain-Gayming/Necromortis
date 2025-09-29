@@ -193,7 +193,7 @@ script = ExtResource("14_kxgsp")
 parent = NodePath("../..")
 sprite = NodePath("../../player_sprite")
 entity_manager = NodePath("..")
-max_health = 30.0
+max_health = 75.0
 health_regeneration = 2.5
 max_mana = 500.0
 mana_regeneration = 15.0
@@ -208,6 +208,7 @@ wait_time = 2.5
 autostart = true
 
 [node name="user_interface" type="Control" parent="."]
+z_index = 4096
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

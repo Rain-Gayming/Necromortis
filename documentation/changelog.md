@@ -365,6 +365,8 @@
 - **player can now die causing the world to reset**
 - **health bar added**
 - **added upgrade system**
+- **upped base health to 75 from 25**
+- **upped based mana from 250 to 500**
 
 ### **Magic:**
 
