@@ -1,9 +1,7 @@
-class_name RandomGenerator
 extends Node
 
 @export_group("Assets")
 @export var rooms: Array[PackedScene]
-
 @export_group("Constraints")
 @export var dimensions: Vector2i = Vector2i(7,5)
 @export var start: Vector2i = Vector2i(3, 0)
@@ -14,9 +12,21 @@ extends Node
 @export_group("Tracking Debug")
 @export var dungeon: Array
 @export var branch_canidates: Array[Vector2i]
+@export var spawned_rooms: Array[Node2D]
 
 
 func _ready() -> void:
+	new_world()	
+
+
+func new_world():
+	for room in spawned_rooms:
+		room.queue_free()
+	
+	spawned_rooms.clear()
+	dungeon.clear()
+	branch_canidates.clear()
+	
 	initialize_dungeon()
 	
 	place_entrance()
@@ -26,8 +36,8 @@ func _ready() -> void:
 	print_dungeon()
 
 	render_paths()
-	
 	SignalManager.emit_player_start_position(start * (16 * 16))
+
 
 func initialize_dungeon():
 	for x in dimensions.x:
@@ -113,8 +123,8 @@ func render_paths():
 								new_room.exits[3].collision_enabled = true  	
 				
 				new_room.position = Vector2(x * (16 * 16),y * (16 * 16))
-				add_child(new_room)
-
+				get_tree().current_scene.add_child(new_room)
+				spawned_rooms.append(new_room)
 
 func print_dungeon():
 	var dungeon_as_string = ""

@@ -10,4 +10,5 @@ func emit_interactable_cursor(should_lock: bool):
 
 signal player_start_position(position)
 func emit_player_start_position(position):
+	print(position)
 	player_start_position.emit(position)

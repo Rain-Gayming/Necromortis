@@ -9,6 +9,8 @@ extends Node
 @export var current_state: State
 @export var states: Array[State]
 
+func _ready():
+	swap_state(IdleState)
 
 func _process(_delta: float) -> void:
 	if entity_manager.stat_manager.is_dead:

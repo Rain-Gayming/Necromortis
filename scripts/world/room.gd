@@ -78,6 +78,7 @@ func start_room():
 		door.has_been_triggered = true
 
 	for spawner in spawners:
-		spawner.spawn_enemy()
+		if  randf_range(0, 1) > 0.55:
+			spawner.spawn_enemy()
 	
 	has_started = true

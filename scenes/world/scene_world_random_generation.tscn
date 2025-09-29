@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://cfj38jpfpclko"]
+
+[ext_resource type="Script" uid="uid://doxlxvbilq8w" path="res://scripts/world/random_generation.gd" id="1_at4ts"]
+[ext_resource type="PackedScene" uid="uid://c554t8h4krj5n" path="res://scenes/testing/scene_test_room.tscn" id="2_dtd2c"]
+
+[node name="RandomGenerator" type="Node2D"]
+script = ExtResource("1_at4ts")
+rooms = Array[PackedScene]([ExtResource("2_dtd2c")])

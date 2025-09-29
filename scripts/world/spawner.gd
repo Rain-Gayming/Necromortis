@@ -2,7 +2,7 @@ class_name Spawner
 extends Node2D
 
 @export var debug_sprite: Sprite2D
-@export var enemy_to_spawn: PackedScene
+@export var possible_enemies: Array[PackedScene]
 @export var room: Room
 @export var enemy: Node2D
 @export var has_spawned := false
@@ -24,7 +24,7 @@ func _process(delta):
 		has_counted_enemy_death = true
 
 func spawn_enemy():
-	var new_enemy = enemy_to_spawn.instantiate()
+	var new_enemy = possible_enemies.pick_random().instantiate() 
 		
 	# play puff effect
 	puff_effect.visible = true

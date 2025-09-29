@@ -1,12 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://v0w2yarcug6o"]
+[gd_scene load_steps=6 format=3 uid="uid://v0w2yarcug6o"]
 
 [ext_resource type="Script" uid="uid://driwvxvuqrcew" path="res://scripts/world/spawner.gd" id="1_nekus"]
 [ext_resource type="Texture2D" uid="uid://hx2bd0fetq7t" path="res://assets/sprites/enemies/skeleton_spearman/sprite_enemy_skeleton_old.png" id="1_sm5lk"]
+[ext_resource type="PackedScene" uid="uid://b2veb53cldpvc" path="res://scenes/entities/enemies/scene_enemy_skeleton_mage.tscn" id="2_isfbd"]
+[ext_resource type="PackedScene" uid="uid://ib206apdc4v" path="res://scenes/entities/enemies/scene_enemy_skeleton_spearman.tscn" id="3_8piyq"]
 [ext_resource type="PackedScene" uid="uid://bcodexdk0xoka" path="res://scenes/effects/scene_effect_puff.tscn" id="3_wb370"]
 
 [node name="spawner" type="Node2D" node_paths=PackedStringArray("debug_sprite", "puff_effect")]
 script = ExtResource("1_nekus")
 debug_sprite = NodePath("debug_sprite")
+possible_enemies = Array[PackedScene]([ExtResource("2_isfbd"), ExtResource("3_8piyq")])
 puff_effect = NodePath("puff")
 
 [node name="debug_sprite" type="Sprite2D" parent="."]

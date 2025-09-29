@@ -351,3 +351,10 @@
 ## **World:**
 
 - **added rendering of randomly generated dungeons**
+- **dungeons now have randomly spawning enemies**
+
+## **Gameplay:**
+
+### **Entities:**
+
+- **casting entities can no longer cast after death**

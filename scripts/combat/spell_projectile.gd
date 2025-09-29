@@ -56,6 +56,9 @@ func _on_area_area_entered(area:Area2D) -> void:
 
 	# for each entity in the world
 	for entity in get_tree().get_nodes_in_group("entity"):
+		if entity.is_in_group("player") and player_spawned:
+			return
+
 		trigger_effects(entity.entity_manager, false)
 		if should_destroy:
 			queue_free()
@@ -64,7 +67,11 @@ func _on_area_area_entered(area:Area2D) -> void:
 		if area.entity_manager.stat_manager.is_dead:
 			return
 
-		despawn(area)	
+		despawn(area)
+	if area.is_in_group("projectile"):
+		if area.get_parent().player_spawned and player_spawned:
+			return
+		area.get_parent().queue_free()
 
 func trigger_effects(entity: EntityManager, ignore_range: bool):
 	for effect in spell.effects:

@@ -1,9 +1,7 @@
-[gd_scene load_steps=5 format=4 uid="uid://ct8nlu824d106"]
+[gd_scene load_steps=3 format=4 uid="uid://ct8nlu824d106"]
 
 [ext_resource type="TileSet" uid="uid://b65u2fgy44vra" path="res://assets/sprites/tiles/tile_sets.tres" id="1_b8tyl"]
-[ext_resource type="PackedScene" uid="uid://c554t8h4krj5n" path="res://scenes/testing/scene_test_room.tscn" id="2_a573o"]
 [ext_resource type="PackedScene" uid="uid://bd1i47x110gjt" path="res://scenes/entities/scene_entity_player.tscn" id="2_lyvul"]
-[ext_resource type="Script" uid="uid://doxlxvbilq8w" path="res://scripts/world/random_generation.gd" id="3_0waap"]
 
 [node name="tilemap_test" type="Node2D"]
 metadata/_edit_horizontal_guides_ = [0.0]
@@ -16,7 +14,3 @@ tile_set = ExtResource("1_b8tyl")
 
 [node name="player" parent="." instance=ExtResource("2_lyvul")]
 z_index = 4
-
-[node name="RandomGenerator" type="Node2D" parent="."]
-script = ExtResource("3_0waap")
-rooms = Array[PackedScene]([ExtResource("2_a573o")])

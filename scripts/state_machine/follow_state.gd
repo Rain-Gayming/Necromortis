@@ -14,14 +14,14 @@ func run() -> void:
 	target = entity_manager.target
 	
 	if not target:
-		# print(character_body.name + " has no target")
+		entity_manager.state_machine.swap_state(IdleState)	
 		return
 
 	sprite.play("walking")		
 	
 	var distance_to_target = global_position.distance_to(target.global_position) 
 	if target.is_in_group("player"):
-		if distance_to_target < entity_manager.entity_stats.attack_range:
+		if distance_to_target <= entity_manager.entity_stats.attack_range:
 			raycast.target_position = target.global_position
 			
 
