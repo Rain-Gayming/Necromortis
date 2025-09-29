@@ -1,19 +1,28 @@
 class_name RandomGenerator
 extends Node
 
+@export_group("Assets")
+@export var rooms: Array[PackedScene]
+
+@export_group("Constraints")
 @export var dimensions: Vector2i = Vector2i(7,5)
-@export var dungeon: Array
 @export var start: Vector2i = Vector2i(3, 0)
 @export var critical_path_length: int = 13
-@export var branches: int = 3
 @export var branch_length: Vector2i = Vector2i(1,4)
+@export var branches: int = 3
+
+@export_group("Tracking Debug")
+@export var dungeon: Array
 @export var branch_canidates: Array[Vector2i]
+
+
 func _ready() -> void:
 	initialize_dungeon()
 	
 	place_entrance()
 	generate_path(start, critical_path_length, "C")
 	generate_branches()
+	render_paths()
 
 	print_dungeon()
 
@@ -52,6 +61,7 @@ func generate_path(from: Vector2i, length: int, marker: String) -> bool:
 					branch_canidates.append(current)
 
 				if generate_path(current, length - 1, "C"):
+
 					return true	
 				else:
 					branch_canidates.erase(current)
@@ -71,6 +81,14 @@ func generate_branches():
 		else:
 			branch_canidates.erase(canidate)
 
+
+func render_paths():
+	for x in dimensions.x:
+		for y in dimensions.y:
+			if dungeon[x][y]:
+				var new_room: Node2D
+				new_room = rooms[0].instantiate()
+				get_tree().current_scene.add_child(new_room)
 
 
 func print_dungeon():
