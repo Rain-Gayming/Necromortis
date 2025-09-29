@@ -23,7 +23,7 @@ extends Node
 
 func _ready() -> void:
 	current_health = max_health
-
+	current_mana = max_mana  
 
 func damage_main_stat(main_stat: EnumManager.MainStat, damage: int):
 	match main_stat:

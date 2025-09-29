@@ -4,6 +4,7 @@ extends CombatManager
 @export var player_movement: PlayerMovement  
 @export var attack_point: Node2D
 @export var player_weapon_holder: Node2D
+@export var stat_manager: StatManager
 
 @export_group("Spell Specific")
 @export var current_spell: Spell
@@ -28,17 +29,19 @@ func attack() -> void:
 
 	# spawns a new projectile
 	if current_spell:
-		var spawned_projectile: Projectile 
-		spawned_projectile = spell_projectile_scene.instantiate()
-		spawned_projectile.spell = current_spell
+		var mana_cost = current_spell.calculate_mana_cost()
+		if stat_manager.current_mana >= mana_cost:
+			var spawned_projectile: Projectile 
+			spawned_projectile = spell_projectile_scene.instantiate()
+			spawned_projectile.spell = current_spell
 
 
-		current_spell.calculate_mana_cost()
-		# gets the projectiles direction based off the spawn point and the mouses position
-		spawned_projectile.direction = attack_direction 
-		spawned_projectile.player_spawned = true
-		# sets the projectiles position to the spawn point
-		spawned_projectile.global_position = attack_point.global_position
+			stat_manager.current_mana -= mana_cost 
+			# gets the projectiles direction based off the spawn point and the mouses position
+			spawned_projectile.direction = attack_direction 
+			spawned_projectile.player_spawned = true
+			# sets the projectiles position to the spawn point
+			spawned_projectile.global_position = attack_point.global_position
 
-		# renders the projectile
-		get_tree().current_scene.add_child(spawned_projectile)
+			# renders the projectile
+			get_tree().current_scene.add_child(spawned_projectile)

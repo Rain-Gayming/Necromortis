@@ -363,6 +363,7 @@
 
 - **player can now die causing the world to reset**
 - **health bar added**
+- **mana system is being used now**
 
 ### **Magic:**
 

@@ -168,11 +168,12 @@ test_item = SubResource("Resource_diu3e")
 container_ui = NodePath("../../user_interface/ui_inventory")
 metadata/_custom_type_script = "uid://3kgcmfdjgooo"
 
-[node name="player_combat_manager" type="Node2D" parent="player_entity_manager" node_paths=PackedStringArray("player_movement", "attack_point", "player_weapon_holder") groups=["player"]]
+[node name="player_combat_manager" type="Node2D" parent="player_entity_manager" node_paths=PackedStringArray("player_movement", "attack_point", "player_weapon_holder", "stat_manager") groups=["player"]]
 script = ExtResource("9_pdlmq")
 player_movement = NodePath("../..")
 attack_point = NodePath("player_weapon_holder/attack_point")
 player_weapon_holder = NodePath("player_weapon_holder")
+stat_manager = NodePath("../stat_manager")
 spell_projectile_scene = ExtResource("10_527fh")
 projectile_scene = ExtResource("11_ow4gm")
 
@@ -192,6 +193,7 @@ parent = NodePath("../..")
 sprite = NodePath("../../player_sprite")
 entity_manager = NodePath("..")
 max_health = 15.0
+max_mana = 250.0
 damage_ui = ExtResource("14_fh725")
 
 [node name="user_interface" type="Control" parent="."]
@@ -627,10 +629,10 @@ render_length = 1.25
 
 [node name="health_bar" type="Control" parent="user_interface"]
 anchors_preset = 0
-offset_left = -217.0
-offset_top = 124.0
-offset_right = -88.0
-offset_bottom = 138.0
+offset_left = -210.0
+offset_top = 125.0
+offset_right = -81.0
+offset_bottom = 139.0
 
 [node name="health_bar" type="ProgressBar" parent="user_interface/health_bar" node_paths=PackedStringArray("stat_manager")]
 layout_mode = 1
@@ -649,15 +651,51 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_8y3g2")
 value = 48.68
 script = ExtResource("27_5wmp1")
 stat_manager = NodePath("../../../player_entity_manager/stat_manager")
+is_health = true
 
 [node name="Label" type="Label" parent="user_interface/health_bar"]
 layout_mode = 0
-offset_left = -49.0
+offset_left = -53.0
 offset_top = -1.0
-offset_right = -2.0
+offset_right = -1.0
 offset_bottom = 15.0
 theme_override_constants/outline_size = 5
-text = "Health:"
+text = "Health :"
+
+[node name="mana_bar" type="Control" parent="user_interface"]
+anchors_preset = 0
+offset_left = 75.0
+offset_top = 125.0
+offset_right = 204.0
+offset_bottom = 139.0
+
+[node name="bar" type="ProgressBar" parent="user_interface/mana_bar" node_paths=PackedStringArray("stat_manager")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -1.0
+offset_right = 4.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+theme_override_styles/background = SubResource("StyleBoxFlat_5wmp1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8y3g2")
+value = 48.68
+script = ExtResource("27_5wmp1")
+stat_manager = NodePath("../../../player_entity_manager/stat_manager")
+is_mana = true
+
+[node name="Label" type="Label" parent="user_interface/mana_bar"]
+layout_mode = 0
+offset_left = 141.0
+offset_top = -1.0
+offset_right = 191.0
+offset_bottom = 15.0
+theme_override_constants/outline_size = 5
+text = ": Mana"
 
 [node name="cursor" type="Node2D" parent="user_interface" node_paths=PackedStringArray("cursor_sprite")]
 top_level = true
