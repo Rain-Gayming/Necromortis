@@ -46,6 +46,7 @@ func change_health(change: float) -> void:
 
 	current_health += change 
 
+
 	var floating_damage = damage_ui.instantiate()
 	floating_damage.global_position = parent.global_position
 	floating_damage.damage = change 

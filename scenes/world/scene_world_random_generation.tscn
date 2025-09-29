@@ -11,5 +11,10 @@
 script = ExtResource("1_at4ts")
 rooms = Array[PackedScene]([ExtResource("2_dtd2c")])
 upgrade_scene = ExtResource("3_1fb2l")
+dimensions = Vector2i(10, 8)
+critical_path_length = 15
+branch_length = Vector2i(1, 8)
+branches = 6
 mid_room_upgrades = Array[ExtResource("4_niemx")]([ExtResource("5_xe8x0"), ExtResource("6_niemx")])
-max_mid_room_upgrades = 2
+max_mid_room_upgrades = 3
+mid_room_upgrades_change = 0.075

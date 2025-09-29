@@ -96,8 +96,8 @@ func generate_path(from: Vector2i, length: int, marker: int) -> bool:
 func generate_branches():
 	var branches_created = 0
 	var canidate: Vector2i
-
-	while branches_created < branches and branch_canidates.size():
+	var rand_branch_amount = randi_range(0, branches)
+	while branches_created < rand_branch_amount and branch_canidates.size():
 		canidate = branch_canidates[randi_range(0, branch_canidates.size() - 1)]
 		if generate_path(canidate, randi_range(branch_length.x, branch_length.y ), (branches_created + 1)):
 			branches_created += 1

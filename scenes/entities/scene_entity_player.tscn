@@ -189,8 +189,9 @@ visible = false
 scale = Vector2(0.525, 0.525)
 texture = ExtResource("12_fxsl8")
 
-[node name="stat_manager" type="Node" parent="player_entity_manager" node_paths=PackedStringArray("parent", "sprite", "entity_manager")]
+[node name="stat_manager" type="Node" parent="player_entity_manager" node_paths=PackedStringArray("out_of_combat_timer", "parent", "sprite", "entity_manager")]
 script = ExtResource("14_kxgsp")
+out_of_combat_timer = NodePath("out_of_combat_timer")
 parent = NodePath("../..")
 sprite = NodePath("../../player_sprite")
 entity_manager = NodePath("..")
@@ -207,6 +208,9 @@ autostart = true
 [node name="health_regen_timer" type="Timer" parent="player_entity_manager/stat_manager"]
 wait_time = 2.5
 autostart = true
+
+[node name="out_of_combat_timer" type="Timer" parent="player_entity_manager/stat_manager"]
+wait_time = 5.0
 
 [node name="hitbox" type="Area2D" parent="." node_paths=PackedStringArray("entity_manager") groups=["player"]]
 script = ExtResource("28_2ctvp")
@@ -812,4 +816,5 @@ wait_time = 5.0
 [connection signal="animation_finished" from="walk_effect" to="." method="_on_walk_effect_animation_finished"]
 [connection signal="timeout" from="player_entity_manager/stat_manager/mana_regen_timer" to="player_entity_manager/stat_manager" method="_on_mana_regen_timer_timeout"]
 [connection signal="timeout" from="player_entity_manager/stat_manager/health_regen_timer" to="player_entity_manager/stat_manager" method="_on_health_regen_timer_timeout"]
+[connection signal="timeout" from="player_entity_manager/stat_manager/out_of_combat_timer" to="player_entity_manager/stat_manager" method="_on_out_of_combat_timer_timeout"]
 [connection signal="timeout" from="user_interface/upgrade_popup/fade_timer" to="user_interface/upgrade_popup" method="_on_timer_timeout"]

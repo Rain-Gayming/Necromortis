@@ -353,6 +353,9 @@
 - **added rendering of randomly generated dungeons**
 - **dungeons now have randomly spawning enemies**
 - **dungeons now have a random change to spawn an upgrade**
+- **made dungeons bigger (7x5 -> 10x8)**
+- **made loot rooms more common (1 at 0.05 -> 3 at 0.075)**
+- **added more "branches" to dungeons (3 at a max length of 4 -> 6 at a max length of 8)**
 
 ## **Gameplay:**
 
@@ -369,6 +372,7 @@
 - **upped base health to 75 from 25**
 - **upped based mana from 250 to 500**
 - **added upgradable health, mana, health regen and mana regen**
+- **made stats regen faster while out of combat, tracker for how long you need to be out of combat for might need tweaking**
 
 ### **Magic:**
 
