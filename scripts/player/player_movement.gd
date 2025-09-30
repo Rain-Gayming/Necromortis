@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var movement_speed: float
 @export var sprite: AnimatedSprite2D
 @export var dust_effect: AnimatedSprite2D
+@export var combat_manager: PlayerCombatManager
 var has_flipped: bool
 
 func _ready():
@@ -14,6 +15,9 @@ func player_start_update(new_position: Vector2i):
 	print(new_position)
 
 func _process(delta: float) -> void:
+	if combat_manager.is_attacking: 
+		return
+
 	var direction = Input.get_vector("movement_left", "movement_right", "movement_up", "movement_down")
 		
 	if direction.x < 0:
@@ -34,3 +38,9 @@ func _process(delta: float) -> void:
 
 func _on_walk_effect_animation_finished() -> void:
 	dust_effect.visible = false
+
+
+func _on_player_sprite_animation_finished() -> void:
+	if sprite.animation == "melee_attack":
+		combat_manager.is_attacking = false
+		combat_manager.melee_attack_box.set_deferred("disabled", false)	

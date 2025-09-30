@@ -17,4 +17,4 @@ branch_length = Vector2i(1, 8)
 branches = 6
 mid_room_upgrades = Array[ExtResource("4_niemx")]([ExtResource("5_xe8x0"), ExtResource("6_niemx")])
 max_mid_room_upgrades = 3
-mid_room_upgrades_change = 0.075
+mid_room_upgrades_change = 0.1

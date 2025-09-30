@@ -9,12 +9,13 @@ extends Node2D
 @export var enemies_left: int
 @export var has_started := false
 @export var has_cleared := false
-@export var is_starting_room: bool
+
+@export var is_special_room: bool
 func _ready() -> void:
 
 	for child in get_children():
 		if child.name == "doors":
-			if is_starting_room:
+			if is_special_room:
 				child.queue_free()	
 				return
 		
@@ -27,7 +28,7 @@ func _ready() -> void:
 					doors[i].queue_free()
 		
 		if child.name == "spawners":
-			if is_starting_room:
+			if is_special_room:
 				child.queue_free()	
 				return
 		
@@ -36,7 +37,7 @@ func _ready() -> void:
 				spawner.room = self
 		
 		if child.name == "shrouds":
-			if is_starting_room:
+			if is_special_room:
 				child.queue_free()	
 				return
 			child.visible = true
@@ -46,7 +47,7 @@ func _process(delta):
 	if not has_started:
 		return
 
-	if is_starting_room:
+	if is_special_room:
 		return
 
 	if remove_shroud:
@@ -65,7 +66,7 @@ func _process(delta):
 		has_cleared = true
 
 func start_room():
-	if is_starting_room:
+	if is_special_room:
 		return
 
 	remove_shroud = true

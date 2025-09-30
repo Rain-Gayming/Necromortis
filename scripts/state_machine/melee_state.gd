@@ -12,9 +12,9 @@ func _on_sprite_animation_finished() -> void:
 
 func _on_sprite_frame_changed() -> void:
 	if entity_sprite.frame == 6 or entity_sprite.frame == 7:
-		hit_box.process_mode = Node.PROCESS_MODE_ALWAYS
+		hit_box.set_deferred("disabled", false)	
 	else:
-		hit_box.process_mode = Node.PROCESS_MODE_DISABLED
+		hit_box.set_deferred("disabled", true)	
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area is not HitBox:

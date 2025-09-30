@@ -115,7 +115,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_78k1o"]
-size = Vector2(52, 20)
+size = Vector2(30, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7mh00"]
 size = Vector2(58, 3)
@@ -130,6 +130,7 @@ sprite_frames = SubResource("SpriteFrames_xobnw")
 animation = &"open"
 
 [node name="door_collider" type="CollisionShape2D" parent="."]
+position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_78k1o")
 disabled = true
 

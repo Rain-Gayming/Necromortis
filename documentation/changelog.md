@@ -384,3 +384,11 @@
 ## UI:
 
 - **added ui for picking up upgrades**
+
+---
+
+--- **30.09.25** ---
+
+## **Combat:**
+
+- **added melee attacks**

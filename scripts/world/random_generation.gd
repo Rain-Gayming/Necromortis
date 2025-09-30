@@ -81,7 +81,7 @@ func generate_path(from: Vector2i, length: int, marker: int) -> bool:
 					branch_canidates.append(current)
 
 				if generate_path(current, length - 1, 1):
-					if mid_room_upgrades.size() < max_mid_room_upgrades:
+					if mid_room_upgrades_at.size() < max_mid_room_upgrades:
 						if mid_room_upgrades_change >= randf_range(0, 1):
 							max_mid_room_upgrades += 1	
 							mid_room_upgrades_at.push_front(current)		
@@ -111,8 +111,8 @@ func render_paths():
 			if dungeon[x][y]:
 				var new_room: Room 
 				new_room = rooms[0].instantiate()
-				if Vector2i(x,y) == start:
-					new_room.is_starting_room = true
+				if Vector2i(x,y) == start or mid_room_upgrades_at.has(Vector2i(x,y)):
+					new_room.is_special_room = true
 				
 				for i in 4:
 					match i:
