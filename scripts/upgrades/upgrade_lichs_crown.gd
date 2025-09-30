@@ -14,9 +14,9 @@ func trigger(player_manager: PlayerManager):
 func get_description() -> String:
 
 	var description = "A crown of an old lich,
-		+ [d] damage
-		- [c] spell cost
-		+ [r] base spell range" 
++ [d] damage
+- [c] spell cost
++ [r] base spell range" 
 
 	description = description.replace("[d]", str(spell_dmg_buff))
 	description = description.replace("[c]", str(spell_cost_buff))

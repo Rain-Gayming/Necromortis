@@ -8,7 +8,8 @@ script = ExtResource("1_25iyq")
 spell_dmg_buff = 2.5
 spell_cost_buff = 5.0
 upgrade_name = "Wizard's Wand"
-upgrade_description = "+ [d] spell damage
-- [c] spell cost"
+upgrade_description = "The wand of a long dead wizard,
++ 2.5 damage
+- 5.0 spell cost"
 upgrade_icon = ExtResource("2_qshyh")
 metadata/_custom_type_script = "uid://cev0f68ga0y61"

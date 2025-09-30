@@ -13,8 +13,8 @@ func trigger(player_manager: PlayerManager):
 func get_description() -> String:
 
 	var description = "The wand of a long dead wizard,
-		+ [d] damage
-		- [c] spell cost" 
++ [d] damage
+- [c] spell cost" 
 
 	description = description.replace("[d]", str(spell_dmg_buff))
 	description = description.replace("[c]", str(spell_cost_buff))
