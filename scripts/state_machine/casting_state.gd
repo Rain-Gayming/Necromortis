@@ -23,6 +23,8 @@ func run() -> void:
 func _on_cast_timer_timeout() -> void:
 	if not can_cast:
 		return
+	if entity_manager.stat_manager.is_dead:
+		return
 	
 	has_run = false
 
