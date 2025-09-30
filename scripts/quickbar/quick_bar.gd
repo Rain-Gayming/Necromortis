@@ -24,6 +24,9 @@ func _process(_delta):
 		set_slot_icon_selected(4)
 
 func set_slot_icon_selected(id: int):
+	if quick_slots[id].slottable == null:
+		return
+	
 	quickslot_label.render(quick_slots[id].slottable.spell.spell_name)
 	for slot in  background_slots:
 		slot.texture = slot_default_icon

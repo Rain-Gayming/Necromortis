@@ -63,7 +63,7 @@ func attack() -> void:
 				# renders the projectile
 				get_tree().current_scene.add_child(spawned_projectile)
 
-	if is_attack_melee:
+	if is_attack_melee and not is_attacking:
 		is_attacking = true	
 		melee_attack_box.set_deferred("disabled", false)	
 		sprite.play("melee_attack")
