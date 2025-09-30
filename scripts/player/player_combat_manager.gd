@@ -1,13 +1,19 @@
 class_name PlayerCombatManager
 extends CombatManager 
 
+@export_group("References")
 @export var player_movement: PlayerMovement  
 @export var attack_point: Node2D
 @export var player_weapon_holder: Node2D
 @export var stat_manager: StatManager
 @export var sprite: AnimatedSprite2D
+
+@export_group("Attack")
 @export var is_attacking: bool
+
+@export_group("Melee")
 @export var melee_attack_box: CollisionShape2D 
+@export var melee_attack_timer: Timer
 
 @export_group("Spell Specific")
 @export var current_spell: Spell
@@ -65,7 +71,8 @@ func attack() -> void:
 
 	if is_attack_melee and not is_attacking:
 		is_attacking = true	
-		melee_attack_box.set_deferred("disabled", false)	
+		melee_attack_box.set_deferred("disabled", false)
+		melee_attack_timer.start()
 		sprite.play("melee_attack")
 
 
@@ -79,3 +86,8 @@ func _on_attack_box_area_entered(area: Area2D) -> void:
 		return
 
 	area.entity_manager.stat_manager.change_health(-15)
+
+
+func _on_melee_attack_timer_timeout() -> void:
+	melee_attack_box.set_deferred("disabled", true)
+	is_attacking = false

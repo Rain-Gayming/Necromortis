@@ -97,6 +97,9 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdfm6"]
+size = Vector2(17, 26)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_5tfjd"]
 radius = 7.0
 
@@ -132,21 +135,21 @@ shadow_size = 5
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8y3g2"]
 bg_color = Color(0.21176471, 0.18431373, 0.23921569, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdfm6"]
-size = Vector2(17, 26)
-
-[node name="player" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "dust_effect", "combat_manager") groups=["player"]]
+[node name="player" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "dust_effect", "to_flip", "combat_manager") groups=["player"]]
 script = ExtResource("1_3hm5d")
 movement_speed = 150.0
-sprite = NodePath("player_sprite")
-dust_effect = NodePath("walk_effect")
+sprite = NodePath("to_flip/player_sprite")
+dust_effect = NodePath("to_flip/walk_effect")
+to_flip = NodePath("to_flip")
 combat_manager = NodePath("player_entity_manager/player_combat_manager")
 
 [node name="camera" type="Camera2D" parent="." groups=["player"]]
 position = Vector2(0, 1)
 zoom = Vector2(3.5, 3.5)
 
-[node name="player_sprite" type="AnimatedSprite2D" parent="." groups=["player"]]
+[node name="to_flip" type="Node2D" parent="."]
+
+[node name="player_sprite" type="AnimatedSprite2D" parent="to_flip" groups=["player"]]
 y_sort_enabled = true
 sprite_frames = ExtResource("2_yw3xw")
 animation = &"melee_attack"
@@ -154,12 +157,22 @@ autoplay = "idle"
 frame = 3
 frame_progress = 1.0
 
-[node name="walk_effect" type="AnimatedSprite2D" parent="."]
+[node name="walk_effect" type="AnimatedSprite2D" parent="to_flip"]
 visible = false
 sprite_frames = SubResource("SpriteFrames_vqdy2")
 animation = &"puff"
 frame = 5
 frame_progress = 0.48410645
+
+[node name="attack_box" type="Area2D" parent="to_flip" node_paths=PackedStringArray("entity_manager") groups=["player"]]
+position = Vector2(19, 1)
+script = ExtResource("28_2ctvp")
+entity_manager = NodePath("../../player_entity_manager")
+
+[node name="collider" type="CollisionShape2D" parent="to_flip/attack_box" groups=["player"]]
+position = Vector2(-4.5, 0)
+shape = SubResource("RectangleShape2D_qdfm6")
+disabled = true
 
 [node name="collider" type="CollisionShape2D" parent="." groups=["player"]]
 position = Vector2(1, 6)
@@ -177,14 +190,15 @@ test_item = SubResource("Resource_diu3e")
 container_ui = NodePath("../../user_interface/ui_inventory")
 metadata/_custom_type_script = "uid://3kgcmfdjgooo"
 
-[node name="player_combat_manager" type="Node2D" parent="player_entity_manager" node_paths=PackedStringArray("player_movement", "attack_point", "player_weapon_holder", "stat_manager", "sprite", "melee_attack_box", "entity_manager") groups=["player"]]
+[node name="player_combat_manager" type="Node2D" parent="player_entity_manager" node_paths=PackedStringArray("player_movement", "attack_point", "player_weapon_holder", "stat_manager", "sprite", "melee_attack_box", "melee_attack_timer", "entity_manager") groups=["player"]]
 script = ExtResource("9_pdlmq")
 player_movement = NodePath("../..")
 attack_point = NodePath("player_weapon_holder/attack_point")
 player_weapon_holder = NodePath("player_weapon_holder")
 stat_manager = NodePath("../stat_manager")
-sprite = NodePath("../../player_sprite")
-melee_attack_box = NodePath("../../attack_box/collider")
+sprite = NodePath("../../to_flip/player_sprite")
+melee_attack_box = NodePath("../../to_flip/attack_box/collider")
+melee_attack_timer = NodePath("melee_attack_timer")
 spell_projectile_scene = ExtResource("10_527fh")
 projectile_scene = ExtResource("11_ow4gm")
 entity_manager = NodePath("..")
@@ -199,11 +213,14 @@ visible = false
 scale = Vector2(0.525, 0.525)
 texture = ExtResource("12_fxsl8")
 
+[node name="melee_attack_timer" type="Timer" parent="player_entity_manager/player_combat_manager"]
+wait_time = 0.5
+
 [node name="stat_manager" type="Node" parent="player_entity_manager" node_paths=PackedStringArray("out_of_combat_timer", "parent", "sprite", "entity_manager")]
 script = ExtResource("14_kxgsp")
 out_of_combat_timer = NodePath("out_of_combat_timer")
 parent = NodePath("../..")
-sprite = NodePath("../../player_sprite")
+sprite = NodePath("../../to_flip/player_sprite")
 entity_manager = NodePath("..")
 base_health = 75.0
 base_health_regeneration = 2.5
@@ -823,25 +840,16 @@ vertical_alignment = 1
 [node name="fade_timer" type="Timer" parent="user_interface/upgrade_popup"]
 wait_time = 5.0
 
-[node name="attack_box" type="Area2D" parent="." node_paths=PackedStringArray("entity_manager") groups=["player"]]
-position = Vector2(19, 1)
-script = ExtResource("28_2ctvp")
-entity_manager = NodePath("../player_entity_manager")
-
-[node name="collider" type="CollisionShape2D" parent="attack_box" groups=["player"]]
-position = Vector2(-4.5, 0)
-shape = SubResource("RectangleShape2D_qdfm6")
-disabled = true
-
 [node name="Entity" type="CharacterBody2D" parent="." node_paths=PackedStringArray("entity_manager") groups=["player"]]
 script = ExtResource("32_qdfm6")
 entity_manager = NodePath("../player_entity_manager")
 metadata/_custom_type_script = "uid://b32kupgetjqd0"
 
-[connection signal="animation_finished" from="player_sprite" to="." method="_on_player_sprite_animation_finished"]
-[connection signal="animation_finished" from="walk_effect" to="." method="_on_walk_effect_animation_finished"]
+[connection signal="animation_finished" from="to_flip/player_sprite" to="." method="_on_player_sprite_animation_finished"]
+[connection signal="animation_finished" from="to_flip/walk_effect" to="." method="_on_walk_effect_animation_finished"]
+[connection signal="area_entered" from="to_flip/attack_box" to="player_entity_manager/player_combat_manager" method="_on_attack_box_area_entered"]
+[connection signal="timeout" from="player_entity_manager/player_combat_manager/melee_attack_timer" to="player_entity_manager/player_combat_manager" method="_on_melee_attack_timer_timeout"]
 [connection signal="timeout" from="player_entity_manager/stat_manager/mana_regen_timer" to="player_entity_manager/stat_manager" method="_on_mana_regen_timer_timeout"]
 [connection signal="timeout" from="player_entity_manager/stat_manager/health_regen_timer" to="player_entity_manager/stat_manager" method="_on_health_regen_timer_timeout"]
 [connection signal="timeout" from="player_entity_manager/stat_manager/out_of_combat_timer" to="player_entity_manager/stat_manager" method="_on_out_of_combat_timer_timeout"]
 [connection signal="timeout" from="user_interface/upgrade_popup/fade_timer" to="user_interface/upgrade_popup" method="_on_timer_timeout"]
-[connection signal="area_entered" from="attack_box" to="player_entity_manager/player_combat_manager" method="_on_attack_box_area_entered"]

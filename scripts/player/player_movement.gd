@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var movement_speed: float
 @export var sprite: AnimatedSprite2D
 @export var dust_effect: AnimatedSprite2D
+@export var to_flip: Node2D
 @export var combat_manager: PlayerCombatManager
 var has_flipped: bool
 
@@ -24,7 +25,11 @@ func _process(delta: float) -> void:
 		has_flipped = true
 	elif direction.x > 0:
 		has_flipped = false
-	sprite.flip_h = has_flipped
+	
+	if has_flipped:
+		to_flip.scale.x = -1
+	else:
+		to_flip.scale.x = 1
 	
 	if direction.x != 0.0 or direction.y != 0:
 		sprite.play("walking_horizontal")
@@ -38,9 +43,3 @@ func _process(delta: float) -> void:
 
 func _on_walk_effect_animation_finished() -> void:
 	dust_effect.visible = false
-
-
-func _on_player_sprite_animation_finished() -> void:
-	if sprite.animation == "melee_attack":
-		combat_manager.is_attacking = false
-		combat_manager.melee_attack_box.set_deferred("disabled", false)	
