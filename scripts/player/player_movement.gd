@@ -9,7 +9,7 @@ extends CharacterBody2D
 var has_flipped: bool
 
 func _ready():
-	player_start_update(RandomGeneration.start * (16 * 16))
+	SignalManager.player_start_position.connect(player_start_update)
 
 func player_start_update(new_position: Vector2i):
 	position = new_position

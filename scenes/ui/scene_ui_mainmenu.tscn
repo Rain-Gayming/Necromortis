@@ -1,0 +1,101 @@
+[gd_scene load_steps=7 format=3 uid="uid://bo5g08ct0yhts"]
+
+[ext_resource type="Script" uid="uid://ighew5wrv1ns" path="res://scripts/ui/main_menu.gd" id="1_h5kvn"]
+[ext_resource type="PackedScene" uid="uid://ct8nlu824d106" path="res://scenes/world/scene_world_dungeon.tscn" id="2_0ngpu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5tcqq"]
+bg_color = Color(0.18039216, 0.14117648, 0.1882353, 1)
+shadow_size = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ngpu"]
+bg_color = Color(0.13725491, 0.09803922, 0.12941177, 1)
+shadow_size = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h5kvn"]
+bg_color = Color(0.21176471, 0.18431373, 0.23921569, 1)
+shadow_size = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5st10"]
+bg_color = Color(0.2509804, 0.23529412, 0.28627452, 1)
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.2509804, 0.23529412, 0.28627452, 1)
+
+[node name="main_menu" type="Control"]
+z_index = 4096
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h5kvn")
+world_scene = ExtResource("2_0ngpu")
+
+[node name="background" type="ColorRect" parent="."]
+z_index = 4096
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13725491, 0.09803922, 0.12941177, 1)
+
+[node name="name" type="Label" parent="."]
+z_index = 4096
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -237.0
+offset_top = 157.0
+offset_right = 237.0
+offset_bottom = 253.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 128
+text = "Necromotis"
+
+[node name="buttons" type="VBoxContainer" parent="."]
+z_index = 4096
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -298.0
+offset_top = -58.0
+offset_right = 298.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="play_button" type="Button" parent="buttons"]
+custom_minimum_size = Vector2(0, 85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_5tcqq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0ngpu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h5kvn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5st10")
+text = "Play"
+
+[node name="exit_button" type="Button" parent="buttons"]
+custom_minimum_size = Vector2(0, 85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_5tcqq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0ngpu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h5kvn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5st10")
+text = "Exit"
+
+[connection signal="pressed" from="buttons/play_button" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="buttons/exit_button" to="." method="_on_exit_button_pressed"]

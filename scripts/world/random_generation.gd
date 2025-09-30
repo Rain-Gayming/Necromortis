@@ -1,6 +1,7 @@
 extends Node
 
 @export_group("Assets")
+@export var world_timer: Timer
 @export var rooms: Array[PackedScene]
 @export var upgrade_scene: PackedScene
 
@@ -23,8 +24,14 @@ extends Node
 @export var mid_room_upgrades_at: Array[Vector2i] 
 
 func _ready() -> void:
-	new_world()	
+	SignalManager.play_game.connect(start_world_timer)
 
+func start_world_timer():
+	world_timer.start()
+
+func _on_timer_timeout() -> void:
+	new_world() 
+	world_timer.stop()
 
 func new_world():
 	for room in spawned_rooms:

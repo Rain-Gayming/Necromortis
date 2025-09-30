@@ -13,6 +13,10 @@ func emit_player_start_position(position):
 	print(position)
 	player_start_position.emit(position)
 
+signal play_game()
+func emit_play_game():
+	play_game.emit()
+
 signal open_upgrade_ui(upgrade)
 func emit_open_upgrade_ui(upgrade: Upgrade):
 	open_upgrade_ui.emit(upgrade)

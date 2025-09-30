@@ -7,8 +7,9 @@
 [ext_resource type="Resource" uid="uid://bsnqopxwoulhm" path="res://resources/upgrades/upgrade_wizards_wand.tres" id="5_xe8x0"]
 [ext_resource type="Resource" uid="uid://ccnio5gs2wlk6" path="res://resources/upgrades/upgrade_lichs_crown.tres" id="6_niemx"]
 
-[node name="random_generation" type="Node2D"]
+[node name="random_generation" type="Node2D" node_paths=PackedStringArray("world_timer")]
 script = ExtResource("1_at4ts")
+world_timer = NodePath("world_timer")
 rooms = Array[PackedScene]([ExtResource("2_dtd2c")])
 upgrade_scene = ExtResource("3_1fb2l")
 dimensions = Vector2i(10, 8)
@@ -18,3 +19,8 @@ branches = 6
 mid_room_upgrades = Array[ExtResource("4_niemx")]([ExtResource("5_xe8x0"), ExtResource("6_niemx")])
 max_mid_room_upgrades = 3
 mid_room_upgrades_change = 0.1
+
+[node name="world_timer" type="Timer" parent="."]
+wait_time = 0.25
+
+[connection signal="timeout" from="world_timer" to="." method="_on_timer_timeout"]
