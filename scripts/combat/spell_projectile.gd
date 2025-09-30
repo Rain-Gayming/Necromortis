@@ -48,11 +48,13 @@ func _on_area_area_entered(area:Area2D) -> void:
 		if area is HitBox and not area.is_in_group("player"):
 			first_hit_enemy = area.entity_manager
 		else:
+			projectile_despawn(area)
 			return
 	else:
 		if area is HitBox and area.is_in_group("player"):
 			first_hit_enemy = area.entity_manager
 		else:
+			projectile_despawn(area)
 			return
 	if first_hit_enemy:
 		trigger_effects(first_hit_enemy, true, entity_manager)
@@ -71,6 +73,8 @@ func _on_area_area_entered(area:Area2D) -> void:
 			return
 
 		despawn(area)
+
+func projectile_despawn(area: Area2D) -> void:
 	if area.is_in_group("projectile"):
 		if area.get_parent().player_spawned and player_spawned:
 			return

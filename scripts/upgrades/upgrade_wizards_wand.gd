@@ -1,3 +1,4 @@
+@tool
 class_name UpgradeWizardsWand
 extends Upgrade
 
@@ -10,9 +11,13 @@ func trigger(player_manager: PlayerManager):
 	print(player_manager.spell_dmg_buff)
 
 func get_description() -> String:
-	var description = base_upgrade_description
+
+	var description = "The wand of a long dead wizard,
+		+ [d] damage
+		- [c] spell cost" 
 
 	description = description.replace("[d]", str(spell_dmg_buff))
 	description = description.replace("[c]", str(spell_cost_buff))
 	
+	upgrade_description = description
 	return description

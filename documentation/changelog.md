@@ -389,6 +389,18 @@
 
 --- **30.09.25** ---
 
-## **Combat:**
+## **Gameplay:**
+
+### **Combat:**
 
 - **added melee attacks**
+- **fixed a bug where reviving spells will sometimes trigger early**
+- **fixed a bug where projectiles wont interact with each other**
+
+### **Player:**
+
+- **changed description on the wizards wand**
+
+### **Entities:**
+
+- **fixed a bug where casting enemies will attack while dead**
