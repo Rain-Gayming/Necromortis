@@ -9,7 +9,8 @@ func _ready() -> void:
 	SignalManager.interactable_cursor.connect(interactable_cursor)
 
 func _process(delta):
-	cursor_sprite.global_position = lerp(cursor_sprite.global_position, get_global_mouse_position(), 16.5 * delta)
+	var new_mouse_pos = get_global_mouse_position() - (cursor_sprite.size / 2)
+	cursor_sprite.global_position = new_mouse_pos 
 
 # intended for scaling or locking the cursor based on if an interactable object is hovered
 func interactable_cursor(_should_lock: bool):

@@ -404,3 +404,8 @@
 ### **Entities:**
 
 - **fixed a bug where casting enemies will attack while dead**
+
+## **UI:**
+
+- **added main menu**
+- **added pause menu**

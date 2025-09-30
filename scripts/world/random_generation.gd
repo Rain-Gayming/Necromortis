@@ -25,6 +25,16 @@ extends Node
 
 func _ready() -> void:
 	SignalManager.play_game.connect(start_world_timer)
+	SignalManager.exit_game.connect(exit_world)
+
+func exit_world():
+	for room in spawned_rooms:
+		room.queue_free()
+	
+	spawned_rooms.clear()
+	dungeon.clear()
+	branch_canidates.clear()
+	
 
 func start_world_timer():
 	world_timer.start()
@@ -35,7 +45,8 @@ func _on_timer_timeout() -> void:
 
 func new_world():
 	for room in spawned_rooms:
-		room.queue_free()
+		if room:
+			room.queue_free()
 	
 	spawned_rooms.clear()
 	dungeon.clear()
