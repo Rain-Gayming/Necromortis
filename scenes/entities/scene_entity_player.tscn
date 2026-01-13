@@ -33,7 +33,7 @@
 [ext_resource type="Script" uid="uid://ittlihu8etcy" path="res://scripts/ui/upgrade_ui.gd" id="31_8y3g2"]
 [ext_resource type="Script" uid="uid://p17clp53bil5" path="res://scripts/ui/pause_menu.gd" id="32_8gdys"]
 [ext_resource type="Script" uid="uid://b32kupgetjqd0" path="res://scripts/entities/entity.gd" id="32_qdfm6"]
-[ext_resource type="PackedScene" uid="uid://bo5g08ct0yhts" path="res://scenes/ui/scene_ui_main_menu.tscn" id="33_66nuf"]
+[ext_resource type="PackedScene" uid="uid://7wruittdkvu8" path="res://scenes/ui/scene_ui_main_menu.tscn" id="33_66nuf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5wmp1"]
 atlas = ExtResource("3_kxgsp")
@@ -216,7 +216,7 @@ test_item = SubResource("Resource_diu3e")
 container_ui = NodePath("../../user_interface/ui_inventory")
 metadata/_custom_type_script = "uid://3kgcmfdjgooo"
 
-[node name="player_combat_manager" type="Node2D" parent="player_entity_manager" node_paths=PackedStringArray("player_movement", "attack_point", "player_weapon_holder", "stat_manager", "sprite", "melee_attack_box", "melee_attack_timer", "entity_manager") groups=["player"]]
+[node name="player_combat_manager" type="Node2D" parent="player_entity_manager" node_paths=PackedStringArray("player_movement", "attack_point", "player_weapon_holder", "stat_manager", "sprite", "melee_attack_box", "melee_attack_timer", "magick_attack_timer", "entity_manager") groups=["player"]]
 script = ExtResource("9_pdlmq")
 player_movement = NodePath("../..")
 attack_point = NodePath("player_weapon_holder/attack_point")
@@ -225,6 +225,7 @@ stat_manager = NodePath("../stat_manager")
 sprite = NodePath("../../to_flip/player_sprite")
 melee_attack_box = NodePath("../../to_flip/attack_box/collider")
 melee_attack_timer = NodePath("melee_attack_timer")
+magick_attack_timer = NodePath("magic_attack_timer")
 spell_projectile_scene = ExtResource("10_527fh")
 projectile_scene = ExtResource("11_ow4gm")
 entity_manager = NodePath("..")
@@ -242,6 +243,9 @@ texture = ExtResource("12_fxsl8")
 [node name="melee_attack_timer" type="Timer" parent="player_entity_manager/player_combat_manager"]
 wait_time = 0.5
 
+[node name="magic_attack_timer" type="Timer" parent="player_entity_manager/player_combat_manager"]
+wait_time = 0.15
+
 [node name="stat_manager" type="Node" parent="player_entity_manager" node_paths=PackedStringArray("out_of_combat_timer", "parent", "sprite", "entity_manager")]
 script = ExtResource("14_kxgsp")
 out_of_combat_timer = NodePath("out_of_combat_timer")
@@ -253,10 +257,6 @@ base_health_regeneration = 2.5
 base_mana = 1000.0
 base_mana_regeneration = 15.0
 damage_ui = ExtResource("14_fh725")
-
-[node name="mana_regen_timer" type="Timer" parent="player_entity_manager/stat_manager"]
-wait_time = 0.5
-autostart = true
 
 [node name="health_regen_timer" type="Timer" parent="player_entity_manager/stat_manager"]
 wait_time = 2.5
@@ -745,6 +745,7 @@ theme_override_constants/outline_size = 5
 text = "Health :"
 
 [node name="mana_bar" type="Control" parent="user_interface"]
+visible = false
 anchors_preset = 0
 offset_left = 350.0
 offset_top = 280.0
@@ -961,7 +962,7 @@ metadata/_custom_type_script = "uid://b32kupgetjqd0"
 [connection signal="animation_finished" from="to_flip/walk_effect" to="." method="_on_walk_effect_animation_finished"]
 [connection signal="area_entered" from="to_flip/attack_box" to="player_entity_manager/player_combat_manager" method="_on_attack_box_area_entered"]
 [connection signal="timeout" from="player_entity_manager/player_combat_manager/melee_attack_timer" to="player_entity_manager/player_combat_manager" method="_on_melee_attack_timer_timeout"]
-[connection signal="timeout" from="player_entity_manager/stat_manager/mana_regen_timer" to="player_entity_manager/stat_manager" method="_on_mana_regen_timer_timeout"]
+[connection signal="timeout" from="player_entity_manager/player_combat_manager/magic_attack_timer" to="player_entity_manager/player_combat_manager" method="_on_magic_attack_timer_timeout"]
 [connection signal="timeout" from="player_entity_manager/stat_manager/health_regen_timer" to="player_entity_manager/stat_manager" method="_on_health_regen_timer_timeout"]
 [connection signal="timeout" from="player_entity_manager/stat_manager/out_of_combat_timer" to="player_entity_manager/stat_manager" method="_on_out_of_combat_timer_timeout"]
 [connection signal="timeout" from="user_interface/upgrade_popup/fade_timer" to="user_interface/upgrade_popup" method="_on_timer_timeout"]

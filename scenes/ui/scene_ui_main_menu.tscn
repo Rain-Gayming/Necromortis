@@ -1,7 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://bo5g08ct0yhts"]
+[gd_scene load_steps=7 format=3 uid="uid://7wruittdkvu8"]
 
-[ext_resource type="Script" uid="uid://ighew5wrv1ns" path="res://scripts/ui/main_menu.gd" id="1_h5kvn"]
-[ext_resource type="PackedScene" uid="uid://ct8nlu824d106" path="res://scenes/world/scene_world_dungeon.tscn" id="2_0ngpu"]
+[ext_resource type="Script" uid="uid://ighew5wrv1ns" path="res://scripts/ui/main_menu.gd" id="1_deqea"]
+[ext_resource type="PackedScene" uid="uid://ct8nlu824d106" path="res://scenes/world/scene_world_dungeon.tscn" id="2_nshw3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5tcqq"]
 bg_color = Color(0.18039216, 0.14117648, 0.1882353, 1)
@@ -32,8 +32,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_h5kvn")
-world_scene = ExtResource("2_0ngpu")
+script = ExtResource("1_deqea")
+world_scene = ExtResource("2_nshw3")
 
 [node name="background" type="ColorRect" parent="."]
 z_index = 4096

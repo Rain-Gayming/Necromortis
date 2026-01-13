@@ -8,7 +8,6 @@ func die():
 	print("i am dead")
 	RandomGeneration.new_world()
 	current_health = max_health
-	current_mana = max_mana 
 	get_parent().get_parent().player_start_update(RandomGeneration.start * (16 * 16))
 
 	for entity in get_tree().current_scene.get_children():
@@ -21,9 +20,10 @@ func change_health(change: float) -> void:
 	if change <= 0:
 		regen_mult = 1.0
 		out_of_combat_timer.start()
-func _on_mana_regen_timer_timeout() -> void:
-	current_mana += mana_regeneration * regen_mult
-	current_mana = clampf(current_mana, 0, max_mana)
+
+#func _on_mana_regen_timer_timeout() -> void:
+#	current_mana += mana_regeneration * regen_mult
+#	current_mana = clampf(current_mana, 0, max_mana)
 
 
 func _on_health_regen_timer_timeout() -> void:
@@ -32,5 +32,5 @@ func _on_health_regen_timer_timeout() -> void:
 
 
 
-func _on_out_of_combat_timer_timeout() -> void:
-	regen_mult = 2.5
+#func _on_out_of_combat_timer_timeout() -> void:
+#	regen_mult = 2.5
