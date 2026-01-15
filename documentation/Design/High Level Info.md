@@ -1,30 +1,58 @@
+# High Level Info
 
-## Synopsis:
+This project is going to be a top down shooter where the player will fight undead and living creatures in ever expanding dungeons, whilst going through the dungeons players can come across rooms with enemies, loot and traps. 
+The loot will help upgrade the players stats allowing them to be stronger, do more damage, have more health and attack quicker for some examples. 
 
-**This project, named Necromortis, is a simple top-down magic game inspired by games such as Noita and Zelda. It will have mechanics such as necromancy, where the player can revive enemies they've killed and have them on their side and procedural dungeons.
+# Gameplay
 
-## Tools:
+## Magic
 
-**For note taking and documentation I'll be using a mix of Obsidian and Neovim, 
-the game will be built using the Godot game engine and GDScript for programming,
-as a code editor I'll be using Neovim, for planning I'll use Microsoft Planner, and for version control I'll use Git, which is also where I'll be getting change log information from.
+The game will be heavily focused on magic, allowing the player to use spells to attack enemies, heal themselves and revive fallen enemies.
+It will feature a wide variety of spells allowing the player to attack enemies, heal themselves, revive fallen enemies and more. 
 
-## Minimum Viable Product:
+There will be a variety of spells including but not limited to:
+- Fireball
+- Iceball
+- Lightning
+- Poison
+- Heal
+- Revive
+- Teleport
+- Magic Missile
 
-**The MVP for this project will include (in order of importance)
-- **Movement (walking)
-- **Magic (shooting spells with different effects, 2 maybe 3 spells of unique effects)
-- **Revival of enemies (making enemies join your side after you kill them)
-- **A couple of basic enemies (melee enemy, ranged enemy)
-- **Basic humanoid AI (moving, patrolling, attacking)
-- **One or Two small scale areas (Dungeons?)
+Enemies will have weaknesses and resistances to spells, allowing the player to strategically use spells to attack enemies.
+For example, skeletons and undead will have weaknesses to fire and holy spells with a resistance to poisons and blood spells, where as goblins will have resistances to ice spells but be weak to poison spells;
 
-### Post-mortem:
+## Enemies
 
-**Projects should be scoped easier, I should have written up a design document, no matter how simple and kept to it until I had finished it. If I had done this it would have made development a lot easier and I would have had something to stick to, at current I ping-ponged between ideas many of which went unused.
+Enemies will largely be undead monsters but there will be some living creatures as well including spiders, goblins and a range of other creatures.
+Bosses are stronger enemies that will challenge the player with unique abilities and movement, they will require the player to use specific spells to defeat them quickly and efficiently.
 
-**I made an item system, a full AI system including patrolling, attacking, movement, idling and following when I could easily have gotten away with just idling, following and attacking as that's all I ended up using in the final product despite having it all coded after almost a week of working on just the AI.
+The enemies will consist of a variety of monsters including but not limited to:
+- Skeletons (mages, warriors, archers ect)
+- Zombies
+- Liches
+- Spiders 
+- Goblins
 
-**Overall this project went decently in all but the final weeks, I learnt how to deal with art constraints using just the Grim-32 colour palette leaving the art to a very limited dulled colour palette. I also learnt how to use basic state machines allowing for enemies to move quickly from state to state and not having any overlap.  This project also helped me learn tilemaps in Godot, learning how to make AI navigate around them, make player collide with them and make them automatically tile following constaints.
+## Dungeons
 
-**Going forward my projects will have a clearly written out design document with atleast a simple synopsis written out before hand, a minimum viable product and a to-do tracker to keep me on track. All of the design documents (minus the change log) were written out after the projects creation.
+Inside the dungeons the rooms will consist of a small amount of rooms these include:
+- Small box rooms with a small amount of enemies
+- Large box rooms with a large amount of enemies
+- Cornered rooms with a medium amount of enemies
+- Long rooms with a medium amount of enemies
+- Shop rooms with a purchaseable loot
+- Loot rooms with a singular piece of loot
+- Boss rooms with a boss and a strong piece of loot
+
+# Tools
+
+The tools for the project will be:
+- Godot Engine (game engine)
+- GDscript (programming language)
+- Neovim (text editor)
+- Aseprite (asset creation)
+
+These tools are prefered by me for game development as they're easy to develop a prototype in, are free and easily customizable.
+
