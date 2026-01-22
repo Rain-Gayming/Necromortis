@@ -61,4 +61,3 @@ The tools for the project will be:
 - Aseprite (asset creation)
 
 These tools are prefered by me for game development as they're easy to develop a prototype in, are free and easily customizable.
-
