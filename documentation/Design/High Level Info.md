@@ -3,6 +3,7 @@
 This project is going to be a top down shooter where the player will fight undead and living creatures in ever expanding dungeons, whilst going through the dungeons players can come across rooms with enemies, loot and traps. 
 The loot will help upgrade the players stats allowing them to be stronger, do more damage, have more health and attack quicker for some examples. 
 
+
 # Gameplay
 
 ## Magic
@@ -32,7 +33,7 @@ The enemies will consist of a variety of monsters including but not limited to:
 - Skeletons (mages, warriors, archers ect)
 - Zombies
 - Liches
-- Spiders 
+- Spiders
 - Goblins
 
 ## Dungeons
@@ -45,6 +46,11 @@ Inside the dungeons the rooms will consist of a small amount of rooms these incl
 - Shop rooms with a purchaseable loot
 - Loot rooms with a singular piece of loot
 - Boss rooms with a boss and a strong piece of loot
+
+# Story 
+
+The story is focused on the player, who is a necromancer fighting dungeons filled with monsters to find an artifact that will turn them into a powerful lich.
+The artifact is a powerful magic item, the heart of an old god, that is defended by the Great Lich, a powerful undead necromancer.
 
 # Tools
 
